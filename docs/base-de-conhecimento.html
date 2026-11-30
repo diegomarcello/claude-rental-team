@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentos da empresa · claude-rental-team</title>
+<meta name="description" content="Documentação do claude-rental-team: plugins para o Claude Code voltados à operação imobiliária.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="masthead">
+<a class="brand" href="index.html">claude-rental-team</a>
+<p>Documentação · versão 0.7.0 (rascunho)</p>
+<a class="repository" href="https://github.com/diegomarcello/claude-rental-team">Repositório</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Seções da documentação"><ol><li><a href="index.html">Visão geral</a></li><li><a href="como-funciona.html">Como funciona</a></li><li><a href="primeiros-passos.html">Primeiros passos</a></li><li><a href="dia-a-dia.html">Uso no dia a dia</a></li><li><a href="fluxos.html">Fluxos de trabalho</a></li><li><a href="base-de-conhecimento.html" aria-current="page">Documentos da empresa</a></li><li><a href="conteudo-e-marketing.html">Conteúdo e marketing</a></li><li><a href="ferramentas-de-marketing.html">Ferramentas externas</a></li><li><a href="departamentos.html">Departamentos</a></li><li><a href="governanca.html">Governança e limites</a></li></ol></nav>
+<main id="conteudo">
+<article>
+<h1>Documentos da empresa</h1>
+<p>A empresa pode enviar práticas jurídicas, pareceres, modelos, políticas e procedimentos próprios. Eles são indexados em um banco vetorial que ela mesma conecta, e as skills passam a consultá-los.</p>
+<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">Nesta página</p><ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="#componentes-aceitos">Componentes aceitos</a></li><li><a href="#instalar-e-conectar">Instalar e conectar</a></li><li><a href="#enviar-documentos">Enviar documentos</a></li><li><a href="#consultar">Consultar</a></li><li><a href="#qual-fonte-prevalece">Qual fonte prevalece</a></li><li><a href="#onde-ficam-os-dados">Onde ficam os dados</a></li><li><a href="#cuidados-e-limites">Cuidados e limites</a></li></ul></nav>
+<aside class="callout"><p><strong>Componente opcional e externo.</strong> O banco vetorial e o modelo de vetorização são escolhidos, instalados e contratados pela empresa. Sem eles, o restante do pacote funciona normalmente.</p></aside>
+<h2 id="como-funciona">Como funciona</h2>
+<ol><li><strong>Leitura.</strong> O arquivo é lido no computador e dividido em trechos.</li><li><strong>Revisão.</strong> Uma verificação procura dados pessoais antes de qualquer envio.</li><li><strong>Vetorização.</strong> Um modelo transforma cada trecho em uma representação numérica.</li><li><strong>Indexação.</strong> O banco vetorial guarda essa representação.</li><li><strong>Consulta.</strong> Em um pedido, o Claude busca os trechos próximos e cita a origem.</li></ol>
+<h2 id="componentes-aceitos">Componentes aceitos</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Banco vetorial</th><th scope="col">Onde ficam os vetores</th><th scope="col">O que é preciso</th></tr></thead><tbody><tr><td>ChromaDB local</td><td>Na pasta do projeto</td><td>Pacote Python <code>chromadb</code></td></tr><tr><td>ChromaDB em servidor</td><td>No servidor da empresa</td><td>Endereço e, se houver, token</td></tr><tr><td>Pinecone</td><td>Na nuvem do Pinecone</td><td>Conta, índice de documentos e chave</td></tr></tbody></table></div>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Vetorização</th><th scope="col">Para onde vai o texto</th><th scope="col">Observação</th></tr></thead><tbody><tr><td>Ollama, modelo <code>bge-m3</code></td><td>Permanece no computador</td><td>Multilíngue, indicado para português</td></tr><tr><td>Padrão do ChromaDB</td><td>Permanece no computador</td><td>Modelo voltado principalmente ao inglês</td></tr><tr><td>Serviço compatível com a API da OpenAI</td><td>Para o provedor escolhido</td><td>Inclui OpenAI e Voyage AI; exige chave</td></tr></tbody></table></div>
+<p>A combinação de ChromaDB local com Ollama não envia dados para fora do computador depois de instalados os programas e o modelo.</p>
+<h2 id="instalar-e-conectar">Instalar e conectar</h2>
+<pre tabindex="0"><code>/plugin install rt-knowledge@claude-rental-team
+/rt-knowledge:knowledge-setup</code></pre>
+<p>A mesma etapa é oferecida na <a href="primeiros-passos.html">configuração da empresa</a>. O Claude pergunta a combinação desejada, orienta a instalação e testa a conexão. As chaves de acesso são definidas como variáveis de ambiente no terminal. <strong>Nunca as digite na conversa.</strong></p>
+<h2 id="enviar-documentos">Enviar documentos</h2>
+<pre tabindex="0"><code>/rt-knowledge:knowledge-ingest</code></pre>
+<p>Formatos aceitos: <code>.txt</code>, <code>.md</code>, <code>.docx</code> e <code>.pdf</code> com texto selecionável, com até 20 MB. Documentos digitalizados precisam de reconhecimento de texto antes.</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Pergunta</th><th scope="col">Opções</th></tr></thead><tbody><tr><td>Tipo</td><td>Prática jurídica, modelo de contrato, política, procedimento, orientação de caso, manual da marca, conteúdo de marketing, campanha ou outro</td></tr><tr><td>País</td><td>Brasil, Estados Unidos, Europa ou todos</td></tr><tr><td>Situação</td><td>Rascunho ou aprovado, com a indicação de quem aprovou</td></tr></tbody></table></div>
+<p>Antes do envio, o Claude mostra uma prévia com a quantidade de trechos, os possíveis dados pessoais e os destinos externos. Enviar o mesmo arquivo novamente atualiza o conteúdo. Também é possível listar, remover e reindexar.</p>
+<h2 id="consultar">Consultar</h2>
+<p>Basta fazer o pedido normalmente, ou perguntar de forma direta:</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Pedido</th><th scope="col">Resultado esperado</th></tr></thead><tbody><tr><td>"O que a nossa prática jurídica diz sobre caução?"</td><td>Trechos citados com título, seção e situação</td></tr><tr><td>"Revise este contrato conforme os nossos modelos aprovados"</td><td>Revisão que indica onde o texto se afasta do modelo</td></tr></tbody></table></div>
+<h2 id="qual-fonte-prevalece">Qual fonte prevalece</h2>
+<ol><li>A lei e as normas oficiais indicadas na referência do país.</li><li>As decisões confirmadas no <code>company-context.md</code>.</li><li>Documentos da empresa aprovados.</li><li>Documentos em rascunho, apenas como informação.</li></ol>
+<p>Quando um documento contraria a lei ou uma decisão confirmada, o Claude deve mostrar os dois e indicar quem resolve.</p>
+<h2 id="onde-ficam-os-dados">Onde ficam os dados</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Dado</th><th scope="col">Local</th></tr></thead><tbody><tr><td>Texto dos trechos, lista de documentos e configuração</td><td><code>private/knowledge/</code> no projeto da empresa</td></tr><tr><td>Vetores, identificadores, país e tipo</td><td>Banco vetorial escolhido</td></tr><tr><td>Texto e perguntas de busca, se o serviço de vetorização for externo</td><td>Provedor contratado</td></tr><tr><td>Registro da autorização de envio externo</td><td>Pasta pessoal do usuário no computador</td></tr></tbody></table></div>
+<h2 id="cuidados-e-limites">Cuidados e limites</h2>
+<ul><li>Envie cópias anonimizadas. Processos com nomes e documentos sob sigilo exigem decisão de quem responde pela proteção de dados.</li><li>A verificação de dados pessoais procura padrões, como CPF e e-mail. Ela não reconhece nomes nem endereços.</li><li>Os vetores podem permitir a reconstrução parcial do texto. Trate o banco vetorial como local de dados sensíveis.</li><li>A autorização de envio externo e a liberação de dados pessoais são registradas quando o Claude executa o comando após a sua resposta. O programa não confirma a identidade de quem autorizou: confira os comandos antes de permiti-los.</li><li>Não há controle de acesso por usuário: quem abre o projeto consulta todos os documentos.</li><li>Para compartilhar a base na equipe, é preciso compartilhar a pasta <code>private/knowledge/</code> por um meio controlado pela empresa.</li><li>Cabeçalhos, rodapés e notas de rodapé de arquivos <code>.docx</code> não são lidos.</li><li>A conexão com o Pinecone e com serviços externos de vetorização foi testada apenas em simulação. Faça um teste com dados fictícios antes do uso.</li></ul>
+</article>
+<nav class="pager" aria-label="Páginas vizinhas"><a rel="prev" href="fluxos.html"><span>Anterior</span> Fluxos de trabalho</a><a rel="next" href="conteudo-e-marketing.html"><span>Próxima</span> Conteúdo e marketing</a></nav>
+<footer>
+<p>Projeto independente distribuído sob a licença GPL versão 2. Claude e Claude Code são produtos da Anthropic.</p>
+<p>O conteúdo é um rascunho e não constitui parecer jurídico, tributário ou de avaliação.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

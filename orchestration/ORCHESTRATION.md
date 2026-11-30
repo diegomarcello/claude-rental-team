@@ -11,6 +11,15 @@ How departments work together. Start with `rt-executive:router-executive` when a
 - [Maintenance And Warranty](workflows/maintenance-and-warranty.md): Maintenance and post-delivery warranty
 - [Governance And Close](workflows/governance-and-close.md): Governance, monthly close and audit
 
+## Across the workflows
+
+| Skill | Role in any workflow |
+|---|---|
+| `rt-executive:company-setup` | Collects the company decisions the stages depend on |
+| `rt-knowledge:knowledge-search` | Consults company documents, below the law and confirmed decisions |
+| `rt-marketing:content-production` | Checks, approves and records content created in a stage |
+| `rt-marketing:content-maintenance` | Removes or updates content when a property is sold or rented |
+
 ## Related
 
 - [Handoffs](handoffs.md)

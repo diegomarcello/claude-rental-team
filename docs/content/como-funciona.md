@@ -14,7 +14,12 @@ Cada departamento da empresa é um plugin independente. A empresa instala apenas
 | Referência | O conteúdo da skill para um país | `brazil.md` |
 | Problemas conhecidos | Correções que prevalecem sobre a referência | `known-issues.md` |
 | Jurisdições | Regras por país compartilhadas pelos departamentos | `rt-jurisdictions:jurisdiction-lookup` |
-| Script | Um cálculo executado por programa, e não estimado | `accounts_receivable.py` |
+| Script | Um cálculo ou registro feito por programa, e não estimado | `accounts_receivable.py` |
+| Configuração da empresa | As perguntas sobre as decisões que as skills utilizam | `/rt-executive:company-setup` |
+| Aviso de sessão | Lembrete de configuração pendente ao iniciar o Claude Code | `rt-executive` |
+| Base de conhecimento | Documentos da empresa em um banco vetorial | `rt-knowledge` |
+| Biblioteca de conteúdo | Versões, aprovações e publicações do marketing | `rt-marketing:content-production` |
+| Ferramenta externa | Plataforma conectada pela empresa, por chave ou servidor MCP | `rt-marketing:tools-setup` |
 
 ## O caminho de um pedido
 
@@ -23,18 +28,20 @@ Cada departamento da empresa é um plugin independente. A empresa instala apenas
 3. **País.** A jurisdição é identificada. Se não estiver clara, o Claude pergunta.
 4. **Referência.** O Claude lê apenas a referência daquele país e os problemas conhecidos.
 5. **Empresa.** O Claude consulta o `company-context.md` do projeto e pergunta o que falta.
-6. **Entrega.** O resultado traz o que foi feito, os cálculos com suas entradas e as pendências.
-7. **Aprovação.** A entrega indica quem precisa aprovar. A decisão é sempre de uma pessoa.
+6. **Documentos.** Se houver base de conhecimento e a tarefa depender da prática da empresa, busca os trechos e cita a origem.
+7. **Entrega.** O resultado traz o que foi feito, os cálculos com suas entradas e as pendências.
+8. **Aprovação.** A entrega indica quem precisa aprovar. A decisão é sempre de uma pessoa.
 
-## Três tipos de informação
+## Origem da informação
 
-O pacote procura separar, em cada resposta, três origens que têm pesos diferentes:
+O pacote procura separar, em cada resposta, origens que têm pesos diferentes, nesta ordem:
 
 | Tipo | Origem | Como tratar |
 |---|---|---|
 | Regra legal | Referência do país | Conferir na fonte oficial antes de decidir |
+| Decisão da empresa | `company-context.md` confirmado | Vale como regra interna, dentro da lei |
+| Documento da empresa | Base de conhecimento | Aprovados orientam; rascunhos apenas informam |
 | Prática de mercado | Referência do país | Avaliar se vale para a sua praça |
-| Decisão da empresa | `company-context.md` confirmado | Vale como regra interna |
 
 ## Arquivos no projeto da empresa
 
@@ -45,6 +52,10 @@ O pacote é instalado no Claude Code. Os dados da empresa ficam na pasta de trab
 | `company-context.md` | Perfil, alçadas, taxas, políticas e tabela de confirmação | Nunca publicar |
 | `company-templates/` | Modelos da empresa ou minutas aprovadas por ela | Usar cópias sem dados pessoais |
 | `private/` | Documentos que não devem ser versionados | Manter fora do git |
+| `private/knowledge/` | Configuração e texto dos [documentos indexados](base-de-conhecimento.md) | Contém o texto integral dos documentos |
+| `marketing-content/` | Perfil da marca, regras, [peças de conteúdo](conteudo-e-marketing.md) e [ferramentas](ferramentas-de-marketing.md) | Pode conter endereços e campanhas não publicadas |
+
+As autorizações para enviar dados a serviços externos e para publicar ficam na pasta pessoal de cada usuário, em `.claude-rental-team`. Por isso precisam ser dadas em cada computador.
 
 ## Confirmação das decisões da empresa
 

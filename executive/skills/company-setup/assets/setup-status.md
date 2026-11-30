@@ -12,3 +12,6 @@ Claude changes a row only after the user answers. Status is `pending`, `confirme
 | template:lease-summary | pending | | | |
 | template:move-inspection-record | pending | | | |
 | template:tenant-application | pending | | | |
+| knowledge-base | pending | | | |
+| brand | pending | | | |
+| marketing-tools | pending | | | |

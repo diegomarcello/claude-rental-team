@@ -58,3 +58,15 @@ No review has a registration number (placeholders only). None counts as a profes
 Details: `references/known-issues.md` of each skill.
 
 Since v0.4.0, `company-setup` and the leasing skills ask each company for the collections ladder and the five missing templates. This does not resolve the conflicts in the delivery or replace professional review.
+
+## Features added in v0.4.0 to v0.7.0
+
+These are software and process, not reviewed legal content.
+
+| Feature | Not verified yet |
+|---|---|
+| Company setup and leasing questions | The interactive interview, and three of the five leasing skills in a conversation |
+| Knowledge base | Pinecone, OpenAI and Voyage AI (simulation only); ChromaDB with a token |
+| Content library | `brand-setup` interview. Checks are pattern searches with a short starter list, not legal review; United States and Europe get basic warnings only |
+| Marketing tools | No connection with a real account; MCP server installation commands taken from official documentation |
+| Installation | Installing the plugins from the marketplace |

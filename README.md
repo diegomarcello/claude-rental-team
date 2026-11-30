@@ -4,15 +4,33 @@ Rental company team for Brazil, the US and Europe designed for Claude.
 
 Agents, skills, commands and templates to run a real estate company: buying, appraisal, sales, renovation and property management, plus the supporting departments.
 
-> **Status: draft (v0.4.0).** Skills carry reference content for Brazil, the United States and Europe, pending professional review. A Brazil leasing pilot adds draft templates and four calculation scripts (`python3 -m unittest discover -s tests`); everything else in the templates is headings only. Read [CONTENT-REVIEW.md](CONTENT-REVIEW.md) before use. Nothing here is legal, tax or valuation advice.
+> **Status: draft (v0.7.0).** Skills carry reference content for Brazil, the United States and Europe, pending professional review. A Brazil leasing pilot adds draft templates and four calculation scripts. Many templates are still headings only. Read [CONTENT-REVIEW.md](CONTENT-REVIEW.md) before use. Nothing here is legal, tax or valuation advice.
+
+## What it covers
+
+| Area | What you get | Where |
+|---|---|---|
+| Department work | A process per task, with country rules, approval gates and handoffs | The department plugins |
+| Company setup | Questions for the decisions the skills depend on, recorded only when a named person confirms | [executive](executive/) |
+| Company documents | Optional: legal practices, templates and policies indexed in ChromaDB or Pinecone, and consulted by the other skills | [knowledge](knowledge/) |
+| Marketing content | Brand profile, versions, checks, approval, publication records and maintenance | [marketing](marketing/) |
+| External marketing tools | Optional: Meta, Google Analytics, Google Ads and others, with a permission per tool (read by default) | [marketing](marketing/) |
+| Calculations | Late charges, owner payout, rent adjustment and fine, SAC and Price simulation (Brazil) | finance, property-management, sales |
 
 ## First use
 
-After installing, run `/rt-executive:company-setup` in your company project. It asks for the company context, approval limits, collections ladder and missing leasing templates. See [Installation](INSTALLATION.md).
+1. [Install](INSTALLATION.md) `rt-executive`, `rt-jurisdictions` and the departments you use.
+2. Run `/rt-executive:company-setup` in your company project. It asks for the company context, approval limits, collections ladder, missing leasing templates, company documents, marketing brand and external tools.
+
+## Requirements
+
+- Claude Code.
+- `python3` for the setup reminder, the calculations, the knowledge base and the marketing tools.
+- Optional: `chromadb` or a Pinecone account, an embedding service, `pypdf` for PDF files, and accounts of the marketing tools you connect.
 
 ## Departments
 
-16 plugins, 42 agents, 76 skills, 21 commands.
+17 plugins, 42 agents, 84 skills, 22 commands.
 
 | Folder | Scope | Agents | Skills | Commands |
 |---|---|---|---|---|
@@ -22,8 +40,9 @@ After installing, run `/rt-executive:company-setup` in your company project. It 
 | [executive](executive/) | Company setup, direction, KPIs, approval authority and cross-department routing. | 3 | 5 | 0 |
 | [finance](finance/) | Payables, receivables, collections, cash, owner payouts, close and taxes. | 4 | 8 | 2 |
 | [human-resources](human-resources/) | Recruiting, onboarding, performance and compensation. | 1 | 4 | 0 |
+| [knowledge](knowledge/) | Company documents indexed in a vector database (ChromaDB or Pinecone). | 0 | 4 | 0 |
 | [legal](legal/) | Title due diligence, contracts, tenancy law, disputes, privacy and anti-money-laundering. | 5 | 6 | 4 |
-| [marketing](marketing/) | Campaigns, listings, content, paid media and lead generation. | 3 | 6 | 1 |
+| [marketing](marketing/) | Campaigns, listings, content library and maintenance, paid media and lead generation. | 3 | 10 | 2 |
 | [post-sales](post-sales/) | Handover, warranty, complaints and customer retention. | 3 | 5 | 0 |
 | [pre-sales](pre-sales/) | Lead qualification, visit scheduling and follow-up before the sales stage. | 2 | 4 | 1 |
 | [procurement](procurement/) | Suppliers, contractors and quote comparison. | 1 | 3 | 1 |
@@ -42,12 +61,25 @@ After installing, run `/rt-executive:company-setup` in your company project. It 
   agents/rt-*.md
   commands/rt-*.md
   skills/<skill>/SKILL.md, references/, assets/, scripts/
+  scripts/                        tools shared by a plugin's skills (knowledge, marketing)
+  hooks/                          session start reminder (executive)
 jurisdictions/                    shared country rules
 orchestration/                    cross-department workflows
 standards/                        company standards
 templates/                        models for new files
-docs/                             documentation site
+docs/                             documentation site (Portuguese)
+tests/                            automated tests
 ```
+
+## Development
+
+```bash
+python3 docs/build.py
+python3 -m unittest discover -s tests
+claude plugin validate <folder>
+```
+
+ChromaDB tests are skipped unless `chromadb` is installed.
 
 ## Documentation
 

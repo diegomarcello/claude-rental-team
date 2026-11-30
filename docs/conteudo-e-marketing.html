@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conteúdo e marketing · claude-rental-team</title>
+<meta name="description" content="Documentação do claude-rental-team: plugins para o Claude Code voltados à operação imobiliária.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="masthead">
+<a class="brand" href="index.html">claude-rental-team</a>
+<p>Documentação · versão 0.7.0 (rascunho)</p>
+<a class="repository" href="https://github.com/diegomarcello/claude-rental-team">Repositório</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Seções da documentação"><ol><li><a href="index.html">Visão geral</a></li><li><a href="como-funciona.html">Como funciona</a></li><li><a href="primeiros-passos.html">Primeiros passos</a></li><li><a href="dia-a-dia.html">Uso no dia a dia</a></li><li><a href="fluxos.html">Fluxos de trabalho</a></li><li><a href="base-de-conhecimento.html">Documentos da empresa</a></li><li><a href="conteudo-e-marketing.html" aria-current="page">Conteúdo e marketing</a></li><li><a href="ferramentas-de-marketing.html">Ferramentas externas</a></li><li><a href="departamentos.html">Departamentos</a></li><li><a href="governanca.html">Governança e limites</a></li></ol></nav>
+<main id="conteudo">
+<article>
+<h1>Conteúdo e marketing</h1>
+<p>A empresa registra sua marca, produz peças com o apoio do Claude, aprova cada texto e acompanha o que está publicado até a retirada.</p>
+<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">Nesta página</p><ul><li><a href="#configurar-a-marca">Configurar a marca</a></li><li><a href="#o-ciclo-de-uma-peca">O ciclo de uma peça</a></li><li><a href="#o-que-e-verificado">O que é verificado</a></li><li><a href="#manutencao">Manutenção</a></li><li><a href="#pedidos-do-dia-a-dia">Pedidos do dia a dia</a></li><li><a href="#onde-ficam-os-arquivos">Onde ficam os arquivos</a></li><li><a href="#cuidados">Cuidados</a></li></ul></nav>
+<aside class="callout"><p><strong>Publicar é decisão da empresa.</strong> Por padrão, uma pessoa publica e o pacote registra. A empresa pode autorizar a publicação por uma <a href="ferramentas-de-marketing.html">ferramenta externa</a>, sempre com texto aprovado e pedido explícito.</p></aside>
+<h2 id="configurar-a-marca">Configurar a marca</h2>
+<pre tabindex="0"><code>/rt-marketing:brand-setup</code></pre>
+<p>A mesma etapa é oferecida na <a href="primeiros-passos.html">configuração da empresa</a>.</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Registro</th><th scope="col">Conteúdo</th></tr></thead><tbody><tr><td>Perfil da marca</td><td>Posicionamento, público, tom de voz, vocabulário, identidade visual, canais e aprovadores</td></tr><tr><td>Regras</td><td>Textos obrigatórios, termos vetados, limite de caracteres por canal e prazo de revisão por tipo</td></tr><tr><td>Materiais</td><td>Manual da marca, anúncios e campanhas anteriores, enviados à <a href="base-de-conhecimento.html">base de conhecimento</a></td></tr></tbody></table></div>
+<p>A base de conhecimento é opcional. Sem ela, a biblioteca de conteúdo funciona normalmente.</p>
+<h2 id="o-ciclo-de-uma-peca">O ciclo de uma peça</h2>
+<ol><li><strong>Pedido.</strong> A equipe descreve a peça e informa os dados reais do imóvel.</li><li><strong>Redação.</strong> O Claude escreve conforme a marca e as regras do país.</li><li><strong>Verificação.</strong> O programa aponta erros e alertas.</li><li><strong>Aprovação.</strong> A pessoa responsável aprova aquele texto específico.</li><li><strong>Publicação.</strong> A equipe publica, ou usa uma ferramenta autorizada, e o local é registrado.</li><li><strong>Manutenção.</strong> Prazos, mudanças no imóvel e revisões são acompanhados.</li><li><strong>Retirada.</strong> A peça é removida dos canais e arquivada.</li></ol>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Situação</th><th scope="col">Significado</th></tr></thead><tbody><tr><td>Rascunho</td><td>Em elaboração</td></tr><tr><td>Em revisão</td><td>Aguardando decisão</td></tr><tr><td>Aprovado</td><td>Liberado para publicar</td></tr><tr><td>Publicado</td><td>Registrado em ao menos um canal</td></tr><tr><td>Precisa de atualização</td><td>O imóvel mudou</td></tr><tr><td>Arquivado</td><td>Encerrado</td></tr></tbody></table></div>
+<h2 id="o-que-e-verificado">O que é verificado</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Verificação</th><th scope="col">Resultado</th></tr></thead><tbody><tr><td>Campos não preenchidos</td><td>Erro</td></tr><tr><td>Linguagem excludente e termos vetados pela empresa</td><td>Erro</td></tr><tr><td>Texto obrigatório ausente e limite de caracteres</td><td>Erro</td></tr><tr><td>Brasil: número do CRECI em publicidade e autorização do proprietário em anúncios de imóvel</td><td>Erro</td></tr><tr><td>Número de documento pessoal no texto</td><td>Erro</td></tr><tr><td>Prazo ou direito de imagem vencido</td><td>Erro</td></tr><tr><td>Frase que descreve o morador ideal e promessas sem comprovação</td><td>Alerta</td></tr><tr><td>Estados Unidos: identificação da corretora e moradia igualitária. Europa: classe energética</td><td>Alerta</td></tr></tbody></table></div>
+<p>Um erro impede a aprovação, a menos que quem aprova registre o motivo para aceitá-lo.</p>
+<aside class="callout"><p><strong>Limite da verificação.</strong> Ela procura padrões em uma lista inicial. Passar não significa que o texto está juridicamente correto nem livre de discriminação. A revisão humana continua necessária.</p></aside>
+<h2 id="manutencao">Manutenção</h2>
+<pre tabindex="0"><code>/rt-marketing:rt-content-review</code></pre>
+<p>A revisão mostra primeiro o que está publicado e errado, depois o que vence em breve, o que aguarda aprovação e o que precisa ser reavaliado.</p>
+<p>Quando um imóvel é vendido, alugado, retirado ou muda de preço, todas as peças com a mesma referência são marcadas:</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Pedido</th><th scope="col">Efeito</th></tr></thead><tbody><tr><td>"O imóvel AP-101 foi alugado"</td><td>Lista onde cada peça ainda está publicada, para retirada</td></tr><tr><td>"O preço do AP-205 mudou"</td><td>Marca as peças para nova versão e aprovação</td></tr></tbody></table></div>
+<p>Peças sem referência de imóvel não são localizadas dessa forma. A revisão não é executada sozinha: defina um dia e um responsável.</p>
+<h2 id="pedidos-do-dia-a-dia">Pedidos do dia a dia</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Pedido</th><th scope="col">Resultado esperado</th></tr></thead><tbody><tr><td>"Brasil. Escreva o anúncio do imóvel AP-101 para o portal"</td><td>Texto, verificação e pendências</td></tr><tr><td>"Prepare três publicações para a campanha de dezembro"</td><td>Rascunhos registrados para revisão</td></tr><tr><td>"O que vence nos próximos 30 dias?"</td><td>Lista por prazo</td></tr><tr><td>"Atualize o anúncio com o novo valor"</td><td>Nova versão, que precisa de nova aprovação</td></tr></tbody></table></div>
+<h2 id="onde-ficam-os-arquivos">Onde ficam os arquivos</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Caminho no projeto</th><th scope="col">Conteúdo</th></tr></thead><tbody><tr><td><code>marketing-content/brand.md</code></td><td>Perfil da marca</td></tr><tr><td><code>marketing-content/rules.json</code></td><td>Regras da empresa</td></tr><tr><td><code>marketing-content/items/</code></td><td>Todas as versões de cada peça</td></tr><tr><td><code>marketing-content/approved/</code></td><td>Texto aprovado e vigente</td></tr><tr><td><code>marketing-content/registry.json</code></td><td>Situação, aprovações, publicações e histórico</td></tr></tbody></table></div>
+<p>Mensagens enviadas a muitas pessoas por pré-vendas, CRM e pós-venda seguem o mesmo ciclo.</p>
+<h2 id="cuidados">Cuidados</h2>
+<ul><li>Não use imagem, depoimento ou nome de alguém sem permissão registrada.</li><li>O aprovador é registrado pelo nome informado; o programa não confirma identidade.</li><li>Alterar o arquivo de uma peça aprovada cancela a aprovação.</li></ul>
+</article>
+<nav class="pager" aria-label="Páginas vizinhas"><a rel="prev" href="base-de-conhecimento.html"><span>Anterior</span> Documentos da empresa</a><a rel="next" href="ferramentas-de-marketing.html"><span>Próxima</span> Ferramentas externas</a></nav>
+<footer>
+<p>Projeto independente distribuído sob a licença GPL versão 2. Claude e Claude Code são produtos da Anthropic.</p>
+<p>O conteúdo é um rascunho e não constitui parecer jurídico, tributário ou de avaliação.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -11,6 +11,7 @@ __pycache__/
 /company-context.md
 /private/
 /company-templates/
+/marketing-content/
 
 # Keys and delivery packages (a package may contain company context)
 *.pem

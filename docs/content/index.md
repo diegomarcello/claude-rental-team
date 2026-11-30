@@ -1,6 +1,6 @@
 # Visão geral
 
-O claude-rental-team é um conjunto de plugins para o Claude Code que organiza o trabalho de uma empresa imobiliária: compra, avaliação, venda, reforma e administração de imóveis, com as áreas de apoio. O conteúdo cobre Brasil, Estados Unidos e Europa.
+O claude-rental-team é um conjunto de plugins para o Claude Code que organiza o trabalho de uma empresa imobiliária: compra, avaliação, venda, reforma e administração de imóveis, com as áreas de apoio. O conteúdo cobre Brasil, Estados Unidos e Europa. A empresa pode acrescentar os próprios documentos, organizar o conteúdo de marketing e conectar ferramentas externas.
 
 {{numeros}}
 
@@ -14,7 +14,7 @@ O claude-rental-team é um conjunto de plugins para o Claude Code que organiza o
 | Locação e administração | Análise de pretendentes, contratos, vistorias, reajustes e manutenção |
 | Financeiro | Cobrança, contas a receber e a pagar, repasses, caixa e fechamento |
 | Jurídico | Contratos, due diligence, despejo, privacidade e prevenção à lavagem de dinheiro |
-| Comercial e marketing | Campanhas, anúncios, qualificação de leads, propostas e fechamento |
+| Comercial e marketing | Campanhas, anúncios, revisão e manutenção de conteúdo, qualificação de leads, propostas e fechamento |
 | Aquisições, avaliação e obras | Triagem, viabilidade, métodos de avaliação, escopo, orçamento e cronograma |
 
 ## O que o pacote faz
@@ -23,13 +23,23 @@ O claude-rental-team é um conjunto de plugins para o Claude Code que organiza o
 - Aplica a referência do país informado e as correções já registradas sobre ela.
 - Pergunta pelas decisões da empresa que ainda não foram confirmadas.
 - Prepara minutas, listas de verificação, quadros e cálculos para decisão humana.
+- Consulta documentos da própria empresa, quando ela os indexa.
+- Acompanha cada peça de conteúdo da redação à retirada.
 
 ## O que o pacote não faz
 
-- Não aprova, assina, paga, protocola nem envia comunicações.
+- Não aprova, assina, paga nem protocola, e não publica ou envia comunicações por conta própria.
 - Não substitui advogado, contador, engenheiro ou avaliador habilitado.
-- Não se conecta sozinho a bancos, sistemas de gestão ou portais.
+- Não se conecta a nenhum serviço por conta própria, e não traz integração pronta com bancos, sistemas de gestão ou portais imobiliários.
 - Não inventa alçadas, taxas ou políticas que a empresa não definiu.
+
+## Recursos opcionais
+
+| Recurso | Para que serve | Página |
+|---|---|---|
+| Documentos da empresa | Indexar práticas jurídicas, modelos e políticas em um banco vetorial | [Documentos da empresa](base-de-conhecimento.md) |
+| Conteúdo e marketing | Registrar a marca, aprovar textos e manter o que está publicado | [Conteúdo e marketing](conteudo-e-marketing.md) |
+| Ferramentas externas | Conectar Meta, Google Analytics, Google Ads e outras | [Ferramentas externas](ferramentas-de-marketing.md) |
 
 ## Por onde começar
 
@@ -38,3 +48,4 @@ O claude-rental-team é um conjunto de plugins para o Claude Code que organiza o
 3. [Uso no dia a dia](dia-a-dia.md): rotinas, exemplos de pedidos e cálculos.
 4. [Fluxos de trabalho](fluxos.md): a sequência entre departamentos.
 5. [Departamentos](departamentos.md): catálogo completo de skills, comandos e agentes.
+6. [Governança e limites](governanca.md): aprovações, dados e o que ainda não foi verificado.

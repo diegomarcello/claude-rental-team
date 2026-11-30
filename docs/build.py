@@ -21,6 +21,9 @@ PAGES = (
     ("primeiros-passos", "Primeiros passos"),
     ("dia-a-dia", "Uso no dia a dia"),
     ("fluxos", "Fluxos de trabalho"),
+    ("base-de-conhecimento", "Documentos da empresa"),
+    ("conteudo-e-marketing", "Conteúdo e marketing"),
+    ("ferramentas-de-marketing", "Ferramentas externas"),
     ("departamentos", "Departamentos"),
     ("governanca", "Governança e limites"),
 )
@@ -31,7 +34,7 @@ DEPARTMENTS = {
     "appraisal": ("Avaliação", "Métodos de mercado, renda e custo, além de vistoria técnica."),
     "legal": ("Jurídico", "Due diligence, contratos, direito locatício, litígios, privacidade e prevenção à lavagem de dinheiro."),
     "renovation": ("Reformas", "Escopo, orçamento, cronograma e qualidade das obras."),
-    "marketing": ("Marketing", "Campanhas, anúncios, conteúdo, mídia paga e captação de leads."),
+    "marketing": ("Marketing", "Marca, produção e manutenção de conteúdo, campanhas, anúncios, mídia paga e captação de leads."),
     "pre-sales": ("Pré-vendas", "Qualificação de leads, visitas e acompanhamento."),
     "sales": ("Vendas", "Propostas, financiamento, fechamento e comissões."),
     "crm": ("CRM", "Funil, segmentação, qualidade de dados e jornadas automatizadas."),
@@ -41,6 +44,7 @@ DEPARTMENTS = {
     "procurement": ("Suprimentos", "Fornecedores, prestadores e comparação de cotações."),
     "human-resources": ("Pessoas", "Recrutamento, admissão, desempenho e remuneração."),
     "technology-data": ("Tecnologia e dados", "Integrações, indicadores analíticos e segurança da informação."),
+    "knowledge": ("Base de conhecimento", "Documentos da empresa indexados em um banco vetorial para consulta pelos demais departamentos."),
     "jurisdictions": ("Jurisdições", "Regras do Brasil, dos Estados Unidos e da Europa usadas pelos demais."),
 }
 

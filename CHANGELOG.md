@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.7.0 - unreleased
+
+- New skill `tools-setup` in `rt-marketing`: Meta (WhatsApp Cloud API, Pages and Instagram, Ads), Google Analytics, Google Ads, Search Console, Business Profile and custom tools.
+- Permission per tool (read, draft, publish) as the company's decision; read-only connection check; publishing gate bound to approved content.
+- `company-setup` asks for external tools (`marketing-tools` item).
+- Network tools explain certificate errors.
+- Documentation reviewed for versions 0.4.0 to 0.7.0, with tests that keep it consistent.
+
+## 0.6.0 - unreleased
+
+- Content library in `rt-marketing`: versions, automatic checks, approval bound to the text, publication records, expiry, image rights, review dates and property events.
+- New skills `brand-setup`, `content-production`, `content-maintenance` and command `rt-content-review`.
+- `company-setup` asks for the brand (`brand` item).
+- Knowledge base categories `brand-guide`, `marketing-content` and `campaign`; search accepts several categories.
+
+## 0.5.0 - unreleased
+
+- New plugin `rt-knowledge`: company documents indexed in ChromaDB or Pinecone, with local or OpenAI compatible embeddings.
+- Personal data check, approval for data leaving the computer, update, removal and reindex.
+- `company-setup` asks for company documents (`knowledge-base` item); other skills consult the knowledge base.
+
 ## 0.4.0 - unreleased
 
 - New skill `company-setup`: asks for the company context, approval limits, collections ladder and the five missing leasing templates, and records who confirmed each item.

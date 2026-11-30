@@ -13,6 +13,14 @@ Run inside Claude Code, from the marketplace in this repository.
 /plugin install rt-crm@claude-rental-team
 ```
 
+## Messages in volume
+
+Automated journeys sent to many people go through the content library of `rt-marketing`, when installed.
+
+## Company documents
+
+When `rt-knowledge` is configured, the skills consult the company's documents. They never override the law in a reference or a confirmed company decision.
+
 ## Agents
 
 - `rt-pipeline-ops`

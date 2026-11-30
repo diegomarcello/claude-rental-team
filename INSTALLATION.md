@@ -1,19 +1,25 @@
 # Installation
 
-Run inside Claude Code.
+A guide in Portuguese with the same steps is in [docs](docs/README.md).
+
+## Requirements
+
+- Claude Code, signed in.
+- `python3`.
+- A project folder for your company, separate from this repository.
 
 ## Add the marketplace
 
-From a local clone:
-
-```
-/plugin marketplace add /path/to/claude-rental-team
-```
-
-From GitHub (once the files are pushed):
+Run inside Claude Code, from your company folder.
 
 ```
 /plugin marketplace add diegomarcello/claude-rental-team
+```
+
+This installs what has been pushed to GitHub. To use a local clone instead:
+
+```
+/plugin marketplace add /path/to/claude-rental-team
 ```
 
 ## Install plugins
@@ -22,6 +28,12 @@ Install `rt-executive` and `rt-jurisdictions` first; the other departments refer
 
 ```
 /plugin install rt-executive@claude-rental-team
+/plugin install rt-jurisdictions@claude-rental-team
+```
+
+Then the ones you use:
+
+```
 /plugin install rt-acquisitions@claude-rental-team
 /plugin install rt-appraisal@claude-rental-team
 /plugin install rt-legal@claude-rental-team
@@ -36,24 +48,74 @@ Install `rt-executive` and `rt-jurisdictions` first; the other departments refer
 /plugin install rt-procurement@claude-rental-team
 /plugin install rt-human-resources@claude-rental-team
 /plugin install rt-technology-data@claude-rental-team
-/plugin install rt-jurisdictions@claude-rental-team
+/plugin install rt-knowledge@claude-rental-team
 ```
 
 ## First use
-
-Open Claude Code in your company project and run:
 
 ```
 /rt-executive:company-setup
 ```
 
-It asks for, and records in `company-context.md`:
+It asks for, and records in `company-context.md`, one block at a time. Answering "later" is always allowed.
 
-1. The company context.
-2. The approval limits, row by row. Values in a filled example are not rules until you confirm them.
-3. The collections ladder.
-4. The five leasing templates that are still headings only: collection notice, receivables aging, lease summary, move inspection record and tenant application. Your versions are saved in `company-templates/` in your project.
+| Setup item | What it asks | Needs |
+|---|---|---|
+| `company-context` | Identification, markets, business lines, responsible people, fees and policies | `rt-executive` |
+| `approval-limits` | Each row of the approval table. Values in a filled example are not rules until confirmed | `rt-executive` |
+| `collections-ladder` | Days, actions, owners, approvers and guarantor deadlines | `rt-finance` for the collections work |
+| `template:collection-notice`, `template:receivables-aging` | Your model, a draft for review, or later | `rt-finance` |
+| `template:lease-summary`, `template:move-inspection-record`, `template:tenant-application` | The same | `rt-property-management` |
+| `knowledge-base` | Company documents, such as legal practices, to index | `rt-knowledge` |
+| `brand` | Brand profile, content rules and brand material | `rt-marketing` |
+| `marketing-tools` | Which external tools to connect and what each may do | `rt-marketing` |
 
-Claude Code has no step that runs during installation. Instead, `rt-executive` shows a reminder at the start of the first session after installation, and later whenever setup items are pending. The leasing skills also ask for what they need when you use them, even without `rt-executive`.
+Claude Code has no step that runs during installation. `rt-executive` shows a reminder at the start of the first session after installation, and later whenever setup items are pending. The leasing skills also ask for what they need when you use them, even without `rt-executive`.
 
-Never commit `company-context.md` to a public repository.
+## Knowledge base (optional)
+
+`rt-knowledge` indexes company documents in a vector database that you connect: ChromaDB (local folder or your server) or Pinecone. It also needs an embedding model: Ollama or the ChromaDB default (both local), or an OpenAI compatible service.
+
+```
+/rt-knowledge:knowledge-setup
+/rt-knowledge:knowledge-ingest
+```
+
+The setup installs Python packages only after you agree, in `private/knowledge/venv`. See [the plugin notes](knowledge/README.md) for what was tested and the limits.
+
+## Marketing (optional)
+
+```
+/rt-marketing:brand-setup
+/rt-marketing:rt-content-review
+/rt-marketing:tools-setup
+```
+
+Run the brand setup once, ask for content normally and review it regularly. Files are kept in `marketing-content/`. External tools start as read only; see [the plugin notes](marketing/README.md) for which of them can publish.
+
+## Protect your data
+
+In your company project, add to `.gitignore`:
+
+```
+/company-context.md
+/private/
+```
+
+Decide whether `company-templates/` and `marketing-content/` go into git. Never commit `company-context.md` to a public repository. API keys are set as environment variables and never typed into the chat.
+
+## Update
+
+```
+/plugin marketplace update claude-rental-team
+```
+
+Then update the installed plugins in the `/plugin` menu. Company files stay in your project.
+
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| No setup reminder | Check that `rt-executive` is installed and `python3` works, then start a new session |
+| Certificate verification failed (macOS, Python from python.org) | Run `Install Certificates.command` in the Python folder under Applications, or set `SSL_CERT_FILE=/etc/ssl/cert.pem`. Never disable verification |
+| PDF cannot be read | Install `pypdf`; scanned files need OCR first |

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferramentas externas · claude-rental-team</title>
+<meta name="description" content="Documentação do claude-rental-team: plugins para o Claude Code voltados à operação imobiliária.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="masthead">
+<a class="brand" href="index.html">claude-rental-team</a>
+<p>Documentação · versão 0.7.0 (rascunho)</p>
+<a class="repository" href="https://github.com/diegomarcello/claude-rental-team">Repositório</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Seções da documentação"><ol><li><a href="index.html">Visão geral</a></li><li><a href="como-funciona.html">Como funciona</a></li><li><a href="primeiros-passos.html">Primeiros passos</a></li><li><a href="dia-a-dia.html">Uso no dia a dia</a></li><li><a href="fluxos.html">Fluxos de trabalho</a></li><li><a href="base-de-conhecimento.html">Documentos da empresa</a></li><li><a href="conteudo-e-marketing.html">Conteúdo e marketing</a></li><li><a href="ferramentas-de-marketing.html" aria-current="page">Ferramentas externas</a></li><li><a href="departamentos.html">Departamentos</a></li><li><a href="governanca.html">Governança e limites</a></li></ol></nav>
+<main id="conteudo">
+<article>
+<h1>Ferramentas externas</h1>
+<p>A empresa pode conectar ao marketing as plataformas que já utiliza, como Meta e Google. Para cada uma, decide o que o Claude está autorizado a fazer.</p>
+<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">Nesta página</p><ul><li><a href="#configurar">Configurar</a></li><li><a href="#ferramentas">Ferramentas</a></li><li><a href="#niveis-de-permissao">Níveis de permissão</a></li><li><a href="#passos-da-conexao">Passos da conexão</a></li><li><a href="#publicar-por-uma-ferramenta">Publicar por uma ferramenta</a></li><li><a href="#regras-das-plataformas">Regras das plataformas</a></li><li><a href="#exemplos-de-pedidos">Exemplos de pedidos</a></li><li><a href="#problema-de-certificado-no-macos">Problema de certificado no macOS</a></li><li><a href="#o-que-foi-testado">O que foi testado</a></li></ul></nav>
+<aside class="callout"><p><strong>A decisão é da empresa.</strong> O padrão é somente leitura. Publicar, enviar mensagens ou ativar anúncios exige autorização registrada, texto aprovado e um pedido explícito naquele momento.</p></aside>
+<h2 id="configurar">Configurar</h2>
+<pre tabindex="0"><code>/rt-marketing:tools-setup</code></pre>
+<p>A mesma etapa é oferecida na <a href="primeiros-passos.html">configuração da empresa</a>. O Claude pergunta, uma ferramenta por vez, quais conectar, qual o nível de permissão e quem está decidindo.</p>
+<h2 id="ferramentas">Ferramentas</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Ferramenta</th><th scope="col">Conexão</th><th scope="col">Níveis possíveis</th><th scope="col">Publica pelo Claude?</th></tr></thead><tbody><tr><td>Meta Ads</td><td>Servidor MCP oficial ou chave</td><td>Leitura, rascunho, publicação</td><td>Sim, pelo servidor oficial, se autorizado</td></tr><tr><td>WhatsApp Business Platform, Cloud API (Meta)</td><td>Chave de API</td><td>Leitura, publicação</td><td>Não: uma pessoa envia</td></tr><tr><td>Página do Facebook e Instagram</td><td>Chave de API</td><td>Leitura, publicação</td><td>Não: uma pessoa publica</td></tr><tr><td>Perfil da Empresa no Google</td><td>Chave de API, após aprovação do Google</td><td>Leitura, publicação</td><td>Não: uma pessoa publica</td></tr><tr><td>Google Ads</td><td>Servidor MCP oficial</td><td>Leitura, rascunho</td><td>Não</td></tr><tr><td>Google Analytics 4</td><td>Servidor MCP oficial ou chave</td><td>Leitura</td><td>Não</td></tr><tr><td>Google Search Console</td><td>Chave de API</td><td>Leitura</td><td>Não</td></tr></tbody></table></div>
+<p>Para WhatsApp, Facebook, Instagram e Perfil da Empresa, não foi confirmado um servidor oficial. O nível de publicação registra a decisão da empresa, mas o envio continua manual.</p>
+<p>Outras plataformas podem ser registradas como ferramentas personalizadas, sem teste automático de conexão.</p>
+<aside class="callout"><p><strong>Servidor MCP</strong> é o conector pelo qual o Claude Code usa as funções de uma plataforma.</p></aside>
+<h2 id="niveis-de-permissao">Níveis de permissão</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Nível</th><th scope="col">O que o Claude pode fazer</th></tr></thead><tbody><tr><td>Leitura</td><td>Consultar dados e relatórios</td></tr><tr><td>Rascunho</td><td>Também criar rascunhos ou materiais que não ficam no ar</td></tr><tr><td>Publicação</td><td>Também publicar, enviar ou ativar, somente conteúdo aprovado e a pedido</td></tr></tbody></table></div>
+<p><strong>O limite efetivo são as permissões da chave de acesso.</strong> Para leitura, conceda na plataforma apenas permissões de leitura. A configuração lista quais conceder.</p>
+<h2 id="passos-da-conexao">Passos da conexão</h2>
+<ol><li><strong>Decidir.</strong> Escolher a ferramenta, o nível e o responsável.</li><li><strong>Obter a credencial</strong> na plataforma, com as permissões listadas.</li><li><strong>Definir a chave</strong> como variável de ambiente no terminal. <strong>Nunca a digite na conversa.</strong></li><li><strong>Instalar o servidor oficial,</strong> quando houver. O comando é executado por uma pessoa.</li><li><strong>Exigir confirmação.</strong> Adicionar às configurações do Claude Code a regra indicada, para que cada chamada à ferramenta peça permissão.</li><li><strong>Testar</strong> com uma consulta somente de leitura.</li></ol>
+<h2 id="publicar-por-uma-ferramenta">Publicar por uma ferramenta</h2>
+<p>Antes de qualquer publicação, o Claude deve:</p>
+<ol><li>Confirmar que a ferramenta está autorizada e que o texto atual está <a href="conteudo-e-marketing.html">aprovado e vigente</a>.</li><li>Mostrar o texto, o destino, o público e o custo, e pedir confirmação.</li><li>Usar somente as funções do servidor oficial. O pacote não tem código próprio de publicação: sem um servidor capaz de publicar, uma pessoa publica.</li><li>Criar anúncios pausados quando a ferramenta permitir.</li><li>Registrar a publicação.</li></ol>
+<p>Essas etapas são instruções ao modelo. As regras de confirmação do Claude Code e as permissões da chave são os controles que não dependem delas.</p>
+<h2 id="regras-das-plataformas">Regras das plataformas</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Tema</th><th scope="col">Cuidado</th></tr></thead><tbody><tr><td>Anúncios imobiliários na Meta</td><td>Declarar a categoria especial de habitação e o país; há restrições de segmentação por idade, gênero, CEP, raio e públicos semelhantes</td></tr><tr><td>Mensagens pelo WhatsApp</td><td>Exigem consentimento prévio; fora da janela de atendimento, apenas modelos aprovados</td></tr><tr><td>Perfil da Empresa no Google</td><td>O acesso à API depende de aprovação do Google</td></tr><tr><td>Google Analytics</td><td>Não adicionar a opção de escrita ao servidor oficial</td></tr></tbody></table></div>
+<h2 id="exemplos-de-pedidos">Exemplos de pedidos</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Pedido</th><th scope="col">Condição</th></tr></thead><tbody><tr><td>"Quais anúncios geraram mais contatos no mês?"</td><td>Leitura na plataforma de anúncios ou de análise</td></tr><tr><td>"Crie a campanha pausada para os imóveis aprovados"</td><td>Permissão de rascunho</td></tr><tr><td>"Publique o post aprovado no Instagram"</td><td>Permissão de publicação, conector capaz e confirmação</td></tr><tr><td>"Desconecte o Google Ads"</td><td>Remove o registro; revogue também a chave na plataforma</td></tr></tbody></table></div>
+<h2 id="problema-de-certificado-no-macos">Problema de certificado no macOS</h2>
+<p>Se o teste indicar falha de certificado e o Python tiver sido instalado pelo python.org, execute o arquivo <strong>Install Certificates.command</strong> da pasta do Python em Aplicativos. Nunca desative a verificação.</p>
+<h2 id="o-que-foi-testado">O que foi testado</h2>
+<p>Os endereços de teste de conexão responderam e recusaram uma chave inválida. Nenhuma ferramenta foi testada com uma conta real, e os comandos de instalação dos servidores vieram da documentação oficial. Faça o primeiro teste em uma conta sem dados de produção.</p>
+</article>
+<nav class="pager" aria-label="Páginas vizinhas"><a rel="prev" href="conteudo-e-marketing.html"><span>Anterior</span> Conteúdo e marketing</a><a rel="next" href="departamentos.html"><span>Próxima</span> Departamentos</a></nav>
+<footer>
+<p>Projeto independente distribuído sob a licença GPL versão 2. Claude e Claude Code são produtos da Anthropic.</p>
+<p>O conteúdo é um rascunho e não constitui parecer jurídico, tributário ou de avaliação.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

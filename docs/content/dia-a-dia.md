@@ -40,9 +40,12 @@ As cadências abaixo são um ponto de partida. O pacote não define responsávei
 | Diariamente | Triar chamados de manutenção | `rt-property-management:maintenance-requests` |
 | Semanalmente | Retomar contatos em aberto | `rt-pre-sales:follow-up-cadence` |
 | Semanalmente | Atualizar a projeção de caixa | `rt-finance:cash-flow-forecast` |
+| Semanalmente | Revisar conteúdo publicado | `/rt-marketing:rt-content-review` |
 | Mensalmente | Repassar valores aos proprietários | `rt-finance:owner-payouts` |
 | Mensalmente | Fechar o mês e revisar indicadores | `rt-finance:financial-close`, `rt-executive:company-kpis` |
 | No aniversário do contrato | Reajustar o aluguel | `rt-property-management:lease-administration` |
+| Quando um imóvel é vendido, alugado ou muda de preço | Atualizar ou retirar o conteúdo | `rt-marketing:content-maintenance` |
+| Quando um documento da empresa muda | Atualizar a base de conhecimento | `rt-knowledge:knowledge-ingest` |
 | A cada nova locação | Analisar pretendente, contratar e vistoriar | `rt-property-management:tenant-screening`, `rt-legal:contract-drafting-review`, `rt-property-management:move-inspections` |
 
 ## Pedidos por área
@@ -52,7 +55,9 @@ As cadências abaixo são um ponto de partida. O pacote não define responsávei
 | Locação | "Brasil. Monte o dossiê de análise do pretendente com os documentos anexados e aponte o que falta" |
 | Financeiro | "Brasil. Prepare o demonstrativo de repasse do mês com taxa de administração de 10% e um reparo autorizado de R$ 350,00" |
 | Jurídico | "Brasil. Revise esta minuta de locação residencial e liste cláusulas em risco" |
-| Marketing | "Escreva o anúncio deste apartamento sem linguagem discriminatória" |
+| Marketing | "Escreva o anúncio do imóvel AP-101 para o portal e registre para aprovação" |
+| Marketing | "O AP-101 foi alugado: o que precisa sair do ar?" |
+| Documentos | "O que a nossa prática jurídica diz sobre caução?" |
 | Vendas | "Brasil. Simule o financiamento nos sistemas SAC e Price e mostre o comprometimento de renda" |
 | Avaliação | "Faça a análise comparativa de mercado com estas seis amostras" |
 | Obras | "Monte o escopo e o orçamento da reforma deste imóvel, com contingência" |
@@ -101,6 +106,8 @@ O prazo padrão é de três dias úteis. Feriados precisam ser informados, ou a 
 | Aprovador indicado | Levar a entrega a essa pessoa |
 | Referência em rascunho | Pedir revisão profissional para o que for decisivo |
 | Avisos do cálculo | Conferir contrato e premissas |
+| Trecho citado de documento da empresa | Abrir o original e verificar se está aprovado |
+| Erros da verificação de conteúdo | Corrigir o texto antes de aprovar |
 
 ## Antes de usar uma entrega
 

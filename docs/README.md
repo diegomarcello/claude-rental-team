@@ -16,6 +16,8 @@ python3 docs/build.py
 python3 -m unittest discover -s tests
 ```
 
+Para criar uma página, adicione o arquivo em `content/` e o inclua em `PAGES`, no `build.py`. Um departamento novo também precisa de uma entrada em `DEPARTMENTS`.
+
 Gere novamente depois de editar o texto ou de mudar plugins, skills, comandos, agentes ou fluxos. O catálogo e os fluxos são lidos do repositório. O teste falha se os arquivos `.html` estiverem desatualizados.
 
 ## Ver localmente

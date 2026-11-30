@@ -20,6 +20,9 @@ ITEMS = (
     "template:lease-summary",
     "template:move-inspection-record",
     "template:tenant-application",
+    "knowledge-base",
+    "brand",
+    "marketing-tools",
 )
 MAX_BYTES = 1_000_000
 

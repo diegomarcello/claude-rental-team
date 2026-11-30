@@ -13,6 +13,14 @@ Run inside Claude Code, from the marketplace in this repository.
 /plugin install rt-finance@claude-rental-team
 ```
 
+## Calculations and setup questions
+
+Brazil scripts: late charges (`accounts-receivable`) and owner payout (`owner-payouts`). `collections` and `accounts-receivable` ask for the collections ladder and their missing template when used.
+
+## Company documents
+
+When `rt-knowledge` is configured, the skills consult the company's documents. They never override the law in a reference or a confirmed company decision.
+
 ## Agents
 
 - `rt-ap-ar-controller`

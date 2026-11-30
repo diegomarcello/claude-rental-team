@@ -1,9 +1,9 @@
 ---
 name: company-setup
-description: "Use right after installing the rental team plugins, or when company setup is incomplete: asks the user for the company context, confirms approval limits, defines the collections ladder and completes the missing leasing templates. PT: Configuração inicial da empresa, alçadas, régua de cobrança e templates."
+description: "Use right after installing the rental team plugins, or when company setup is incomplete: asks the user for the company context, confirms approval limits, defines the collections ladder, completes the missing leasing templates, collects company documents such as legal practices sets up the marketing brand and connects external tools. PT: Configuração inicial da empresa, alçadas, régua, templates, documentos, marca e ferramentas."
 license: GPL-2.0-only
 metadata:
-  version: 0.4.0
+  version: 0.7.0
   category: executive
   status: draft
 ---
@@ -16,7 +16,7 @@ Collect the company decisions that the other skills depend on, and record who co
 
 1. Look for `company-context.md` in the working project. Never overwrite an existing one.
 2. If it is missing, ask the user's language and create it from [the questionnaire](../router-executive/assets/company-context.md) or the [Portuguese version](../router-executive/assets/company-context.pt-BR.md).
-3. If it has no `Setup status` section, append [the status table](assets/setup-status.md). Content that was already in the file stays unconfirmed until the user confirms it.
+3. If it has no `Setup status` section, append [the status table](assets/setup-status.md). If the table lacks an item of that file, add the row as `pending`. Content that was already in the file stays unconfirmed until the user confirms it.
 4. If the project is a git repository and `.gitignore` does not cover `/company-context.md` and `/private/`, say so and offer to add both.
 5. Tell the user which items are not `confirmed` or `not-applicable`, and ask only about those.
 
@@ -56,6 +56,34 @@ For each, ask which applies:
 4. **Not needed:** mark `not-applicable` and write why.
 
 `<country>` is `brazil`, `united-states` or `europe`. Never write inside a plugin folder: updates replace it.
+
+### 5. `knowledge-base`: company documents
+
+Ask whether the company wants to send its own documents, such as legal practices, opinions, contract templates, policies and procedures, so that the other skills can consult them. Explain that this indexes them in a vector database that the company connects (ChromaDB or Pinecone) with an embedding model.
+
+1. **Yes:** run `rt-knowledge:knowledge-setup`, then `rt-knowledge:knowledge-ingest`. If the `rt-knowledge` plugin is not installed, ask the user to run `/plugin install rt-knowledge@claude-rental-team`.
+2. **Later:** keep `pending`.
+3. **Not needed:** mark `not-applicable` and write why.
+
+Mark `confirmed` only when the connection passed the check and the user says which documents were sent, or that they will be sent later.
+
+### 6. `brand`: marketing and content
+
+Ask whether the company wants to set up its brand profile and content rules and send brand material, past campaigns and listings.
+
+1. **Yes:** run `rt-marketing:brand-setup`. If the `rt-marketing` plugin is not installed, ask the user to run `/plugin install rt-marketing@claude-rental-team`.
+2. **Later:** keep `pending`.
+3. **Not needed:** mark `not-applicable` and write why.
+
+### 7. `marketing-tools`: external tools
+
+Ask which external marketing tools the company wants to connect, such as Meta (WhatsApp, Instagram, Ads), Google Analytics or Google Ads.
+
+1. **Some:** run `rt-marketing:tools-setup`.
+2. **Later:** keep `pending`.
+3. **None:** mark `not-applicable`.
+
+Whether Claude may publish through a tool is the company's decision, recorded for each tool. Never assume it.
 
 ## Record
 

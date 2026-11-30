@@ -21,8 +21,8 @@ The content architecture document `02` names 48 templates without template text.
 |---|---|
 | Title due diligence checklist | [due-diligence-checklist](../legal/skills/title-due-diligence/assets/due-diligence-checklist.md) (headings only) |
 | Registry risk opinion | [registry-risk-opinion](../legal/skills/title-due-diligence/assets/registry-risk-opinion.brazil.md) (Brazil draft only) |
-| Residential lease agreement | [lease-agreement](../legal/skills/contract-drafting-review/assets/lease-agreement.md) (headings only) |
-| Commercial lease agreement | [lease-agreement](../legal/skills/contract-drafting-review/assets/lease-agreement.md) (headings only) |
+| Residential lease agreement | [lease-agreement-residential](../legal/skills/contract-drafting-review/assets/lease-agreement-residential.brazil.md) (Brazil draft); [other countries](../legal/skills/contract-drafting-review/assets/lease-agreement.md) headings only |
+| Commercial lease agreement | [lease-agreement-commercial](../legal/skills/contract-drafting-review/assets/lease-agreement-commercial.brazil.md) (Brazil draft); [other countries](../legal/skills/contract-drafting-review/assets/lease-agreement.md) headings only |
 | Property management agreement | [management-agreement](../legal/skills/contract-drafting-review/assets/management-agreement.brazil.md) (Brazil draft only) |
 | Sale authorization or mandate | [brokerage-agreement](../legal/skills/contract-drafting-review/assets/brokerage-agreement.md) (headings only) |
 | Extrajudicial default notice | [formal-notice](../legal/skills/disputes-eviction/assets/formal-notice.md) (headings only) |
@@ -58,9 +58,9 @@ The content architecture document `02` names 48 templates without template text.
 
 | Template | File |
 |---|---|
-| Tenant approval file | [tenant-application](../property-management/skills/tenant-screening/assets/tenant-application.md) (headings only) |
+| Tenant approval file | [tenant-screening-dossier](../property-management/skills/tenant-screening/assets/tenant-screening-dossier.brazil.md) (Brazil draft); [application form](../property-management/skills/tenant-screening/assets/tenant-application.md) headings only |
 | Annual rent adjustment notice | [rent-adjustment-notice](../property-management/skills/lease-administration/assets/rent-adjustment-notice.brazil.md) (Brazil draft only) |
-| Move-in and move-out inspection record | [move-inspection-record](../property-management/skills/move-inspections/assets/move-inspection-record.md) (headings only) |
+| Move-in and move-out inspection record | [inspection-report](../property-management/skills/move-inspections/assets/inspection-report.brazil.md) (Brazil draft); [record](../property-management/skills/move-inspections/assets/move-inspection-record.md) headings only |
 | Maintenance work order | [maintenance-ticket](../property-management/skills/maintenance-requests/assets/maintenance-ticket.md) (headings only) |
 | Condominium assembly proxy | [assembly-proxy](../property-management/skills/condo-administration/assets/assembly-proxy.brazil.md) (Brazil draft only) |
 | Key handover record | [handover-record](../post-sales/skills/property-handover/assets/handover-record.md) (headings only) |
@@ -74,8 +74,12 @@ The content architecture document `02` names 48 templates without template text.
 | Accounts payable three-way check | [three-way-match](../finance/skills/accounts-payable/assets/three-way-match.brazil.md) (Brazil draft only) |
 | Collection ladder D+1 to D+30 | [collection-notice](../finance/skills/collections/assets/collection-notice.md) (headings only) |
 | 13-week cash flow | [cash-flow-forecast](../finance/skills/cash-flow-forecast/assets/cash-flow-forecast.md) (headings only) |
-| Owner payout statement | [owner-statement](../finance/skills/owner-payouts/assets/owner-statement.md) (headings only) |
+| Owner payout statement | [owner-statement](../finance/skills/owner-payouts/assets/owner-statement.brazil.md) (Brazil draft); [other countries](../finance/skills/owner-payouts/assets/owner-statement.md) headings only |
 | Business day 5 close checklist | [close-checklist](../finance/skills/financial-close/assets/close-checklist.md) (headings only) |
 | Associate broker agreement | [associate-broker-agreement](../human-resources/skills/employee-onboarding/assets/associate-broker-agreement.brazil.md) (Brazil draft only) |
 | Access control and security matrix | [access-matrix](../technology-data/skills/information-security/assets/access-matrix.brazil.md) (Brazil draft only) |
 | BI dimensional schema | [report-specification](../technology-data/skills/bi-reporting/assets/report-specification.md) (headings only) |
+
+## Company versions
+
+The setup questions ask each company for its own version of the leasing templates that are headings only, or a draft for review. They are saved in `company-templates/` in the company project, not in this repository.

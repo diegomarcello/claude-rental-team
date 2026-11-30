@@ -13,6 +13,10 @@ Run inside Claude Code, from the marketplace in this repository.
 /plugin install rt-legal@claude-rental-team
 ```
 
+## Company documents
+
+When `rt-knowledge` is configured, the skills consult the company's documents. They never override the law in a reference or a confirmed company decision.
+
 ## Agents
 
 - `rt-title-diligence`

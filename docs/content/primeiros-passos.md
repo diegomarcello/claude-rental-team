@@ -5,8 +5,15 @@ A instalação é feita dentro do Claude Code. Em seguida, a empresa registra su
 ## Requisitos
 
 - Claude Code instalado e autenticado.
-- `python3` disponível no computador, para o aviso de configuração e para os cálculos.
+- `python3` disponível no computador, para o aviso de configuração, os cálculos, os documentos e o marketing.
 - Uma pasta de trabalho da empresa, separada deste repositório.
+
+| Opcional | Quando é preciso |
+|---|---|
+| ChromaDB ou conta no Pinecone | Para indexar [documentos da empresa](base-de-conhecimento.md) |
+| Ollama ou serviço de vetorização | Para transformar os documentos em vetores |
+| Pacote `pypdf` | Para ler arquivos PDF |
+| Contas e chaves das plataformas | Para as [ferramentas externas](ferramentas-de-marketing.md) |
 
 ## 1. Adicionar o catálogo
 
@@ -33,6 +40,8 @@ Depois, instale os departamentos do seu tipo de operação.
 | Venda e corretagem | `rt-marketing`, `rt-pre-sales`, `rt-sales`, `rt-appraisal`, `rt-legal`, `rt-finance`, `rt-post-sales` |
 | Compra, reforma e revenda | `rt-acquisitions`, `rt-appraisal`, `rt-legal`, `rt-renovation`, `rt-procurement`, `rt-marketing`, `rt-finance` |
 
+Para indexar documentos próprios, acrescente `rt-knowledge`.
+
 Cada departamento é instalado com o mesmo formato:
 
 ```
@@ -49,7 +58,7 @@ A lista completa está em [Departamentos](departamentos.md). Se o Claude Code pe
 /rt-executive:company-setup
 ```
 
-A configuração pergunta, um bloco por vez:
+A configuração pergunta, um bloco por vez. Os três últimos itens são opcionais e dependem dos plugins correspondentes.
 
 | Item | O que informar |
 |---|---|
@@ -57,8 +66,11 @@ A configuração pergunta, um bloco por vez:
 | Alçadas de aprovação | Cada linha da matriz: operação, limite, quem solicita, quem aprova e evidência |
 | Régua de cobrança | Dias, ação, canal, responsável, aprovador e prazo de aviso ao garantidor |
 | Modelos de locação | Notificação de cobrança, aging de recebíveis, resumo do contrato, registro de vistoria e ficha do pretendente |
+| Documentos da empresa | Práticas jurídicas, pareceres, modelos, políticas e procedimentos para a [base de conhecimento](base-de-conhecimento.md) |
+| Marca e conteúdo | Perfil da marca, textos obrigatórios, termos vetados, prazos de revisão e materiais de [marketing](conteudo-e-marketing.md) |
+| Ferramentas externas | Quais [ferramentas de marketing](ferramentas-de-marketing.md) conectar e o que cada uma pode fazer |
 
-Para cada modelo, é possível indicar um documento próprio sem dados pessoais, pedir uma minuta para revisão, deixar para depois ou marcar que não se aplica. Responder "depois" é sempre permitido: o item fica pendente.
+Para cada modelo de locação, é possível indicar um documento próprio sem dados pessoais, pedir uma minuta para revisão, deixar para depois ou marcar que não se aplica. Responder "depois" é sempre permitido: o item fica pendente.
 
 > **Quando o aviso aparece.** O Claude Code não executa nada durante a instalação. O `rt-executive` mostra um lembrete na primeira sessão depois de instalado e volta a mostrá-lo enquanto o `company-context.md` do projeto tiver pendências. As skills de locação também perguntam o que precisam no momento do uso.
 
@@ -71,13 +83,21 @@ Se a pasta da empresa for um repositório git, inclua no arquivo `.gitignore`:
 /private/
 ```
 
-Avalie também se `company-templates/` deve ficar fora do repositório.
+Avalie também se `company-templates/` e `marketing-content/` devem ficar fora do repositório. Chaves de acesso são definidas como variáveis de ambiente e nunca digitadas na conversa.
 
 ## 5. Conferir
 
 - Execute `/plugin` e confirme que os departamentos aparecem como instalados.
 - Abra o `company-context.md` e revise a tabela `Setup status`.
 - Faça um pedido de teste com dados fictícios, como os de [Uso no dia a dia](dia-a-dia.md).
+
+## Problemas comuns
+
+| Sintoma | O que fazer |
+|---|---|
+| O aviso de configuração não aparece | Conferir se `rt-executive` está instalado e se `python3` funciona, e abrir nova sessão |
+| Falha de certificado no macOS, com Python do python.org | Executar **Install Certificates.command** na pasta do Python em Aplicativos. Nunca desativar a verificação |
+| Um PDF não é lido | Instalar `pypdf`; documentos digitalizados precisam de reconhecimento de texto |
 
 ## Atualizações
 
