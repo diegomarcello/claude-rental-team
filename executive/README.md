@@ -15,7 +15,7 @@ Run inside Claude Code, from the marketplace in this repository.
 
 ## First use
 
-Run `/rt-executive:company-setup` in your company project. It asks for the company context, approval limits, collections ladder, missing leasing templates, company documents, marketing brand and external tools.
+Run `/rt-executive:company-setup` in your company project. It asks for the company context, approval limits, collections ladder, missing leasing templates, company documents, marketing brand, external tools and market listings.
 
 A session start hook (`hooks/setup_check.py`, needs `python3`) reminds you once after installation, and then whenever the project's `company-context.md` has pending items. It reads only the `Setup status` table.
 

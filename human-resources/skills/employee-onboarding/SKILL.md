@@ -3,7 +3,7 @@ name: employee-onboarding
 description: "Use when the task is to execute documentary, contractual, and IT onboarding while strictly separating statutory employees from independent associate brokers. Covers Brazil, US and Europe. PT: Admissão de Empregados e Credenciamento de Corretores Associados."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: human-resources
   status: draft
 ---

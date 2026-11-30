@@ -3,7 +3,7 @@ name: technical-inspection
 description: "Use when the task is to perform pre-acquisition or pre-handover physical inspection covering structure, roof, waterproofing, electrical, plumbing, and HVAC, classifying severity and specialist escalation triggers. Covers Brazil, US and Europe. PT: Vistoria Técnica de Engenharia e Diagnóstico de Patologias."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: appraisal
   status: draft
 ---

@@ -3,7 +3,7 @@ name: commission-calculation
 description: "Use when the task is to calculate gross brokerage commission, tax/franchise deductions, splits across listing agent, buyer/leasing agent, management, and co-brokers, and verify payout triggers. Covers Brazil, US and Europe. PT: Cálculo e Rateio de Comissões de Venda e Locação."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: sales
   status: draft
 ---

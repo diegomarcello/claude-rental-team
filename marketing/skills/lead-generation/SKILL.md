@@ -3,7 +3,7 @@ name: lead-generation
 description: "Use when the task is to design web forms, click-to-WhatsApp flows, and landing pages with minimal friction fields, auditable consent timestamps (LGPD/TCPA/GDPR), and end-to-end UTM attribution. Covers Brazil, US and Europe. PT: Captura de Leads, Consentimento e Atribuição de Origem."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: marketing
   status: draft
 ---

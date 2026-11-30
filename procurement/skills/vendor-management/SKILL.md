@@ -3,7 +3,7 @@ name: vendor-management
 description: "Use when the task is to vet and monitor contractors and suppliers by verifying tax status, insurance (General Liability / Workers' Comp), trade licenses, and independent-contractor compliance. Covers Brazil, US and Europe. PT: Homologação de Fornecedores e Mitigação de Risco Trabalhista."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: procurement
   status: draft
 ---

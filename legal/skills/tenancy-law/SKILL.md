@@ -3,7 +3,7 @@ name: tenancy-law
 description: "Use when the task is to resolve day-to-day operational questions on landlord-tenant rights and duties (improvements, right of first refusal, subletting, sale of tenant-occupied property, repair allocation). Covers Brazil, US and Europe. PT: Consultoria de Direito Locatício e Jurisprudência."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: legal
   status: draft
 ---

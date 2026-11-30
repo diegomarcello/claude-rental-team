@@ -15,3 +15,4 @@ Claude changes a row only after the user answers. Status is `pending`, `confirme
 | knowledge-base | pending | | | |
 | brand | pending | | | |
 | marketing-tools | pending | | | |
+| market-data | pending | | | |

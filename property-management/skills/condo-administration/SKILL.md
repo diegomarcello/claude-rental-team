@@ -3,7 +3,7 @@ name: condo-administration
 description: "Use when the task is to manage condominium/HOA obligations for managed properties, separate ordinary operating charges (tenant) from extraordinary capital assessments (landlord), and represent owners at assemblies via proxy. Covers Brazil, US and Europe. PT: Interface com Condomínios, Assembleias e Rateio de Despesas."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: property-management
   status: draft
 ---

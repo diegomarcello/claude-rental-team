@@ -3,7 +3,7 @@ name: router-post-sales
 description: "Use when a Post Sales request needs routing to the right skill: complaint-resolution, customer-retention, property-handover, warranty-claims."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: post-sales
   status: draft
 ---

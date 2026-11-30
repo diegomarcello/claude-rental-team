@@ -4,7 +4,7 @@ Rental company team for Brazil, the US and Europe designed for Claude.
 
 Agents, skills, commands and templates to run a real estate company: buying, appraisal, sales, renovation and property management, plus the supporting departments.
 
-> **Status: draft (v0.7.0).** Skills carry reference content for Brazil, the United States and Europe, pending professional review. A Brazil leasing pilot adds draft templates and four calculation scripts. Many templates are still headings only. Read [CONTENT-REVIEW.md](CONTENT-REVIEW.md) before use. Nothing here is legal, tax or valuation advice.
+> **Status: draft (v0.8.0).** Skills carry reference content for Brazil, the United States and Europe, pending professional review. A Brazil leasing pilot adds draft templates and four calculation scripts. Many templates are still headings only. Read [CONTENT-REVIEW.md](CONTENT-REVIEW.md) before use. Nothing here is legal, tax or valuation advice.
 
 ## What it covers
 
@@ -15,22 +15,23 @@ Agents, skills, commands and templates to run a real estate company: buying, app
 | Company documents | Optional: legal practices, templates and policies indexed in ChromaDB or Pinecone, and consulted by the other skills | [knowledge](knowledge/) |
 | Marketing content | Brand profile, versions, checks, approval, publication records and maintenance | [marketing](marketing/) |
 | External marketing tools | Optional: Meta, Google Analytics, Google Ads and others, with a permission per tool (read by default) | [marketing](marketing/) |
+| Market data | Optional: listings from auction and agency sites in a local, MongoDB or Supabase database, run on demand or on a schedule | [property-management](property-management/) |
 | Calculations | Late charges, owner payout, rent adjustment and fine, SAC and Price simulation (Brazil) | finance, property-management, sales |
 
 ## First use
 
 1. [Install](INSTALLATION.md) `rt-executive`, `rt-jurisdictions` and the departments you use.
-2. Run `/rt-executive:company-setup` in your company project. It asks for the company context, approval limits, collections ladder, missing leasing templates, company documents, marketing brand and external tools.
+2. Run `/rt-executive:company-setup` in your company project. It asks for the company context, approval limits, collections ladder, missing leasing templates, company documents, marketing brand, external tools and market listings.
 
 ## Requirements
 
 - Claude Code.
-- `python3` for the setup reminder, the calculations, the knowledge base and the marketing tools.
-- Optional: `chromadb` or a Pinecone account, an embedding service, `pypdf` for PDF files, and accounts of the marketing tools you connect.
+- `python3` for the setup reminder, the calculations, the knowledge base, the marketing tools and the market data collector.
+- Optional: `chromadb` or a Pinecone account, an embedding service, `pypdf` for PDF files, accounts of the marketing tools you connect, and `pymongo` or a Supabase project for the market data copy.
 
 ## Departments
 
-17 plugins, 42 agents, 84 skills, 22 commands.
+17 plugins, 42 agents, 87 skills, 23 commands.
 
 | Folder | Scope | Agents | Skills | Commands |
 |---|---|---|---|---|
@@ -46,7 +47,7 @@ Agents, skills, commands and templates to run a real estate company: buying, app
 | [post-sales](post-sales/) | Handover, warranty, complaints and customer retention. | 3 | 5 | 0 |
 | [pre-sales](pre-sales/) | Lead qualification, visit scheduling and follow-up before the sales stage. | 2 | 4 | 1 |
 | [procurement](procurement/) | Suppliers, contractors and quote comparison. | 1 | 3 | 1 |
-| [property-management](property-management/) | Leasing, tenants, inspections, maintenance and condominium administration. | 4 | 6 | 3 |
+| [property-management](property-management/) | Leasing, tenants, inspections, maintenance, condominium administration and market listing collection. | 4 | 9 | 4 |
 | [renovation](renovation/) | Scope, budget, schedule and quality control of renovation works. | 3 | 5 | 2 |
 | [sales](sales/) | Proposals, negotiation, financing, closing and commissions. | 3 | 5 | 3 |
 | [technology-data](technology-data/) | Systems integration, business intelligence and information security. | 1 | 4 | 0 |

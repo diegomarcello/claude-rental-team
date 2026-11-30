@@ -1,6 +1,6 @@
 # Visão geral
 
-O claude-rental-team é um conjunto de plugins para o Claude Code que organiza o trabalho de uma empresa imobiliária: compra, avaliação, venda, reforma e administração de imóveis, com as áreas de apoio. O conteúdo cobre Brasil, Estados Unidos e Europa. A empresa pode acrescentar os próprios documentos, organizar o conteúdo de marketing e conectar ferramentas externas.
+O claude-rental-team é um conjunto de plugins para o Claude Code que organiza o trabalho de uma empresa imobiliária: compra, avaliação, venda, reforma e administração de imóveis, com as áreas de apoio. O conteúdo cobre Brasil, Estados Unidos e Europa. A empresa pode acrescentar os próprios documentos, organizar o conteúdo de marketing, conectar ferramentas externas e coletar anúncios do mercado.
 
 {{numeros}}
 
@@ -30,6 +30,7 @@ O claude-rental-team é um conjunto de plugins para o Claude Code que organiza o
 
 - Não aprova, assina, paga nem protocola, e não publica ou envia comunicações por conta própria.
 - Não substitui advogado, contador, engenheiro ou avaliador habilitado.
+- Não coleta sites sem aprovação de uma pessoa, nem contorna bloqueios.
 - Não se conecta a nenhum serviço por conta própria, e não traz integração pronta com bancos, sistemas de gestão ou portais imobiliários.
 - Não inventa alçadas, taxas ou políticas que a empresa não definiu.
 
@@ -40,6 +41,7 @@ O claude-rental-team é um conjunto de plugins para o Claude Code que organiza o
 | Documentos da empresa | Indexar práticas jurídicas, modelos e políticas em um banco vetorial | [Documentos da empresa](base-de-conhecimento.md) |
 | Conteúdo e marketing | Registrar a marca, aprovar textos e manter o que está publicado | [Conteúdo e marketing](conteudo-e-marketing.md) |
 | Ferramentas externas | Conectar Meta, Google Analytics, Google Ads e outras | [Ferramentas externas](ferramentas-de-marketing.md) |
+| Coleta de mercado | Reunir imóveis de sites de leilões e imobiliárias em um banco de dados | [Coleta de mercado](coleta-de-mercado.md) |
 
 ## Por onde começar
 

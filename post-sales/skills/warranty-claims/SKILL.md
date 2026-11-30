@@ -3,7 +3,7 @@ name: warranty-claims
 description: "Use when the task is to triage post-handover defect claims distinguishing statutory/contractual builder warranties from owner lack of maintenance, enforcing cure obligations within statutory limitation periods. Covers Brazil, US and Europe. PT: Gestão de Garantias Construtivas e Vícios Ocultos."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: post-sales
   status: draft
 ---

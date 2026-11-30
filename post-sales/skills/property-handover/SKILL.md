@@ -3,7 +3,7 @@ name: property-handover
 description: "Use when the task is to formalize physical handover of sold or renovated properties via Key Handover Certificate, delivery of manuals/warranties/as-built plans, and utility/property-tax account transfers. Covers Brazil, US and Europe. PT: Entrega de Chaves, Manuais e Transferência de Titularidade."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: post-sales
   status: draft
 ---

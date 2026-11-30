@@ -3,7 +3,7 @@ name: deal-feasibility
 description: "Use when the task is to model full acquisition cash flows including entry closing costs, carrying costs, CapEx/renovation, exit selling costs, taxes, and return metrics (Net Margin, ROI, IRR, NPV) across base, upside, and downside scenarios. Covers Brazil, US and Europe. PT: Estudo de Viabilidade Econômico-Financeira (ROI, TIR, VPL)."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: acquisitions
   status: draft
 ---

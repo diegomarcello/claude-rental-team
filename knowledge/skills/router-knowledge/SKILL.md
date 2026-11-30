@@ -3,7 +3,7 @@ name: router-knowledge
 description: "Use when a Knowledge request needs routing to the right skill: knowledge-setup, knowledge-ingest, knowledge-search."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: knowledge
   status: draft
 ---

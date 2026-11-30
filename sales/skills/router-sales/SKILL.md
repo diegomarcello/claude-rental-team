@@ -3,7 +3,7 @@ name: router-sales
 description: "Use when a Sales request needs routing to the right skill: closing-checklist, commission-calculation, financing-simulation, proposal-negotiation."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: sales
   status: draft
 ---

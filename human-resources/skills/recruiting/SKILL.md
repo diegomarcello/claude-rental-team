@@ -3,7 +3,7 @@ name: recruiting
 description: "Use when the task is to draft job descriptions, verify mandatory brokerage/professional licenses, and run structured interviews free of discriminatory inquiries. Covers Brazil, US and Europe. PT: Recrutamento, Licenças Profissionais e Seleção Sem Viés."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: human-resources
   status: draft
 ---

@@ -3,7 +3,7 @@ name: tools-setup
 description: "Use when the company wants to connect, configure, test or disconnect external marketing tools such as Meta (WhatsApp Cloud API, Pages, Instagram, Ads), Google Analytics, Google Ads, Search Console or Business Profile, or decide whether Claude may publish through them. PT: Configuração de ferramentas externas de marketing."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: marketing
   status: draft
 ---

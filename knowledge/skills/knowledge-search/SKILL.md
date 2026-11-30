@@ -3,7 +3,7 @@ name: knowledge-search
 description: "Use when an answer can depend on the company's own documents, such as internal legal practices, contract templates, policies or procedures indexed in the knowledge base. PT: Consulta aos documentos da empresa."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: knowledge
   status: draft
 ---

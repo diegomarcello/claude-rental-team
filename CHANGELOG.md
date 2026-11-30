@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 - unreleased
+
+- Market data collection in `rt-property-management`: auction and agency sources, extraction rules, change history, local SQLite with copy to MongoDB or Supabase, CSV export.
+- Safeguards: terms approval per source, robots.txt, pause between requests, stop on refusal, no logins, personal data removed.
+- New skills `market-data-setup`, `market-data-collect`, `market-data-schedule` and command `rt-market-collect`.
+- `company-setup` asks about market listings (`market-data` item).
+
 ## 0.7.0 - unreleased
 
 - New skill `tools-setup` in `rt-marketing`: Meta (WhatsApp Cloud API, Pages and Instagram, Ads), Google Analytics, Google Ads, Search Console, Business Profile and custom tools.

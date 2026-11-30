@@ -3,7 +3,7 @@ name: knowledge-ingest
 description: "Use when the user wants to send, index, update, list or delete company documents such as legal practices, opinions, contract templates, policies or procedures in the knowledge base. PT: Envio e indexação de documentos da empresa."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: knowledge
   status: draft
 ---

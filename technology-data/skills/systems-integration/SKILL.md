@@ -3,7 +3,7 @@ name: systems-integration
 description: "Use when the task is to design and document integrations across CRM, ERP/PMS, listing portals, e-signature, banking rails, and `claude-rental-team` MCP servers. Covers Brazil, US and Europe. PT: Integração de Sistemas, APIs e Conectores MCP."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: technology-data
   status: draft
 ---

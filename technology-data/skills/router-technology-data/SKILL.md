@@ -3,7 +3,7 @@ name: router-technology-data
 description: "Use when a Technology Data request needs routing to the right skill: bi-reporting, information-security, systems-integration."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: technology-data
   status: draft
 ---

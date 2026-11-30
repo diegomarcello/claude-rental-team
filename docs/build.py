@@ -24,6 +24,7 @@ PAGES = (
     ("base-de-conhecimento", "Documentos da empresa"),
     ("conteudo-e-marketing", "Conteúdo e marketing"),
     ("ferramentas-de-marketing", "Ferramentas externas"),
+    ("coleta-de-mercado", "Coleta de mercado"),
     ("departamentos", "Departamentos"),
     ("governanca", "Governança e limites"),
 )
@@ -38,7 +39,7 @@ DEPARTMENTS = {
     "pre-sales": ("Pré-vendas", "Qualificação de leads, visitas e acompanhamento."),
     "sales": ("Vendas", "Propostas, financiamento, fechamento e comissões."),
     "crm": ("CRM", "Funil, segmentação, qualidade de dados e jornadas automatizadas."),
-    "property-management": ("Administração de imóveis", "Locação, inquilinos, vistorias, manutenção e condomínio."),
+    "property-management": ("Administração de imóveis", "Locação, inquilinos, vistorias, manutenção, condomínio e coleta de anúncios do mercado."),
     "post-sales": ("Pós-venda", "Entrega de chaves, garantias, reclamações e retenção."),
     "finance": ("Financeiro", "Pagamentos, recebimentos, cobrança, caixa, repasses, fechamento e tributos."),
     "procurement": ("Suprimentos", "Fornecedores, prestadores e comparação de cotações."),

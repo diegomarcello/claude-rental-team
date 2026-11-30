@@ -3,7 +3,7 @@ name: bi-reporting
 description: "Use when the task is to structure dimensional data models unifying CRM, financial ERP, and construction data for executive BI dashboards with Row-Level Security. Covers Brazil, US and Europe. PT: Modelo de Dados Analítico e Painéis de BI."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: technology-data
   status: draft
 ---

@@ -3,7 +3,7 @@ name: scope-of-work
 description: "Use when the task is to translate inspection findings and commercial strategy (rent-ready turn vs. high-end flip) into a trade-by-trade Scope of Work detailing materials, exclusions, and acceptance criteria. Covers Brazil, US and Europe. PT: Memorial Descritivo e Escopo Técnico de Reforma."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: renovation
   status: draft
 ---

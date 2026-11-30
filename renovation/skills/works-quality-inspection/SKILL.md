@@ -3,7 +3,7 @@ name: works-quality-inspection
 description: "Use when the task is to verify finished renovation quality against performance standards, run functional tests (flood/waterproofing, electrical load, floor slope), and issue Substantial/Final Completion sign-off. Covers Brazil, US and Europe. PT: Inspeção de Qualidade de Obra, Testes e Lista de Pendências (Punch List)."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: renovation
   status: draft
 ---

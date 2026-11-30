@@ -3,7 +3,7 @@ name: seo-paid-media
 description: "Use when the task is to manage local SEO (Google Business Profile, neighborhood landing pages) and paid acquisition (Google Ads, Meta Ads) strictly adhering to Housing Special Ad Category restrictions. Covers Brazil, US and Europe. PT: SEO Local e Mídia Paga com Restrições Habitacionais."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: marketing
   status: draft
 ---

@@ -3,7 +3,7 @@ name: purchase-negotiation
 description: "Use when the task is to structure purchase offers, negotiation anchors, protected earnest money deposits governed by conditions precedent (due diligence, financing, vacant possession), and penalty-free walk-away triggers. Covers Brazil, US and Europe. PT: Negociação de Compra, Sinal e Condições Suspensivas."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: acquisitions
   status: draft
 ---

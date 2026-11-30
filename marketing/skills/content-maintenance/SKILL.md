@@ -3,7 +3,7 @@ name: content-maintenance
 description: "Use when the task is to review published content, handle expired or outdated listings and campaigns, react to a property being sold, rented or repriced, or keep the content knowledge base up to date. PT: Manutenção e atualização de conteúdo publicado."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: marketing
   status: draft
 ---

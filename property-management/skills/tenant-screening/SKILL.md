@@ -3,7 +3,7 @@ name: tenant-screening
 description: "Use when the task is to evaluate rental applicants using standardized, objective numerical thresholds (income-to-rent ratio, credit score, rental history, security/guarantor), logging objective adverse reasons and dispute notices. Covers Brazil, US and Europe. PT: Análise de Crédito e Seleção Objetiva de Inquilinos."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: property-management
   status: draft
 ---

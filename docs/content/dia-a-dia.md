@@ -38,6 +38,7 @@ As cadências abaixo são um ponto de partida. O pacote não define responsávei
 | Diariamente | Conciliar recebimentos e identificar atrasos | `rt-finance:accounts-receivable` |
 | Diariamente | Qualificar leads e agendar visitas | `rt-pre-sales:lead-qualification`, `rt-pre-sales:visit-scheduling` |
 | Diariamente | Triar chamados de manutenção | `rt-property-management:maintenance-requests` |
+| Diariamente | Coletar anúncios e ver o que mudou | `/rt-property-management:rt-market-collect` |
 | Semanalmente | Retomar contatos em aberto | `rt-pre-sales:follow-up-cadence` |
 | Semanalmente | Atualizar a projeção de caixa | `rt-finance:cash-flow-forecast` |
 | Semanalmente | Revisar conteúdo publicado | `/rt-marketing:rt-content-review` |
@@ -58,6 +59,7 @@ As cadências abaixo são um ponto de partida. O pacote não define responsávei
 | Marketing | "Escreva o anúncio do imóvel AP-101 para o portal e registre para aprovação" |
 | Marketing | "O AP-101 foi alugado: o que precisa sair do ar?" |
 | Documentos | "O que a nossa prática jurídica diz sobre caução?" |
+| Mercado | "Quais imóveis em leilão abaixo de R$ 400 mil têm praça em dezembro?" |
 | Vendas | "Brasil. Simule o financiamento nos sistemas SAC e Price e mostre o comprometimento de renda" |
 | Avaliação | "Faça a análise comparativa de mercado com estas seis amostras" |
 | Obras | "Monte o escopo e o orçamento da reforma deste imóvel, com contingência" |

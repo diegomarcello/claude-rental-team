@@ -3,7 +3,7 @@ name: brand-setup
 description: "Use when the company wants to define or update its brand profile and content rules, or send brand material such as brand manual, tone of voice, past campaigns and listings. PT: Marca, regras de conteúdo e envio de materiais de marketing."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: marketing
   status: draft
 ---

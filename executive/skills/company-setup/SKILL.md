@@ -1,9 +1,9 @@
 ---
 name: company-setup
-description: "Use right after installing the rental team plugins, or when company setup is incomplete: asks the user for the company context, confirms approval limits, defines the collections ladder, completes the missing leasing templates, collects company documents such as legal practices sets up the marketing brand and connects external tools. PT: Configuração inicial da empresa, alçadas, régua, templates, documentos, marca e ferramentas."
+description: "Use right after installing the rental team plugins, or when company setup is incomplete: asks the user for the company context, confirms approval limits, defines the collections ladder, completes the missing leasing templates, collects company documents such as legal practices sets up the marketing brand connects external tools and sets up the collection of market listings. PT: Configuração inicial da empresa, alçadas, régua, templates, documentos, marca, ferramentas e coleta de mercado."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: executive
   status: draft
 ---
@@ -84,6 +84,14 @@ Ask which external marketing tools the company wants to connect, such as Meta (W
 3. **None:** mark `not-applicable`.
 
 Whether Claude may publish through a tool is the company's decision, recorded for each tool. Never assume it.
+
+### 8. `market-data`: auction and agency listings
+
+Ask whether the company wants to collect listings from auction and real estate agency websites into a local, MongoDB or Supabase database.
+
+1. **Yes:** run `rt-property-management:market-data-setup`. If the `rt-property-management` plugin is not installed, ask the user to run `/plugin install rt-property-management@claude-rental-team`.
+2. **Later:** keep `pending`.
+3. **No:** mark `not-applicable`.
 
 ## Record
 

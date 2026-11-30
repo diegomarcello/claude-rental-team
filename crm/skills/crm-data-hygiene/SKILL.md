@@ -3,7 +3,7 @@ name: crm-data-hygiene
 description: "Use when the task is to maintain CRM database integrity through input validation rules, contact/property deduplication, and scheduled archiving/anonymization per statutory retention limits. Covers Brazil, US and Europe. PT: Higiene de Dados, Deduplicação e Retenção no CRM."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: crm
   status: draft
 ---

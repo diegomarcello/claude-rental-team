@@ -3,7 +3,7 @@ name: contract-drafting-review
 description: "Use when the task is to draft and review purchase agreements, leases, property management agreements, brokerage mandates, and construction contracts, enforcing mandatory statutory clauses and flagging unconscionable terms. Covers Brazil, US and Europe. PT: Elaboração e Revisão de Contratos Imobiliários."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: legal
   status: draft
 ---

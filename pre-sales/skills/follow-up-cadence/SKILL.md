@@ -3,7 +3,7 @@ name: follow-up-cadence
 description: "Use when the task is to define structured multi-channel outreach sequences (phone, SMS/WhatsApp, email) for new and post-tour leads while enforcing quiet hours, frequency caps, and instant opt-out. Covers Brazil, US and Europe. PT: Cadências de Follow-up Omnichannel e Limites Legais de Contato."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: pre-sales
   status: draft
 ---

@@ -59,7 +59,7 @@ Details: `references/known-issues.md` of each skill.
 
 Since v0.4.0, `company-setup` and the leasing skills ask each company for the collections ladder and the five missing templates. This does not resolve the conflicts in the delivery or replace professional review.
 
-## Features added in v0.4.0 to v0.7.0
+## Features added in v0.4.0 to v0.8.0
 
 These are software and process, not reviewed legal content.
 
@@ -69,4 +69,5 @@ These are software and process, not reviewed legal content.
 | Knowledge base | Pinecone, OpenAI and Voyage AI (simulation only); ChromaDB with a token |
 | Content library | `brand-setup` interview. Checks are pattern searches with a short starter list, not legal review; United States and Europe get basic warnings only |
 | Marketing tools | No connection with a real account; MCP server installation commands taken from official documentation |
+| Market data collection | Real auction and agency sites, Supabase, and scheduled tasks in Claude Cowork or Claude Code |
 | Installation | Installing the plugins from the marketplace |

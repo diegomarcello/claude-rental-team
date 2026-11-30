@@ -3,7 +3,7 @@ name: financial-close
 description: "Use when the task is to execute monthly accounting close by Business Day 5 covering bank/trust reconciliations and accrual revenue recognition (ASC 606 / IFRS 15). Covers Brazil, US and Europe. PT: Fechamento Contábil Mensal e Reconhecimento de Receita."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: finance
   status: draft
 ---

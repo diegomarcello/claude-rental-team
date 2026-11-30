@@ -70,4 +70,5 @@ A tool shared by several skills goes in `<plugin>/scripts/` and is called with `
 | `company-context.md` | all plugins |
 | `company-templates/` | setup questions |
 | `private/knowledge/` | `rt-knowledge` |
+| `private/market-data/` | `rt-property-management` |
 | `marketing-content/` | `rt-marketing` |

@@ -3,7 +3,7 @@ name: title-due-diligence
 description: "Use when the task is to audit chain of title, liens, mortgages, easements, seller litigation/tax warrants, HOA/property tax arrears, and zoning/occupancy permits prior to acquisition or major commercial lease. Covers Brazil, US and Europe. PT: Due Diligence Imobiliária e Análise de Matrícula/Certidões."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: legal
   status: draft
 ---

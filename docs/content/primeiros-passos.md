@@ -14,6 +14,7 @@ A instalação é feita dentro do Claude Code. Em seguida, a empresa registra su
 | Ollama ou serviço de vetorização | Para transformar os documentos em vetores |
 | Pacote `pypdf` | Para ler arquivos PDF |
 | Contas e chaves das plataformas | Para as [ferramentas externas](ferramentas-de-marketing.md) |
+| MongoDB ou Supabase | Para copiar a [coleta de mercado](coleta-de-mercado.md) para um banco próprio |
 
 ## 1. Adicionar o catálogo
 
@@ -58,7 +59,7 @@ A lista completa está em [Departamentos](departamentos.md). Se o Claude Code pe
 /rt-executive:company-setup
 ```
 
-A configuração pergunta, um bloco por vez. Os três últimos itens são opcionais e dependem dos plugins correspondentes.
+A configuração pergunta, um bloco por vez. Os quatro últimos itens são opcionais e dependem dos plugins correspondentes.
 
 | Item | O que informar |
 |---|---|
@@ -69,6 +70,7 @@ A configuração pergunta, um bloco por vez. Os três últimos itens são opcion
 | Documentos da empresa | Práticas jurídicas, pareceres, modelos, políticas e procedimentos para a [base de conhecimento](base-de-conhecimento.md) |
 | Marca e conteúdo | Perfil da marca, textos obrigatórios, termos vetados, prazos de revisão e materiais de [marketing](conteudo-e-marketing.md) |
 | Ferramentas externas | Quais [ferramentas de marketing](ferramentas-de-marketing.md) conectar e o que cada uma pode fazer |
+| Coleta de mercado | Se haverá [coleta em sites](coleta-de-mercado.md) de leilões e imobiliárias, e onde guardar |
 
 Para cada modelo de locação, é possível indicar um documento próprio sem dados pessoais, pedir uma minuta para revisão, deixar para depois ou marcar que não se aplica. Responder "depois" é sempre permitido: o item fica pendente.
 

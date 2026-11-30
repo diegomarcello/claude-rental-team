@@ -3,7 +3,7 @@ name: router-crm
 description: "Use when a CRM request needs routing to the right skill: crm-data-hygiene, customer-segmentation, journey-automation, pipeline-management."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: crm
   status: draft
 ---

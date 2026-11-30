@@ -3,7 +3,7 @@ name: complaint-resolution
 description: "Use when the task is to resolve formal complaints from buyers, tenants, and landlords under strict SLAs, structured escalation tiers, and proactive resolution prior to regulatory filings. Covers Brazil, US and Europe. PT: Resolução de Reclamações, Ouvidoria e Defesa do Consumidor."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: post-sales
   status: draft
 ---

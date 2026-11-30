@@ -3,7 +3,7 @@ name: quote-comparison
 description: "Use when the task is to level competing contractor and vendor bids by normalizing scope exclusions, missing line items, lead times, and payment terms. Covers Brazil, US and Europe. PT: Mapa Comparativo e Equalização de Cotações."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: procurement
   status: draft
 ---

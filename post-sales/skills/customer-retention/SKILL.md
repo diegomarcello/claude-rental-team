@@ -3,7 +3,7 @@ name: customer-retention
 description: "Use when the task is to measure NPS/CSAT at key lifecycle milestones, trigger proactive detractor recovery, and drive compliant landlord/buyer referrals. Covers Brazil, US and Europe. PT: Retenção de Clientes, NPS e Programa de Indicação."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: post-sales
   status: draft
 ---

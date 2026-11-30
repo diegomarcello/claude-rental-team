@@ -3,7 +3,7 @@ name: journey-automation
 description: "Use when the task is to configure automated CRM workflows for landlord/tenant onboarding, lease renewal alerts, contract anniversaries, and reactivation, enforcing consent gates and exit triggers. Covers Brazil, US and Europe. PT: Automação de Jornadas e Gatilhos de Ciclo de Vida."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: crm
   status: draft
 ---

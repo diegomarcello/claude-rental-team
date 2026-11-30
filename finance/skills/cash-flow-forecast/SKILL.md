@@ -3,7 +3,7 @@ name: cash-flow-forecast
 description: "Use when the task is to forecast operating cash inflows and outflows over a rolling 13-week horizon with minimum liquidity alerts. Covers Brazil, US and Europe. PT: Projeção de Fluxo de Caixa Direto (13 Semanas) e Cenários."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: finance
   status: draft
 ---

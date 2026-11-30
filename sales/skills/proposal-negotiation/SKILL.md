@@ -3,7 +3,7 @@ name: proposal-negotiation
 description: "Use when the task is to manage receipt, formalization, and negotiation of purchase and lease offers, presenting all offers objectively to the seller/landlord, handling objections, and enforcing concession gates. Covers Brazil, US and Europe. PT: Gestão de Propostas, Contrapropostas e Negociação de Venda."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: sales
   status: draft
 ---

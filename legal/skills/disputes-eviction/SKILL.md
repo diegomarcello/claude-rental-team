@@ -3,7 +3,7 @@ name: disputes-eviction
 description: "Use when the task is to manage legal escalation after soft collections fail: statutory default notices, cash-for-keys / surrender agreements, eviction filings, and writ of possession enforcement. Covers Brazil, US and Europe. PT: Notificações Extrajudiciais, Cobrança Judicial e Despejo."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: legal
   status: draft
 ---

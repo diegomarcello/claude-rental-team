@@ -3,7 +3,7 @@ name: campaign-planning
 description: "Use when the task is to design demand-generation and inventory-acquisition campaigns defining target personas, value proposition, channel mix (portals, Meta, Google, local OOH), budget allocation, and funnel KPIs. Covers Brazil, US and Europe. PT: Planejamento de Campanhas Imobiliárias (Captação, Venda e Locação)."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: marketing
   status: draft
 ---

@@ -3,7 +3,7 @@ name: works-schedule
 description: "Use when the task is to sequence construction trades with technical dependencies, identify critical-path bottlenecks (windows, custom millwork, inspections), and tie progress draws to verified physical milestones. Covers Brazil, US and Europe. PT: Cronograma Físico-Financeiro, Caminho Crítico e Marcos de Pagamento."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: renovation
   status: draft
 ---

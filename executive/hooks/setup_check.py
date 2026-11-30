@@ -23,6 +23,7 @@ ITEMS = (
     "knowledge-base",
     "brand",
     "marketing-tools",
+    "market-data",
 )
 MAX_BYTES = 1_000_000
 

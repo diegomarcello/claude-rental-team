@@ -3,7 +3,7 @@ name: router-procurement
 description: "Use when a Procurement request needs routing to the right skill: quote-comparison, vendor-management."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: procurement
   status: draft
 ---

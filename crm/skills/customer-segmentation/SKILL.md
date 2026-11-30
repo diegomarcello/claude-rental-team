@@ -3,7 +3,7 @@ name: customer-segmentation
 description: "Use when the task is to segment buyers, tenants, and landlords by behavioral intent, portfolio size, and investment profile without using protected or discriminatory attributes. Covers Brazil, US and Europe. PT: Segmentação de Clientes e Atributos Permitidos."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: crm
   status: draft
 ---

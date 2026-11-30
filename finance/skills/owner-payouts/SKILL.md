@@ -3,7 +3,7 @@ name: owner-payouts
 description: "Use when the task is to compute net monthly owner disbursements, issue itemized owner statements, and feed annual tax reporting (1099-MISC / DIMOB). Covers Brazil, US and Europe. PT: Prestação de Contas e Repasse Mensal aos Proprietários."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: finance
   status: draft
 ---

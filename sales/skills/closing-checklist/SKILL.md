@@ -3,7 +3,7 @@ name: closing-checklist
 description: "Use when the task is to orchestrate every post-acceptance milestone through escrow/notary closing, funding, and title recording, tracking statutory deadlines and owners. Covers Brazil, US and Europe. PT: Checklist de Fechamento (Da Proposta Aceita ao Registro)."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: sales
   status: draft
 ---

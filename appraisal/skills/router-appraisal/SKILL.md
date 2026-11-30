@@ -3,7 +3,7 @@ name: router-appraisal
 description: "Use when a Appraisal request needs routing to the right skill: comparative-market-analysis, cost-approach, income-capitalization, technical-inspection."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: appraisal
   status: draft
 ---

@@ -3,7 +3,7 @@ name: information-security
 description: "Use when the task is to establish cybersecurity controls (MFA, RBAC, encryption, 3-2-1 backups, and incident response playbooks). Covers Brazil, US and Europe. PT: Segurança da Informação, Controle de Acesso, Backup e Resposta a Incidentes."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: technology-data
   status: draft
 ---

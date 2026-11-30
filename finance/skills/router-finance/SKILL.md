@@ -3,7 +3,7 @@ name: router-finance
 description: "Use when a Finance request needs routing to the right skill: accounts-payable, accounts-receivable, cash-flow-forecast, collections, financial-close, owner-payouts, tax-planning."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: finance
   status: draft
 ---

@@ -3,7 +3,7 @@ name: move-inspections
 description: "Use when the task is to conduct detailed room-by-room move-in and move-out inspections with timestamped photos, distinguishing chargeable tenant damage from normal wear and tear, and managing dispute and security deposit timelines. Covers Brazil, US and Europe. PT: Vistoria Locatícia de Entrada e Saída e Desgaste Natural."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: property-management
   status: draft
 ---

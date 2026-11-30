@@ -3,7 +3,7 @@ name: router-pre-sales
 description: "Use when a Pre Sales request needs routing to the right skill: follow-up-cadence, lead-qualification, visit-scheduling."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: pre-sales
   status: draft
 ---

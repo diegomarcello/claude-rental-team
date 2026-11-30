@@ -3,7 +3,7 @@ name: social-media
 description: "Use when the task is to plan editorial calendars (Reels/Shorts, educational carousels, property walkthroughs, client testimonials) while enforcing media copyright, tenant privacy in occupied homes, and likeness releases. Covers Brazil, US and Europe. PT: Conteúdo para Redes Sociais e Direito de Imagem."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: marketing
   status: draft
 ---

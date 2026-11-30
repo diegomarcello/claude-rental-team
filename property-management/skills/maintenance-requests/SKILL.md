@@ -3,7 +3,7 @@ name: maintenance-requests
 description: "Use when the task is to triage maintenance tickets by severity (Emergency, Urgent, Routine), assign cost responsibility (structural/habitability = landlord; misuse/routine consumables = tenant), and dispatch vetted vendors. Covers Brazil, US and Europe. PT: Triagem de Manutenção, Urgência e Responsabilidade (Locador vs. Locatário)."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: property-management
   status: draft
 ---

@@ -3,7 +3,7 @@ name: company-kpis
 description: "Use when the task is to define, compute, and audit core real estate KPIs across sales, leasing, renovation, and cash management with standardized formulas, benchmarks, and cadence. Covers Brazil, US and Europe. PT: Painel de KPIs Executivos (Venda, Locação, Obra e Caixa)."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: executive
   status: draft
 ---

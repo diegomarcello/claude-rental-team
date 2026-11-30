@@ -3,7 +3,7 @@ name: jurisdiction-lookup
 description: "Use when a task depends on the law, tax or standards of Brazil, the United States or Europe: sales and purchase, leasing, taxes, valuation standards, construction permits, privacy, anti-money-laundering, brokerage, advertising and consumer rules."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: jurisdictions
   status: draft
 ---

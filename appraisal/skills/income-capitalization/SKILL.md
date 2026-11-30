@@ -3,7 +3,7 @@ name: income-capitalization
 description: "Use when the task is to value commercial, multifamily, and rental portfolios via Direct Capitalization of Net Operating Income (NOI) or Discounted Cash Flow (DCF). Covers Brazil, US and Europe. PT: Avaliação pelo Método da Capitalização da Renda (Cap Rate e DCF)."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: appraisal
   status: draft
 ---

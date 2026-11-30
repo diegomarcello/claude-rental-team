@@ -3,7 +3,7 @@ name: listing-copywriting
 description: "Use when the task is to write high-converting, accurate listing titles and descriptions for MLS/portals and brochures, ensuring mandatory statutory disclosures and zero discriminatory or prohibited phrasing. Covers Brazil, US and Europe. PT: Redação de Anúncios Imobiliários e Conformidade com Portais."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: marketing
   status: draft
 ---

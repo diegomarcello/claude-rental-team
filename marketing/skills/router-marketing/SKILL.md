@@ -3,7 +3,7 @@ name: router-marketing
 description: "Use when a Marketing request needs routing to the right skill: campaign-planning, lead-generation, listing-copywriting, seo-paid-media, social-media, brand-setup, content-production, content-maintenance, tools-setup."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: marketing
   status: draft
 ---

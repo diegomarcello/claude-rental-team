@@ -3,7 +3,7 @@ name: router-renovation
 description: "Use when a Renovation request needs routing to the right skill: renovation-budget, scope-of-work, works-quality-inspection, works-schedule."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: renovation
   status: draft
 ---

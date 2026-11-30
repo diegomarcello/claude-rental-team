@@ -53,9 +53,10 @@ O pacote é instalado no Claude Code. Os dados da empresa ficam na pasta de trab
 | `company-templates/` | Modelos da empresa ou minutas aprovadas por ela | Usar cópias sem dados pessoais |
 | `private/` | Documentos que não devem ser versionados | Manter fora do git |
 | `private/knowledge/` | Configuração e texto dos [documentos indexados](base-de-conhecimento.md) | Contém o texto integral dos documentos |
+| `private/market-data/` | Fontes, banco local e páginas pendentes da [coleta de mercado](coleta-de-mercado.md) | Dados de terceiros, não verificados |
 | `marketing-content/` | Perfil da marca, regras, [peças de conteúdo](conteudo-e-marketing.md) e [ferramentas](ferramentas-de-marketing.md) | Pode conter endereços e campanhas não publicadas |
 
-As autorizações para enviar dados a serviços externos e para publicar ficam na pasta pessoal de cada usuário, em `.claude-rental-team`. Por isso precisam ser dadas em cada computador.
+As autorizações para coletar sites, enviar dados a serviços externos e publicar ficam na pasta pessoal de cada usuário, em `.claude-rental-team`. Por isso precisam ser dadas em cada computador.
 
 ## Confirmação das decisões da empresa
 

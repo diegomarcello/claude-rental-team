@@ -28,6 +28,7 @@ Esses limites são instruções dadas ao modelo. Eles não substituem os control
 | Aviso de configuração | Ao iniciar a sessão, lê apenas a tabela `Setup status` e informa os nomes dos itens pendentes. Grava um marcador na pasta de dados do plugin e não usa rede. |
 | Scripts de cálculo | Executados quando a tarefa pede o cálculo. Recebem os valores informados e devolvem o resultado. |
 | Base de conhecimento | Opcional. Lê os arquivos indicados, guarda o texto no projeto e envia dados a serviços externos somente após autorização registrada. |
+| Coleta de mercado | Opcional. Acessa somente fontes aprovadas, respeita o `robots.txt`, para quando o site recusa e guarda os dados no projeto. Envia a MongoDB ou Supabase após autorização. |
 | Biblioteca de conteúdo | Opcional. Registra peças, aprovações e publicações no projeto. Não publica nem envia, e não usa rede. |
 | Ferramentas de marketing | Opcional. O teste de conexão faz uma consulta ao serviço oficial. O que uma ferramenta conectada pode fazer depende das permissões da chave e da autorização registrada. |
 
@@ -49,6 +50,7 @@ Documentos, resultados de busca, comentários e respostas de ferramentas podem c
 | Recurso | Pendente de teste |
 |---|---|
 | Instalação | Instalação dos plugins pelo catálogo |
+| Coleta de mercado | Sites reais de leilões e imobiliárias, Supabase e tarefas agendadas no Claude |
 | Configuração da empresa | Entrevista interativa e parte das skills de locação em conversa |
 | Documentos da empresa | Pinecone, OpenAI e Voyage AI (apenas em simulação); ChromaDB com chave |
 | Marketing | Configuração interativa da marca |
@@ -100,6 +102,10 @@ Depende da combinação escolhida. Com ChromaDB local e Ollama, a indexação oc
 ### O Claude publica sozinho?
 
 Não. Publicar é decisão da empresa. Entre as ferramentas listadas, somente o servidor oficial de anúncios da Meta permite publicar pelo Claude, quando autorizado.
+
+### A coleta em sites é permitida?
+
+Depende dos termos de cada site e da lei aplicável. O pacote exige que uma pessoa leia os termos e aprove cada fonte, mas não avalia se a decisão está correta. Em caso de dúvida, consulte o jurídico ou peça autorização ao site.
 
 ### Posso alterar o conteúdo?
 

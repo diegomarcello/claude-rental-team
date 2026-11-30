@@ -3,7 +3,7 @@ name: accounts-payable
 description: "Use when the task is to process vendor, contractor, and utility disbursements using 3-way matching (PO x Delivery/Inspection x Invoice), tax withholding calculation, and anti-fraud wire/ACH/boleto verification. Covers Brazil, US and Europe. PT: Contas a Pagar, Retenções Tributárias e Prevenção a Fraude Bancária."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: finance
   status: draft
 ---

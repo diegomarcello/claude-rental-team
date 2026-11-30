@@ -3,7 +3,7 @@ name: privacy-aml
 description: "Use when the task is to operationalize Record of Processing Activities (ROPA), KYC/UBO onboarding files, AML risk scoring matrices, and regulatory reporting workflows (COAF/ANPD, FinCEN/FTC, EU FIUs/DPAs). Covers Brazil, US and Europe. PT: Governança de Privacidade (ROPA) e Prevenção à Lavagem de Dinheiro (KYC/AML)."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: legal
   status: draft
 ---

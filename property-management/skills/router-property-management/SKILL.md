@@ -1,9 +1,9 @@
 ---
 name: router-property-management
-description: "Use when a Property Management request needs routing to the right skill: condo-administration, lease-administration, maintenance-requests, move-inspections, tenant-screening."
+description: "Use when a Property Management request needs routing to the right skill: condo-administration, lease-administration, maintenance-requests, move-inspections, tenant-screening, market-data-setup, market-data-collect, market-data-schedule."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: property-management
   status: draft
 ---
@@ -19,6 +19,9 @@ metadata:
 | `maintenance-requests` | Triage maintenance tickets by severity (Emergency, Urgent, Routine), assign cost responsibility (structural/habitability = landlord; misuse/routine consumables = tenant), and dispatch vetted vendors. |
 | `move-inspections` | Conduct detailed room-by-room move-in and move-out inspections with timestamped photos, distinguishing chargeable tenant damage from normal wear and tear, and managing dispute and security deposit timelines. |
 | `tenant-screening` | Evaluate rental applicants using standardized, objective numerical thresholds (income-to-rent ratio, credit score, rental history, security/guarantor), logging objective adverse reasons and dispute notices. |
+| `market-data-setup` | Define auction and agency sources and where listings are stored. |
+| `market-data-collect` | Run the collection, search listings and see what changed. |
+| `market-data-schedule` | Make the collection run on a schedule. |
 
 ## Steps
 

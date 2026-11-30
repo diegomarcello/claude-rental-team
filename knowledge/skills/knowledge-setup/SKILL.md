@@ -3,7 +3,7 @@ name: knowledge-setup
 description: "Use when the company wants to connect a vector database (ChromaDB or Pinecone) and an embedding model for its own documents, change either of them, or fix the connection. PT: Conexão da base de conhecimento (ChromaDB, Pinecone)."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: knowledge
   status: draft
 ---

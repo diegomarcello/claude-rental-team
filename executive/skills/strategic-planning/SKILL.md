@@ -3,7 +3,7 @@ name: strategic-planning
 description: "Use when the task is to structure annual/quarterly OKR planning cycles, capital allocation across property management, brokerage, and fix-and-flip/development, and geographic expansion criteria. Covers Brazil, US and Europe. PT: Planejamento Estratégico e Alocação de Capital."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: executive
   status: draft
 ---

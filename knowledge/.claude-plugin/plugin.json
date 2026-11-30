@@ -1,7 +1,7 @@
 {
   "name": "rt-knowledge",
   "description": "Company documents indexed in a vector database and searched by the other departments.",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "author": {
     "name": "diegomarcello",
     "url": "https://github.com/diegomarcello"

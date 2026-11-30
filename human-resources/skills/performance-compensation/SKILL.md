@@ -3,7 +3,7 @@ name: performance-compensation
 description: "Use when the task is to design KPI targets, commission accelerators, and bonus plans with transparent rules and payroll-tax compliance. Covers Brazil, US and Europe. PT: Metas, Remuneração Variável e Conformidade Trabalhista."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: human-resources
   status: draft
 ---

@@ -3,7 +3,7 @@ name: renovation-budget
 description: "Use when the task is to build itemized renovation budgets with takeoffs, benchmark unit costs (SINAPI/TCPO/RSMeans), overhead/profit (BDI), contingency reserves, and budget-vs-actual variance tracking. Covers Brazil, US and Europe. PT: Orçamento Paramétrico e Analítico de Obra, BDI e Contingência."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: renovation
   status: draft
 ---

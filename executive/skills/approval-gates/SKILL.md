@@ -3,7 +3,7 @@ name: approval-gates
 description: "Use when the task is to establish financial thresholds, mandatory approvers, documentary evidence, and segregation of duties (requester cannot approve or disburse). Covers Brazil, US and Europe. PT: Matriz de Alçadas e Segregação de Funções."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: executive
   status: draft
 ---

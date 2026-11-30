@@ -3,7 +3,7 @@ name: visit-scheduling
 description: "Use when the task is to coordinate in-person and virtual property tours, secure occupant access notice, send automated reminders, and enforce agent physical safety and tour check-in protocols. Covers Brazil, US and Europe. PT: Agendamento, Confirmação e Protocolo de Segurança em Visitas."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: pre-sales
   status: draft
 ---

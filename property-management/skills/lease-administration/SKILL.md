@@ -3,7 +3,7 @@ name: lease-administration
 description: "Use when the task is to manage active lease lifecycles, compute annual rent indexation using official indices (IPCA/IGP-M in BR; CPI/AB 1482 in US; IRL/INE/HICP in EU), trigger D-90 renewal workflows, and calculate prorated termination fees. Covers Brazil, US and Europe. PT: Administração de Contratos, Reajuste Anual e Renovações."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: property-management
   status: draft
 ---

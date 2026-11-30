@@ -8,7 +8,7 @@ A library of Claude plugins to run a real estate company in Brazil, the US and E
 
 ## Status
 
-Draft. Reference content is integrated and pending professional review; see `CONTENT-REVIEW.md`. Scripts exist for four Brazil calculations, the setup reminder, the knowledge base, the content library, the marketing tools and the site; after changing one, run `python3 -m unittest discover -s tests`. Templates without a country suffix are headings only.
+Draft. Reference content is integrated and pending professional review; see `CONTENT-REVIEW.md`. Scripts exist for four Brazil calculations, the setup reminder, the knowledge base, the content library, the marketing tools, the market data collector and the site; after changing one, run `python3 -m unittest discover -s tests`. Templates without a country suffix are headings only.
 
 ## Map
 

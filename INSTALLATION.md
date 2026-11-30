@@ -69,6 +69,7 @@ It asks for, and records in `company-context.md`, one block at a time. Answering
 | `knowledge-base` | Company documents, such as legal practices, to index | `rt-knowledge` |
 | `brand` | Brand profile, content rules and brand material | `rt-marketing` |
 | `marketing-tools` | Which external tools to connect and what each may do | `rt-marketing` |
+| `market-data` | Whether to collect auction and agency listings, and where to store them | `rt-property-management` |
 
 Claude Code has no step that runs during installation. `rt-executive` shows a reminder at the start of the first session after installation, and later whenever setup items are pending. The leasing skills also ask for what they need when you use them, even without `rt-executive`.
 
@@ -92,6 +93,18 @@ The setup installs Python packages only after you agree, in `private/knowledge/v
 ```
 
 Run the brand setup once, ask for content normally and review it regularly. Files are kept in `marketing-content/`. External tools start as read only; see [the plugin notes](marketing/README.md) for which of them can publish.
+
+## Market data (optional)
+
+With `rt-property-management`:
+
+```
+/rt-property-management:market-data-setup
+/rt-property-management:rt-market-collect all
+/rt-property-management:market-data-schedule
+```
+
+Data stays in `private/market-data/`, with an optional copy to MongoDB (`pip install pymongo`, address in `RT_MONGODB_URI`) or Supabase (key in `SUPABASE_SECRET_KEY`). A person reads each site's terms before it is collected. Scheduled runs must be local. See [the plugin notes](property-management/README.md) for safeguards and what was tested.
 
 ## Protect your data
 

@@ -3,7 +3,7 @@ name: financing-simulation
 description: "Use when the task is to simulate loan payments, interest, principal amortization, mandatory mortgage insurance (PMI / MIP-DFI), and debt-to-income (DTI) limits across French Annuity/Price (US/EU) and SAC (Brazil) systems, with mandatory non-binding disclosures. Covers Brazil, US and Europe. PT: Simulação de Financiamento Imobiliário (SAC, Price e Hipoteca Fixa)."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: sales
   status: draft
 ---

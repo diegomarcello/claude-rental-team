@@ -3,7 +3,7 @@ name: lead-qualification
 description: "Use when the task is to qualify buying and leasing leads using objective criteria (budget, move timeline, purpose, financing/guarantee readiness), scoring priority without discriminatory inquiries. Covers Brazil, US and Europe. PT: Qualificação Objetiva de Leads (Sem Viés Discriminatório)."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: pre-sales
   status: draft
 ---

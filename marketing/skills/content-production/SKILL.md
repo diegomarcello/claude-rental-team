@@ -3,7 +3,7 @@ name: content-production
 description: "Use when the task is to write, revise, check, submit, approve or record the publication of marketing content such as listings, ads, social posts, e-mails, messages, blog or landing pages. PT: Produção, revisão e aprovação de conteúdo."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: marketing
   status: draft
 ---

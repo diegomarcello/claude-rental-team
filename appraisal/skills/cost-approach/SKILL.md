@@ -3,7 +3,7 @@ name: cost-approach
 description: "Use when the task is to estimate value of special-purpose buildings, warehouses, new construction, or insurable value by adding land value to depreciated replacement/reproduction cost of improvements. Covers Brazil, US and Europe. PT: Método Evolutivo / Custo de Reprodução e Depreciação."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: appraisal
   status: draft
 ---

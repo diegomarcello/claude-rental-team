@@ -3,7 +3,7 @@ name: router-acquisitions
 description: "Use when a Acquisitions request needs routing to the right skill: deal-feasibility, opportunity-screening, purchase-negotiation."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: acquisitions
   status: draft
 ---

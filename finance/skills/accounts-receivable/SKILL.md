@@ -3,7 +3,7 @@ name: accounts-receivable
 description: "Use when the task is to generate rent, pass-through expense, and commission invoices, process bank settlement files (ACH/NACHA, SEPA CAMT.053, CNAB 240/400), post cash receipts, and reconcile trust/operating accounts daily. Covers Brazil, US and Europe. PT: Contas a Receber, Faturamento e Conciliação Bancária."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: finance
   status: draft
 ---

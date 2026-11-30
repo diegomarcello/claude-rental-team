@@ -3,7 +3,7 @@ name: router-legal
 description: "Use when a Legal request needs routing to the right skill: contract-drafting-review, disputes-eviction, privacy-aml, tenancy-law, title-due-diligence."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: legal
   status: draft
 ---

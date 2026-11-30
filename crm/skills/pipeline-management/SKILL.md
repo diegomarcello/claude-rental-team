@@ -3,7 +3,7 @@ name: pipeline-management
 description: "Use when the task is to define clear pipeline stages, objective entry/exit criteria, maximum stage aging SLAs, and loss/stagnation rules across sales, leasing, and listing-acquisition funnels. Covers Brazil, US and Europe. PT: Gestão de Funis de Venda e Locação no CRM."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: crm
   status: draft
 ---

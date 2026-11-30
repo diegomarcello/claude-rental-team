@@ -3,7 +3,7 @@ name: tax-planning
 description: "Use when the task is to compare tax regimes across business lines and maintain statutory filing calendars. Covers Brazil, US and Europe. PT: Planejamento Tributário e Calendário de Obrigações Acessórias."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: finance
   status: draft
 ---

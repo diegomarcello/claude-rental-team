@@ -3,7 +3,7 @@ name: collections
 description: "Use when the task is to execute structured past-due rent collection cadences (D+1 to D+30), applying late fees and interest within statutory caps while strictly prohibiting abusive or harassing collection tactics. Covers Brazil, US and Europe. PT: Régua de Cobrança Amigável e Limites Legais."
 license: GPL-2.0-only
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   category: finance
   status: draft
 ---
