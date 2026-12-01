@@ -1,6 +1,6 @@
 # Visão geral
 
-O claude-rental-team é um conjunto de plugins para o Claude Code que organiza o trabalho de uma empresa imobiliária: compra, avaliação, venda, reforma e administração de imóveis, com as áreas de apoio. O conteúdo cobre Brasil, Estados Unidos e Europa. A empresa pode acrescentar os próprios documentos, organizar o conteúdo de marketing, conectar ferramentas externas e coletar anúncios do mercado.
+O claude-rental-team é um conjunto de plugins para o Claude que organiza o trabalho de uma empresa imobiliária: compra, avaliação, venda, reforma e administração de imóveis, com as áreas de apoio. O conteúdo cobre Brasil, Estados Unidos e Europa. A empresa pode acrescentar os próprios documentos, organizar o conteúdo de marketing, conectar ferramentas externas e coletar anúncios do mercado.
 
 {{numeros}}
 

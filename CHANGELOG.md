@@ -2,6 +2,8 @@
 
 ## 0.8.0 - unreleased
 
+- The documentation, the site and the skills give the **Customize** screen of claude.ai and the desktop app as the main way to install; Claude Code is the alternative.
+- Installation documentation for sharing: other individuals, Team and Enterprise members, organization distribution from a private copy, and a shared project in Claude Code.
 - Installation instructions per app: terminal, VS Code, desktop app, Cowork, claude.ai chat and Claude Code on the web, including what to do when `/plugin` isn't available.
 - The marketplace is added with the full HTTPS address; troubleshooting covers SSH failures and long paths on Windows.
 - `company-setup` and `brand-setup` no longer assume that `/plugin` is available when asking to install a plugin.

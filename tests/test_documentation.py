@@ -17,6 +17,7 @@ def read(path):
 
 MARKET = json.loads(read(".claude-plugin/marketplace.json"))["plugins"]
 FOLDERS = {entry["name"]: entry["source"].removeprefix("./") for entry in MARKET}
+REPOSITORY = "diegomarcello/claude-rental-team"
 SKIP = {".git", ".content-source", "private", "company-templates", "marketing-content"}
 
 
@@ -48,7 +49,9 @@ class DocumentationTest(unittest.TestCase):
     def test_plugin_readmes_list_their_content(self):
         for plugin, folder in FOLDERS.items():
             text = read(f"{folder}/README.md")
-            self.assertIn(f"/plugin install {plugin}@claude-rental-team", text, folder)
+            install = text.split("## Install\n", 1)[1].split("\n## ", 1)[0]
+            self.assertIn(REPOSITORY, install, folder)
+            self.assertIn(f"Add `{plugin}`", install, folder)
             if folder == "jurisdictions":
                 continue
             for name in names(folder, "skills/*/SKILL.md") + names(folder, "agents/*.md"):
@@ -59,7 +62,7 @@ class DocumentationTest(unittest.TestCase):
     def test_installation_covers_plugins_and_setup_items(self):
         text = read("INSTALLATION.md")
         for plugin in FOLDERS:
-            self.assertIn(f"/plugin install {plugin}@claude-rental-team", text)
+            self.assertIn(f"| `{plugin}` |", text)
         for item in setup_check.ITEMS:
             self.assertIn(f"`{item}`", text)
 

@@ -30,10 +30,9 @@ A combinação de ChromaDB local com Ollama não envia dados para fora do comput
 
 ## Instalar e conectar
 
-Os comandos abaixo são do Claude Code no terminal. Em outros aplicativos, veja [como instalar](primeiros-passos.md#1-escolher-onde-usar).
+Adicione o plugin `rt-knowledge` pela [tela de plugins](primeiros-passos.md#1-instalar-no-claude-ai-ou-no-aplicativo). A configuração executa programas e lê chaves em variáveis de ambiente: foi escrita para o Claude Code e não foi testada no aplicativo.
 
 ```
-/plugin install rt-knowledge@claude-rental-team
 /rt-knowledge:knowledge-setup
 ```
 

@@ -5,71 +5,127 @@ A guide in Portuguese with the same steps is in [docs](docs/README.md).
 | Item | Value |
 |---|---|
 | Repository (public) | https://github.com/diegomarcello/claude-rental-team |
+| Marketplace to add | `diegomarcello/claude-rental-team` |
 | Marketplace name | `claude-rental-team` |
-| Plugins | `rt-<department>`; install `rt-executive` and `rt-jurisdictions` first, because the others refer to them |
-
-## Choose where you use Claude
-
-The steps depend on the app. `/plugin` is a Claude Code command: if the answer is that `/plugin` isn't available in this session or environment, nothing was installed. Follow the row for your app instead. Asking Claude in the chat to install the repository does not install it either.
-
-| Where | How to install | What to expect |
-|---|---|---|
-| [Claude Code in a terminal](#claude-code-in-a-terminal) | `/plugin` or `claude plugin` | All components |
-| [VS Code extension](#vs-code-extension) | `/plugins` | Claude Code |
-| [Desktop app, Code tab](#desktop-app-code-tab) | Terminal once, then the **+** menu | Local sessions; not WSL or cloud sessions |
-| [Cowork](#cowork-and-claudeai-chat) | **Customize** screen | Paid plan; the scripts were not tested there |
-| [claude.ai chat](#cowork-and-claudeai-chat) | **Customize** screen | Paid plan; skills and commands only, no agents or hooks |
-| [Claude Code on the web](#claude-code-on-the-web) | claude.ai account | Plugins of the account, in new sessions |
-
-Only adding the marketplace and installing with `claude plugin` in a terminal was tested with this repository (see [CONTENT-REVIEW.md](CONTENT-REVIEW.md)). The steps for the other apps follow Anthropic's documentation as read in December 2026; button names can change.
 
 ## Requirements
 
-- Claude Code, signed in, or a paid Claude plan for Cowork and claude.ai.
-- Git, for Claude Code to download the repository.
-- `python3` 3.12 or newer, for the scripts; they refuse older versions. Collecting market listings needs 3.14.5 or newer, or 3.13.14 or a later 3.13.
-- A project folder for your company, separate from this repository.
+- A paid Claude plan, in claude.ai or the Claude desktop app. [Claude Code](#claude-code) is the alternative.
+- For company files and programs: a project folder for your company, separate from this repository, opened in Cowork or Claude Code.
+- `python3` 3.12 or newer, for the programs; they refuse older versions. Collecting market listings needs 3.14.5 or newer, or 3.13.14 or a later 3.13.
 
-## Claude Code in a terminal
+## Install in claude.ai or the desktop app
 
-Start Claude Code in your company folder and add the marketplace:
+1. Open **Customize** in the left sidebar, then **Plugins** (or go to [claude.ai/customize/plugins](https://claude.ai/customize/plugins)).
+2. Click **Add**, then **Add marketplace**, then **Add from a repository**.
+3. Enter `diegomarcello/claude-rental-team`.
+4. Add `rt-executive` and `rt-jurisdictions` first, because the other plugins refer to them.
+5. Add the departments you use.
+6. Start a new conversation and type `/` to see the installed skills.
 
+Do not type `/plugin` or ask Claude to install the repository: neither installs it.
+
+| Plugin | What it covers |
+|---|---|
+| `rt-executive` | Company direction, KPIs, approval authority and cross-department routing. |
+| `rt-jurisdictions` | Brazil, United States and Europe rules used by all departments. |
+| `rt-acquisitions` | Property sourcing, opportunity screening, feasibility and purchase negotiation. |
+| `rt-appraisal` | Market, income and cost valuation, and technical property inspection. |
+| `rt-legal` | Title due diligence, contracts, tenancy law, disputes, privacy and anti-money-laundering. |
+| `rt-renovation` | Scope, budget, schedule and quality control of renovation works. |
+| `rt-marketing` | Campaigns, listings, content library and maintenance, paid media and lead generation. |
+| `rt-pre-sales` | Lead qualification, visit scheduling and follow-up before the sales stage. |
+| `rt-sales` | Proposals, negotiation, financing, closing and commissions. |
+| `rt-crm` | Pipeline, segmentation, data quality and automated customer journeys. |
+| `rt-property-management` | Leasing, tenants, inspections, maintenance, condominium administration and market listing collection. |
+| `rt-post-sales` | Handover, warranty, complaints and customer retention. |
+| `rt-finance` | Payables, receivables, collections, cash, owner payouts, close and taxes. |
+| `rt-procurement` | Suppliers, contractors and quote comparison. |
+| `rt-human-resources` | Recruiting, onboarding, performance and compensation. |
+| `rt-technology-data` | Systems integration, business intelligence and information security. |
+| `rt-knowledge` | Company documents indexed in a vector database and searched by the other departments. |
+
+### Where each part works
+
+| Part | Chat | Cowork |
+|---|---|---|
+| Skills and commands | Yes | Yes |
+| Agents, and the setup reminder | No | Yes, according to Anthropic |
+| Company files: setup, content library, market data | No project folder | In the company folder |
+| Programs, such as calculations | Not tested | Not tested |
+
+Do not rely on a calculation that the program did not run.
+
+Adding the marketplace on this screen was tested with this repository. The other steps in this guide follow Anthropic's documentation as read in December 2026, except where [CONTENT-REVIEW.md](CONTENT-REVIEW.md) records a test; button names can change.
+
+## Sharing with other people
+
+The repository is public. Another person needs no invitation, GitHub account or access to your Claude account: send them https://github.com/diegomarcello/claude-rental-team/blob/main/INSTALLATION.md.
+
+| Situation | What to do |
+|---|---|
+| One person, on their own account | The [steps above](#install-in-claudeai-or-the-desktop-app) |
+| Member of a Team or Enterprise organization | The same steps, [if the organization allows it](#team-and-enterprise-members) |
+| Owner making the plugins available to the organization | [Distribute to an organization](#distribute-to-an-organization) |
+| Team sharing a company repository in Claude Code | [Share through a project](#share-through-a-project-in-claude-code) |
+
+- Each person installs on their own account. Your installation does not reach anyone else.
+- Installing shares no company data. `company-context.md`, `private/`, templates and content stay in your project folder. Share them only through a private channel the company chooses.
+- API keys, and permissions that send data out, are set up on each computer.
+
+### Team and Enterprise members
+
+Add the marketplace yourself, as in [Install](#install-in-claudeai-or-the-desktop-app). If the options are missing or the repository is refused, ask an organization owner to check:
+
+| Setting | Effect |
+|---|---|
+| Skills | Must be enabled to use plugins |
+| **User-created skills**, on the **Policy** tab | When off, members cannot add marketplaces or upload plugins |
+| Marketplace lists in the Claude Code managed settings (`strictKnownMarketplaces`, `blockedMarketplaces`) | Refuse repositories they do not permit |
+
+### Distribute to an organization
+
+For Team and Enterprise plans. It needs an Owner or Primary Owner (on Enterprise, also a custom role that manages the organization's libraries), with Cowork and Skills enabled.
+
+An organization marketplace cannot be synced from a public repository. Make a private copy: create an empty private repository in your GitHub organization (a fork of a public repository stays public), then run:
+
+```bash
+git clone -c core.longpaths=true https://github.com/diegomarcello/claude-rental-team.git
+cd claude-rental-team
+git remote rename origin upstream
+git remote add origin https://github.com/YOUR-ORG/claude-rental-team.git
+git push -u origin main
 ```
-/plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git
+
+1. Open **Organization settings**, **Plugins & skills**, then the **Marketplaces** tab.
+2. Select **Add** (**Add plugins** in some versions), then **Sync from GitHub**.
+3. Connect GitHub and, if asked, install the Claude GitHub App on the private repository.
+4. Enter `YOUR-ORG/claude-rental-team`, choose the **Default access** and click **Create**.
+5. To change one plugin, use the **Inventory** tab, the menu of its row, then **Default access**.
+
+| Default access | Members |
+|---|---|
+| **Required** | Have it and cannot turn it off |
+| **Installed by default** | Have it and can turn it off |
+| **Available to install** | Find it under **Customize**, **Plugins** and add it |
+| **Not available** | Do not see it |
+
+Give `rt-executive` and `rt-jurisdictions` to everyone who gets another department.
+
+To deliver a new version, update the private copy and check that the marketplace synced; if not, use **Re-sync** on the **Marketplaces** tab:
+
+```bash
+git pull upstream main
+git push origin main
 ```
 
-Use the full address. The short form `diegomarcello/claude-rental-team` can make Claude Code download over SSH, which fails on a computer without a GitHub SSH key.
+Without a private repository, an owner can instead upload one `.zip` per plugin folder (**Add**, then **Upload a plugin**) and repeat it for each new version.
 
-Install the two base plugins:
+## Claude Code
 
-```
-/plugin install rt-executive@claude-rental-team
-/plugin install rt-jurisdictions@claude-rental-team
-```
+Use it instead of the Customize screen if you work in Claude Code.
 
-Then the ones you use:
-
-```
-/plugin install rt-acquisitions@claude-rental-team
-/plugin install rt-appraisal@claude-rental-team
-/plugin install rt-legal@claude-rental-team
-/plugin install rt-renovation@claude-rental-team
-/plugin install rt-marketing@claude-rental-team
-/plugin install rt-pre-sales@claude-rental-team
-/plugin install rt-sales@claude-rental-team
-/plugin install rt-crm@claude-rental-team
-/plugin install rt-property-management@claude-rental-team
-/plugin install rt-post-sales@claude-rental-team
-/plugin install rt-finance@claude-rental-team
-/plugin install rt-procurement@claude-rental-team
-/plugin install rt-human-resources@claude-rental-team
-/plugin install rt-technology-data@claude-rental-team
-/plugin install rt-knowledge@claude-rental-team
-```
-
-Newer versions open the plugin panel for each `/plugin install`, to review it and choose a scope. Restart the session if Claude Code asks.
-
-The same steps also work in the system terminal, outside Claude Code:
+### Terminal
 
 ```bash
 claude plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git
@@ -78,50 +134,59 @@ claude plugin install rt-jurisdictions@claude-rental-team
 claude plugin list
 ```
 
-Plugins are installed for your user by default. Add `--scope project` to share one with everyone who uses the company repository.
+Install each other department with the same command and its plugin name. Inside a Claude Code terminal session, the equivalents are `/plugin marketplace add` and `/plugin install`.
 
-Adding the address installs what has been pushed to GitHub. To use a local clone instead:
+Use the full address. The short form `diegomarcello/claude-rental-team` can make Claude Code download over SSH, which fails on a computer without a GitHub SSH key. Git is required. To use a local clone, add its folder path instead of the address.
 
-```
-/plugin marketplace add /path/to/claude-rental-team
-```
+### Other Claude Code apps
 
-## VS Code extension
-
-1. Type `/plugins` in the prompt box to open **Manage plugins**.
-2. On the **Marketplaces** tab, enter `https://github.com/diegomarcello/claude-rental-team.git` and add it.
-3. On the **Plugins** tab, search for `rt-executive`, click **Install** and choose the scope.
-4. Repeat for `rt-jurisdictions` and the departments you use.
-
-## Desktop app, Code tab
-
-1. Add the marketplace once, in a system terminal (requires the `claude` command): `claude plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git`.
-2. In a local session, click **+** next to the prompt box and select **Add plugins**. Depending on the version, it is **Plugins**, then **Browse plugins** or **Manage plugins**.
-3. Select each plugin and choose the scope.
-
-Plugins are not available in WSL sessions. In SSH sessions, hooks may not run.
-
-## Cowork and claude.ai chat
-
-1. Open **Customize** in the left sidebar, then **Plugins**.
-2. Click **Add**, then **Add marketplace**, then **Add from a repository**.
-3. Enter `diegomarcello/claude-rental-team`.
-4. Install `rt-executive`, `rt-jurisdictions` and the departments you use.
-
-To update, use **Check for updates** on the marketplace, or turn on **Sync automatically**.
-
-| Limit | Detail |
+| App | How to install |
 |---|---|
-| Chat | Agents and hooks do not run, including the setup reminder |
-| Company files | The setup, the content library and the market data are files in a project folder. Use Claude Code or Cowork with your company folder |
-| Scripts | Not tested in Cowork or chat. Do not rely on a calculation that the script did not run |
-| Organization distribution | Syncing a marketplace for a whole organization requires a private or internal repository, so it needs a private copy of this one |
+| VS Code extension | Type `/plugins`, add `https://github.com/diegomarcello/claude-rental-team.git` on the **Marketplaces** tab, then install on the **Plugins** tab |
+| Desktop app, Code tab | Add the marketplace once with the terminal command, then click **+** next to the prompt box and select **Add plugins** (or **Plugins**). Not available in WSL sessions; in SSH sessions, hooks may not run |
+| Claude Code on the web | Add the plugins on the [Customize screen](#install-in-claudeai-or-the-desktop-app), then start a new session. Plugins installed on your computer are not carried over |
 
-## Claude Code on the web
+### Share through a project in Claude Code
 
-`/plugin` does not install plugins in a cloud session. Add the marketplace and the plugins to your account at [claude.ai/customize/plugins](https://claude.ai/customize/plugins), then start a new session. Plugins installed on your computer are not carried over, and a marketplace listed only in the repository's `.claude/settings.json` is not added there.
+For a team that works in the same company repository. In that repository, run:
+
+```bash
+claude plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git --scope project
+claude plugin install rt-executive@claude-rental-team --scope project
+claude plugin install rt-jurisdictions@claude-rental-team --scope project
+```
+
+Add the other departments the same way. This writes `.claude/settings.json`; commit it:
+
+```json
+{
+  "enabledPlugins": {
+    "rt-executive@claude-rental-team": true,
+    "rt-jurisdictions@claude-rental-team": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-rental-team": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/diegomarcello/claude-rental-team.git"
+      }
+    }
+  }
+}
+```
+
+Each teammate then:
+
+1. Opens the repository in Claude Code and accepts the trust dialog, which registers the marketplace.
+2. Runs `claude plugin install <plugin>@claude-rental-team --scope project` for each plugin listed. The file alone does not install them.
+
+Cloud sessions do not add a marketplace listed only in this file.
+
+An organization owner can instead put the same two keys in **Organization settings**, **Claude Code**, **Managed settings**, so that Claude Code registers the marketplace and installs the plugins at each member's next session.
 
 ## First use
+
+Open your company folder in Cowork (desktop app) or in Claude Code, then run:
 
 ```
 /rt-executive:company-setup
@@ -141,9 +206,11 @@ It asks for, and records in `company-context.md`, one block at a time. Answering
 | `marketing-tools` | Which external tools to connect and what each may do | `rt-marketing` |
 | `market-data` | Whether to collect auction and agency listings, and where to store them | `rt-property-management` |
 
-Claude Code has no step that runs during installation. `rt-executive` shows a reminder at the start of the first session after installation, and later whenever setup items are pending. The leasing skills also ask for what they need when you use them, even without `rt-executive`.
+Installing runs no step of its own. `rt-executive` shows a reminder at the start of the first session after installation, and later whenever setup items are pending, in Cowork and Claude Code. The leasing skills also ask for what they need when you use them, even without `rt-executive`.
 
 ## Knowledge base (optional)
+
+The knowledge base, the marketing tools and the market data run programs and read keys from environment variables. Their steps were written for Claude Code and were not tested in the desktop app.
 
 `rt-knowledge` indexes company documents in a vector database that you connect: ChromaDB (local folder or your server) or Pinecone. It also needs an embedding model: Ollama or the ChromaDB default (both local), or an OpenAI compatible service.
 
@@ -189,6 +256,8 @@ Decide whether `company-templates/` and `marketing-content/` go into git. Never 
 
 ## Update
 
+On the Customize screen, select **Check for updates** on the marketplace, or turn on **Sync automatically**. A plugin is updated when its version changes. Company files stay in your project.
+
 In Claude Code:
 
 ```bash
@@ -196,16 +265,18 @@ claude plugin marketplace update claude-rental-team
 claude plugin update rt-executive@claude-rental-team
 ```
 
-Repeat the second command for each installed plugin, or use the `/plugin` menu, then restart the session. A plugin is updated when its version changes. Automatic updates are off for this marketplace unless you turn them on in `/plugin`. For Cowork and claude.ai, see [above](#cowork-and-claudeai-chat). Company files stay in your project.
+Repeat the second command for each installed plugin, then restart the session. Automatic updates are off for this marketplace unless you turn them on in `/plugin`.
 
 ## Troubleshooting
 
 | Problem | What to do |
 |---|---|
-| "`/plugin` isn't available in this session" (or "environment") | The command does not run in that app. See [Choose where you use Claude](#choose-where-you-use-claude) |
-| "SSH authentication failed" or "Permission denied (publickey)" | Add the marketplace with the full address, `https://github.com/diegomarcello/claude-rental-team.git` |
-| "Filename too long" when adding the marketplace (Windows) | Run `git config --global core.longpaths true` and add it again |
-| "Plugin not found in marketplace" | Check `claude plugin marketplace list`. If `claude-rental-team` is missing, adding it failed; if present, update it |
+| "`/plugin` isn't available in this session" (or "environment") | Do not type the command or ask Claude to install. Use [the Customize screen](#install-in-claudeai-or-the-desktop-app) |
+| No **Plugins** page | Plugins need a paid plan |
+| No **Add marketplace** option, or the repository is refused | In an organization, see [Team and Enterprise members](#team-and-enterprise-members) |
+| Claude Code: "SSH authentication failed" or "Permission denied (publickey)" | Add the marketplace with the full address, `https://github.com/diegomarcello/claude-rental-team.git` |
+| Claude Code: "Filename too long" when adding the marketplace (Windows) | Run `git config --global core.longpaths true` and add it again |
+| Claude Code: "Plugin not found in marketplace" | Check `claude plugin marketplace list`. If `claude-rental-team` is missing, adding it failed; if present, update it |
 | "`python3` is not recognized" (Windows) | Install Python 3.12 or newer and make sure the `python3` command works in a new terminal |
 | "Python 3.12 or newer is required" | Check `python3 --version` and install a newer version. The system `python3` of macOS can be older. If `private/knowledge/venv` was created with the old version, delete it and run the knowledge setup again |
 | "collecting needs Python" | The Python found ignores some robots.txt rules. Install 3.14.5 or newer, or 3.13.14 or a later 3.13 |

@@ -272,7 +272,8 @@ def catalog():
                       str(len(skills)), str(len(commands)), str(len(agents))])
         sections.append((anchor, label))
         out.append(f'<section class="department"><h2 id="{anchor}">{label}</h2><p>{summary}</p>')
-        out.append(f"<p>Instalação: <code>/plugin install {plugin}@claude-rental-team</code></p>")
+        out.append(f'<p>Plugin a adicionar: <code>{plugin}</code> '
+                   '(<a href="primeiros-passos.html#1-instalar-no-claude-ai-ou-no-aplicativo">como instalar</a>)</p>')
         out.append("<h3>Skills</h3>")
         out.append(table([["Skill", "O que atende"]] + [
             [f"<code>{plugin}:{name}</code>", html.escape(title)]

@@ -16,7 +16,7 @@ Cada departamento da empresa é um plugin independente. A empresa instala apenas
 | Jurisdições | Regras por país compartilhadas pelos departamentos | `rt-jurisdictions:jurisdiction-lookup` |
 | Script | Um cálculo ou registro feito por programa, e não estimado | `accounts_receivable.py` |
 | Configuração da empresa | As perguntas sobre as decisões que as skills utilizam | `/rt-executive:company-setup` |
-| Aviso de sessão | Lembrete de configuração pendente ao iniciar o Claude Code | `rt-executive` |
+| Aviso de sessão | Lembrete de configuração pendente ao iniciar uma sessão no Cowork ou no Claude Code | `rt-executive` |
 | Base de conhecimento | Documentos da empresa em um banco vetorial | `rt-knowledge` |
 | Biblioteca de conteúdo | Versões, aprovações e publicações do marketing | `rt-marketing:content-production` |
 | Ferramenta externa | Plataforma conectada pela empresa, por chave ou servidor MCP | `rt-marketing:tools-setup` |
@@ -46,7 +46,7 @@ O pacote procura separar, em cada resposta, origens que têm pesos diferentes, n
 
 ## Arquivos no projeto da empresa
 
-O pacote é instalado no Claude Code. Os dados da empresa ficam na pasta de trabalho dela, fora dos plugins.
+O pacote é instalado pela [tela de plugins do Claude](primeiros-passos.md#1-instalar-no-claude-ai-ou-no-aplicativo) ou pelo Claude Code. Os dados da empresa ficam na pasta de trabalho dela, fora dos plugins.
 
 | Arquivo ou pasta | Conteúdo | Cuidado |
 |---|---|---|

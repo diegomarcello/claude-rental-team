@@ -6,14 +6,13 @@ Plugin: `rt-executive` · Status: draft. Each business skill has references for 
 
 ## Install
 
-In Claude Code in a terminal, from the marketplace in [this repository](https://github.com/diegomarcello/claude-rental-team):
+In claude.ai or the Claude desktop app (paid plan):
 
-```
-/plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git
-/plugin install rt-executive@claude-rental-team
-```
+1. Open **Customize**, then **Plugins**.
+2. Once per account: click **Add**, **Add marketplace**, **Add from a repository**, and enter `diegomarcello/claude-rental-team`.
+3. Add `rt-executive`. It works with `rt-jurisdictions`, so add it too.
 
-For VS Code, the desktop app, Cowork, claude.ai or the web, where the steps differ, see the [installation guide](https://github.com/diegomarcello/claude-rental-team/blob/main/INSTALLATION.md).
+Limits of each app, sharing with other people and Claude Code: [installation guide](https://github.com/diegomarcello/claude-rental-team/blob/main/INSTALLATION.md).
 
 ## First use
 

@@ -1,13 +1,12 @@
 # Primeiros passos
 
-A instalação depende de onde você usa o Claude. Em seguida, a empresa registra suas próprias decisões antes do primeiro uso real.
+A instalação é feita na tela de plugins do Claude. Em seguida, a empresa registra suas próprias decisões antes do primeiro uso real.
 
 ## Requisitos
 
-- Claude Code instalado e autenticado, ou um plano pago do Claude para o Cowork e o claude.ai.
-- Git no computador, para o Claude Code baixar o repositório.
+- Um plano pago do Claude, no claude.ai ou no aplicativo para computador. O [Claude Code](#alternativa-claude-code) é a alternativa.
+- Para os arquivos e programas da empresa: uma pasta de trabalho, separada deste repositório, aberta no Cowork ou no Claude Code.
 - `python3` 3.12 ou mais recente no computador, para o aviso de configuração, os cálculos, os documentos, o marketing e a coleta de mercado. Os programas recusam versões anteriores. A [coleta de mercado](coleta-de-mercado.md#como-o-site-e-acessado) exige a 3.14.5 ou mais recente, ou a partir da 3.13.14.
-- Uma pasta de trabalho da empresa, separada deste repositório.
 
 | Opcional | Quando é preciso |
 |---|---|
@@ -17,26 +16,16 @@ A instalação depende de onde você usa o Claude. Em seguida, a empresa registr
 | Contas e chaves das plataformas | Para as [ferramentas externas](ferramentas-de-marketing.md) |
 | MongoDB ou Supabase | Para copiar a [coleta de mercado](coleta-de-mercado.md) para um banco próprio |
 
-## 1. Escolher onde usar
+## 1. Instalar no claude.ai ou no aplicativo
 
-O repositório é público: [github.com/diegomarcello/claude-rental-team](https://github.com/diegomarcello/claude-rental-team). O catálogo se chama `claude-rental-team`.
+1. Abra **Customize** na barra lateral e depois **Plugins** (ou acesse [claude.ai/customize/plugins](https://claude.ai/customize/plugins)).
+2. Clique em **Add**, **Add marketplace** e **Add from a repository**.
+3. Informe `diegomarcello/claude-rental-team`.
+4. Adicione primeiro `rt-executive` (direção) e `rt-jurisdictions` (jurisdições), porque os demais se apoiam neles.
+5. Adicione os departamentos do seu tipo de operação.
+6. Abra uma conversa nova e digite `/` para ver as skills instaladas.
 
-> **Se aparecer que o comando `/plugin` não está disponível** nesta sessão ou ambiente, nada foi instalado. `/plugin` é um comando do Claude Code: siga o caminho do seu aplicativo. Pedir ao Claude na conversa que instale o repositório também não instala.
-
-| Onde | Como instalar | O que esperar |
-|---|---|---|
-| [Claude Code no terminal](#claude-code-no-terminal) | `/plugin` ou `claude plugin` | Todos os componentes |
-| [Extensão do VS Code](#extensao-do-vs-code) | `/plugins` | Claude Code |
-| [Aplicativo para computador, aba Code](#aplicativo-para-computador-aba-code) | Terminal uma vez, depois o menu **+** | Sessões locais; não vale para WSL nem sessões na nuvem |
-| [Cowork](#cowork-e-conversa-no-claude-ai) | Tela **Customize** | Plano pago; os programas não foram testados ali |
-| [Conversa no claude.ai](#cowork-e-conversa-no-claude-ai) | Tela **Customize** | Plano pago; apenas skills e comandos, sem agentes nem avisos automáticos |
-| [Claude Code na web](#claude-code-na-web) | Conta do claude.ai | Plugins da conta, em sessões novas |
-
-Com este repositório, foi testado apenas adicionar o catálogo e instalar com `claude plugin` no terminal. Os demais caminhos seguem a documentação da Anthropic consultada em dezembro de 2026; os nomes dos botões podem mudar.
-
-## 2. Instalar os plugins
-
-Instale primeiro a direção (`rt-executive`) e as jurisdições (`rt-jurisdictions`), porque os demais se apoiam nelas. Depois, instale os departamentos do seu tipo de operação.
+> **Não digite `/plugin` nem peça ao Claude que instale o repositório.** Nenhum dos dois instala.
 
 | Operação | Plugins adicionais |
 |---|---|
@@ -46,76 +35,22 @@ Instale primeiro a direção (`rt-executive`) e as jurisdições (`rt-jurisdicti
 
 Para indexar documentos próprios, acrescente `rt-knowledge`. Para a [coleta de mercado](coleta-de-mercado.md), acrescente `rt-property-management`. A lista completa está em [Departamentos](departamentos.md).
 
-### Claude Code no terminal
+### O que funciona em cada lugar
 
-Abra o Claude Code na pasta da empresa e adicione o catálogo:
+| Parte | Conversa | Cowork |
+|---|---|---|
+| Skills e comandos | Sim | Sim |
+| Agentes e aviso de configuração | Não | Sim, segundo a Anthropic |
+| Arquivos da empresa: configuração, biblioteca de conteúdo e dados de mercado | Sem pasta de trabalho | Na pasta da empresa |
+| Programas, como os cálculos | Não testado | Não testado |
 
-```
-/plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git
-```
+Não confie em um cálculo que o programa não executou.
 
-Use o endereço completo. A forma curta `diegomarcello/claude-rental-team` pode fazer o Claude Code baixar por SSH, o que falha em um computador sem chave SSH do GitHub.
+Com este repositório, foi testada a adição do catálogo nessa tela. Salvo o que a [revisão de conteúdo](https://github.com/diegomarcello/claude-rental-team/blob/main/CONTENT-REVIEW.md) registra como testado, os demais passos desta página seguem a documentação da Anthropic consultada em dezembro de 2026; os nomes dos botões podem mudar.
 
-Instale os dois plugins de base:
+## 2. Configurar a empresa
 
-```
-/plugin install rt-executive@claude-rental-team
-/plugin install rt-jurisdictions@claude-rental-team
-```
-
-Cada departamento é instalado com o mesmo formato:
-
-```
-/plugin install rt-property-management@claude-rental-team
-/plugin install rt-finance@claude-rental-team
-/plugin install rt-legal@claude-rental-team
-```
-
-Versões recentes abrem o painel do plugin a cada instalação, para conferir e escolher o escopo. Se o Claude Code pedir, reinicie a sessão.
-
-Os mesmos passos funcionam no terminal do sistema, fora do Claude Code:
-
-```
-claude plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git
-claude plugin install rt-executive@claude-rental-team
-claude plugin install rt-jurisdictions@claude-rental-team
-claude plugin list
-```
-
-### Extensão do VS Code
-
-1. Digite `/plugins` na caixa de mensagem para abrir **Manage plugins**.
-2. Na aba **Marketplaces**, informe `https://github.com/diegomarcello/claude-rental-team.git` e adicione.
-3. Na aba **Plugins**, procure `rt-executive`, clique em **Install** e escolha o escopo.
-4. Repita para `rt-jurisdictions` e os departamentos que usar.
-
-### Aplicativo para computador, aba Code
-
-1. Adicione o catálogo uma vez, no terminal do sistema (exige o comando `claude`): `claude plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git`
-2. Em uma sessão local, clique em **+** ao lado da caixa de mensagem e selecione **Add plugins**. Conforme a versão, é **Plugins** e depois **Browse plugins** ou **Manage plugins**.
-3. Selecione cada plugin e escolha o escopo.
-
-Plugins não ficam disponíveis em sessões WSL. Em sessões SSH, os avisos automáticos podem não rodar.
-
-### Cowork e conversa no claude.ai
-
-1. Abra **Customize** na barra lateral e depois **Plugins**.
-2. Clique em **Add**, **Add marketplace** e **Add from a repository**.
-3. Informe `diegomarcello/claude-rental-team`.
-4. Instale `rt-executive`, `rt-jurisdictions` e os departamentos que usar.
-
-| Limite | Detalhe |
-|---|---|
-| Conversa | Agentes e avisos automáticos não rodam, inclusive o lembrete de configuração |
-| Arquivos da empresa | A configuração, a biblioteca de conteúdo e os dados de mercado são arquivos em uma pasta de trabalho. Use o Claude Code ou o Cowork com a pasta da empresa |
-| Programas | Não testados no Cowork nem na conversa. Não confie em um cálculo que o programa não executou |
-| Distribuição para a organização | Sincronizar um catálogo para toda a organização exige um repositório privado ou interno, ou seja, uma cópia privada deste |
-
-### Claude Code na web
-
-O comando `/plugin` não instala plugins em uma sessão na nuvem. Adicione o catálogo e os plugins à sua conta em [claude.ai/customize/plugins](https://claude.ai/customize/plugins) e abra uma sessão nova. Os plugins instalados no seu computador não são levados para lá, e um catálogo listado apenas no `.claude/settings.json` do repositório não é adicionado.
-
-## 3. Configurar a empresa
+Abra a pasta da empresa no Cowork (aplicativo para computador) ou no Claude Code e execute:
 
 ```
 /rt-executive:company-setup
@@ -136,9 +71,9 @@ A configuração pergunta, um bloco por vez. Os quatro últimos itens são opcio
 
 Para cada modelo de locação, é possível indicar um documento próprio sem dados pessoais, pedir uma minuta para revisão, deixar para depois ou marcar que não se aplica. Responder "depois" é sempre permitido: o item fica pendente.
 
-> **Quando o aviso aparece.** O Claude Code não executa nada durante a instalação. O `rt-executive` mostra um lembrete na primeira sessão depois de instalado e volta a mostrá-lo enquanto o `company-context.md` do projeto tiver pendências. As skills de locação também perguntam o que precisam no momento do uso.
+> **Quando o aviso aparece.** A instalação não executa nenhuma etapa. O `rt-executive` mostra um lembrete na primeira sessão depois de instalado e volta a mostrá-lo enquanto o `company-context.md` do projeto tiver pendências, no Cowork e no Claude Code. As skills de locação também perguntam o que precisam no momento do uso.
 
-## 4. Proteger os dados
+## 3. Proteger os dados
 
 Se a pasta da empresa for um repositório git, inclua no arquivo `.gitignore`:
 
@@ -149,20 +84,148 @@ Se a pasta da empresa for um repositório git, inclua no arquivo `.gitignore`:
 
 Avalie também se `company-templates/` e `marketing-content/` devem ficar fora do repositório. Chaves de acesso são definidas como variáveis de ambiente e nunca digitadas na conversa.
 
-## 5. Conferir
+## 4. Conferir
 
-- Confirme que os departamentos aparecem como instalados: `/plugin` no terminal, `/plugins` no VS Code ou a tela de plugins do aplicativo.
+- Confirme que os departamentos aparecem como instalados na tela **Customize**, **Plugins**. No Claude Code, use `claude plugin list`.
 - Abra o `company-context.md` e revise a tabela `Setup status`.
 - Faça um pedido de teste com dados fictícios, como os de [Uso no dia a dia](dia-a-dia.md).
+
+## Compartilhar com outras pessoas
+
+O repositório é público. Outra pessoa não precisa de convite, de conta no GitHub nem de acesso à sua conta do Claude: envie a ela o endereço desta página ou do [repositório](https://github.com/diegomarcello/claude-rental-team).
+
+| Situação | O que fazer |
+|---|---|
+| Uma pessoa, na própria conta | Os [passos de instalação](#1-instalar-no-claude-ai-ou-no-aplicativo) |
+| Membro de uma organização Team ou Enterprise | Os mesmos passos, [se a organização permitir](#membros-de-team-e-enterprise) |
+| Responsável que vai liberar para a organização | [Distribuir para a organização](#distribuir-para-a-organizacao) |
+| Equipe que usa o mesmo repositório da empresa no Claude Code | [Compartilhar pelo projeto](#compartilhar-pelo-projeto-no-claude-code) |
+
+- Cada pessoa instala na própria conta. A sua instalação não chega a mais ninguém.
+- Instalar não compartilha dados da empresa. O `company-context.md`, a pasta `private/`, os modelos e o conteúdo ficam na sua pasta de trabalho. Compartilhe apenas por um canal privado escolhido pela empresa.
+- Chaves de acesso e permissões que enviam dados para fora são configuradas em cada computador.
+
+### Membros de Team e Enterprise
+
+Adicione o catálogo você mesmo, como na [instalação](#1-instalar-no-claude-ai-ou-no-aplicativo). Se as opções não aparecerem ou o repositório for recusado, peça a um responsável pela organização que confira:
+
+| Configuração | Efeito |
+|---|---|
+| Skills | Precisam estar ligadas para usar plugins |
+| **User-created skills**, na aba **Policy** | Desligada, os membros não adicionam catálogos nem enviam plugins |
+| Listas de catálogos nas configurações gerenciadas do Claude Code (`strictKnownMarketplaces`, `blockedMarketplaces`) | Recusam repositórios não permitidos |
+
+### Distribuir para a organização
+
+Para os planos Team e Enterprise. Exige o papel Owner ou Primary Owner (no Enterprise, também um papel personalizado que administre as bibliotecas da organização), com Cowork e Skills ligados.
+
+Um catálogo de organização não pode ser sincronizado de um repositório público. Faça uma cópia privada: crie um repositório privado vazio na organização do GitHub (um fork de repositório público continua público) e execute:
+
+```
+git clone -c core.longpaths=true https://github.com/diegomarcello/claude-rental-team.git
+cd claude-rental-team
+git remote rename origin upstream
+git remote add origin https://github.com/YOUR-ORG/claude-rental-team.git
+git push -u origin main
+```
+
+1. Abra **Organization settings**, **Plugins & skills** e a aba **Marketplaces**.
+2. Selecione **Add** (**Add plugins** em algumas versões) e depois **Sync from GitHub**.
+3. Conecte o GitHub e, se pedido, instale o Claude GitHub App no repositório privado.
+4. Informe `YOUR-ORG/claude-rental-team`, escolha o **Default access** e clique em **Create**.
+5. Para mudar um plugin, use a aba **Inventory**, o menu da linha e **Default access**.
+
+| Default access | Os membros |
+|---|---|
+| **Required** | Têm o plugin e não podem desligar |
+| **Installed by default** | Têm o plugin e podem desligar |
+| **Available to install** | Encontram em **Customize**, **Plugins** e adicionam |
+| **Not available** | Não veem o plugin |
+
+Libere `rt-executive` e `rt-jurisdictions` para todos que receberem outro departamento.
+
+Para entregar uma versão nova, atualize a cópia privada e confira se o catálogo sincronizou; se não, use **Re-sync** na aba **Marketplaces**:
+
+```
+git pull upstream main
+git push origin main
+```
+
+Sem um repositório privado, o responsável pode enviar um `.zip` de cada pasta de plugin (**Add** e depois **Upload a plugin**) e repetir o envio a cada versão nova.
+
+## Alternativa: Claude Code
+
+Use no lugar da tela Customize se você trabalha no Claude Code.
+
+### Terminal
+
+```
+claude plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git
+claude plugin install rt-executive@claude-rental-team
+claude plugin install rt-jurisdictions@claude-rental-team
+claude plugin list
+```
+
+Instale cada departamento com o mesmo comando e o nome do plugin. Dentro de uma sessão do Claude Code no terminal, os equivalentes são `/plugin marketplace add` e `/plugin install`.
+
+Use o endereço completo. A forma curta `diegomarcello/claude-rental-team` pode fazer o Claude Code baixar por SSH, o que falha em um computador sem chave SSH do GitHub. É preciso ter o Git. Para usar uma cópia local, informe o caminho da pasta no lugar do endereço.
+
+### Outros aplicativos do Claude Code
+
+| Aplicativo | Como instalar |
+|---|---|
+| Extensão do VS Code | Digitar `/plugins`, adicionar `https://github.com/diegomarcello/claude-rental-team.git` na aba **Marketplaces** e instalar na aba **Plugins** |
+| Aplicativo para computador, aba Code | Adicionar o catálogo uma vez com o comando de terminal, clicar em **+** ao lado da caixa de mensagem e selecionar **Add plugins** (ou **Plugins**). Não disponível em sessões WSL; em sessões SSH, os avisos automáticos podem não rodar |
+| Claude Code na web | Adicionar os plugins na [tela Customize](#1-instalar-no-claude-ai-ou-no-aplicativo) e abrir uma sessão nova. Os plugins instalados no computador não são levados para lá |
+
+### Compartilhar pelo projeto no Claude Code
+
+Para uma equipe que trabalha no mesmo repositório da empresa. Nesse repositório, execute:
+
+```
+claude plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git --scope project
+claude plugin install rt-executive@claude-rental-team --scope project
+claude plugin install rt-jurisdictions@claude-rental-team --scope project
+```
+
+Acrescente os outros departamentos da mesma forma. Os comandos gravam o arquivo `.claude/settings.json`; inclua-o no git:
+
+```
+{
+  "enabledPlugins": {
+    "rt-executive@claude-rental-team": true,
+    "rt-jurisdictions@claude-rental-team": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-rental-team": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/diegomarcello/claude-rental-team.git"
+      }
+    }
+  }
+}
+```
+
+Depois, cada colega:
+
+1. Abre o repositório no Claude Code e aceita a pergunta de confiança na pasta, o que registra o catálogo.
+2. Executa `claude plugin install <plugin>@claude-rental-team --scope project` para cada plugin listado. O arquivo sozinho não instala.
+
+Sessões na nuvem não adicionam um catálogo listado apenas nesse arquivo.
+
+Como alternativa, o responsável pela organização coloca as mesmas duas chaves em **Organization settings**, **Claude Code**, **Managed settings**, e o Claude Code registra o catálogo e instala os plugins na próxima sessão de cada membro.
 
 ## Problemas comuns
 
 | Sintoma | O que fazer |
 |---|---|
-| Mensagem de que `/plugin` não está disponível | O comando não roda nesse aplicativo. Ver [onde usar](#1-escolher-onde-usar) |
-| "SSH authentication failed" ou "Permission denied (publickey)" | Adicionar o catálogo com o endereço completo, `https://github.com/diegomarcello/claude-rental-team.git` |
-| "Filename too long" ao adicionar o catálogo (Windows) | Executar `git config --global core.longpaths true` e adicionar de novo |
-| "Plugin not found in marketplace" | Conferir com `claude plugin marketplace list`. Se `claude-rental-team` não aparecer, a adição falhou; se aparecer, atualizar o catálogo |
+| Mensagem de que `/plugin` não está disponível | Não digite o comando nem peça ao Claude que instale. Use a [tela Customize](#1-instalar-no-claude-ai-ou-no-aplicativo) |
+| A página **Plugins** não aparece | Plugins exigem plano pago |
+| A opção **Add marketplace** não aparece, ou o repositório é recusado | Em uma organização, ver [membros de Team e Enterprise](#membros-de-team-e-enterprise) |
+| Claude Code: "SSH authentication failed" ou "Permission denied (publickey)" | Adicionar o catálogo com o endereço completo, `https://github.com/diegomarcello/claude-rental-team.git` |
+| Claude Code: "Filename too long" ao adicionar o catálogo (Windows) | Executar `git config --global core.longpaths true` e adicionar de novo |
+| Claude Code: "Plugin not found in marketplace" | Conferir com `claude plugin marketplace list`. Se `claude-rental-team` não aparecer, a adição falhou; se aparecer, atualizar o catálogo |
 | "`python3` não é reconhecido" (Windows) | Instalar o Python 3.12 ou mais recente e garantir que o comando `python3` funcione em um terminal novo |
 | Mensagem "Python 3.12 or newer is required" | Conferir com `python3 --version` e instalar uma versão mais nova. O `python3` que acompanha o macOS pode ser antigo. Se a base de conhecimento foi configurada com a versão antiga, apagar `private/knowledge/venv` e refazer a configuração |
 | Mensagem "collecting needs Python" | O Python encontrado ignora regras do `robots.txt`. Instalar a versão 3.14.5 ou mais recente, ou a partir da 3.13.14 na série 3.13 |
@@ -172,6 +235,8 @@ Avalie também se `company-templates/` e `marketing-content/` devem ficar fora d
 
 ## Atualizações
 
+Na tela **Customize**, use **Check for updates** no catálogo ou ligue **Sync automatically**. Um plugin é atualizado quando a versão dele muda. Os arquivos da empresa ficam na pasta de trabalho e não são substituídos.
+
 No Claude Code:
 
 ```
@@ -179,4 +244,4 @@ claude plugin marketplace update claude-rental-team
 claude plugin update rt-executive@claude-rental-team
 ```
 
-Repita o segundo comando para cada plugin instalado, ou use o menu `/plugin`, e reinicie a sessão. Um plugin é atualizado quando a versão dele muda. A atualização automática fica desligada para este catálogo, a menos que você a ligue em `/plugin`. No Cowork e no claude.ai, use **Check for updates** no catálogo ou ligue **Sync automatically**. Os arquivos da empresa ficam na pasta de trabalho e não são substituídos.
+Repita o segundo comando para cada plugin instalado e reinicie a sessão. A atualização automática fica desligada para este catálogo, a menos que você a ligue em `/plugin`.

@@ -20,24 +20,23 @@ Agents, skills, commands and templates to run a real estate company: buying, app
 
 ## Install
 
-In Claude Code in a terminal:
+In claude.ai or the Claude desktop app (paid plan):
 
-```
-/plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git
-/plugin install rt-executive@claude-rental-team
-/plugin install rt-jurisdictions@claude-rental-team
-```
+1. Open **Customize**, then **Plugins**.
+2. Click **Add**, **Add marketplace**, **Add from a repository**.
+3. Enter `diegomarcello/claude-rental-team`.
+4. Add `rt-executive`, `rt-jurisdictions` and the departments you use.
 
-Where `/plugin` isn't available, such as VS Code, the desktop app, Cowork, claude.ai or the web, the steps differ: see [INSTALLATION.md](INSTALLATION.md).
+Do not type `/plugin` in a chat. See [INSTALLATION.md](INSTALLATION.md) for [what works in each app](INSTALLATION.md#where-each-part-works), [sharing with other people](INSTALLATION.md#sharing-with-other-people) and [Claude Code](INSTALLATION.md#claude-code).
 
 ## First use
 
 1. [Install](INSTALLATION.md) `rt-executive`, `rt-jurisdictions` and the departments you use.
-2. Run `/rt-executive:company-setup` in your company project. It asks for the company context, approval limits, collections ladder, missing leasing templates, company documents, marketing brand, external tools and market listings.
+2. Open your company folder in Cowork or Claude Code and run `/rt-executive:company-setup`. It asks for the company context, approval limits, collections ladder, missing leasing templates, company documents, marketing brand, external tools and market listings.
 
 ## Requirements
 
-- Claude Code, with Git. Cowork and claude.ai load the plugins with [limits](INSTALLATION.md#cowork-and-claudeai-chat).
+- A paid Claude plan in claude.ai or the desktop app, or Claude Code with Git.
 - `python3` 3.12 or newer for the setup reminder, the calculations, the knowledge base, the marketing tools and the market data collector. The scripts refuse older versions. Collecting market listings needs 3.14.5 or newer, or 3.13.14 or a later 3.13.
 - Optional: `chromadb` or a Pinecone account, an embedding service, `pypdf` for PDF files, accounts of the marketing tools you connect, and `pymongo` or a Supabase project for the market data copy.
 
