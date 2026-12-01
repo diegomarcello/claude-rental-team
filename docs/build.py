@@ -25,6 +25,7 @@ PAGES = (
     ("index", "Visão geral"),
     ("como-funciona", "Como funciona"),
     ("primeiros-passos", "Primeiros passos"),
+    ("preparar-com-claude", "Preparar com o Claude"),
     ("dia-a-dia", "Uso no dia a dia"),
     ("fluxos", "Fluxos de trabalho"),
     ("base-de-conhecimento", "Documentos da empresa"),
@@ -138,7 +139,8 @@ def inline(text):
             target = match.group(2)
             if "://" not in target:
                 target = re.sub(r"\.md(?=$|#)", ".html", target)
-            return f'<a href="{html.escape(target)}">{match.group(1)}</a>'
+            download = " download" if target.endswith(".txt") and "://" not in target else ""
+            return f'<a href="{html.escape(target)}"{download}>{match.group(1)}</a>'
 
         parts[index] = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, part)
     return "".join(parts)
@@ -360,6 +362,7 @@ def page(position, body, sections):
 <footer>
 <p>Projeto independente distribuído sob a licença GPL versão 2. Claude e Claude Code são produtos da Anthropic.</p>
 <p>O conteúdo é um rascunho e não constitui parecer jurídico, tributário ou de avaliação.</p>
+<p>O uso consome o seu plano e pode gerar cobrança. <a href="primeiros-passos.html#custos-e-limite-de-gasto">Defina um limite de gasto</a> antes de usar.</p>
 </footer>
 </main>
 </div>

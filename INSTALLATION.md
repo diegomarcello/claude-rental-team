@@ -14,6 +14,23 @@ A guide in Portuguese with the same steps is in [docs](docs/README.md).
 - For company files and programs: a project folder for your company, separate from this repository, opened in Cowork or Claude Code.
 - `python3` 3.12 or newer, for the programs; they refuse older versions. Collecting market listings needs 3.14.5 or newer, or 3.13.14 or a later 3.13.
 
+## Costs and spending limit
+
+> **Disclaimer.** Using Claude and these plugins consumes your plan's usage and can create charges. This project neither controls nor monitors spending, and instructions given to Claude are not a limit. Whoever uses it is responsible for the charges. Set a limit before the first use.
+
+| Choice | How to set it on Pro or Max | What happens |
+|---|---|---|
+| Plan only (recommended) | In [Settings, Usage](https://claude.ai/settings/usage), keep **Usage credits** off | Nothing beyond the subscription; at the plan limit you wait for it to reset |
+| Monthly cap, such as US$20 | On the same page, turn **Usage credits** on, use **Adjust limit** to set the monthly spend limit and keep auto-reload off | Usage beyond the plan is paid from credits you buy, up to the limit or the balance |
+
+| Situation | What to do |
+|---|---|
+| Team or Enterprise | An owner sets it in [Organization settings, Usage](https://claude.ai/admin-settings/usage). The limit can be slightly exceeded. Usage credits do not apply to usage-based Enterprise plans |
+| Claude Code with `ANTHROPIC_API_KEY` set | Usage can be billed to the API instead of the plan. Check with `/status`; remove the variable to use the plan. API limits are set in [Spend limits](https://platform.claude.com/settings/spend-limits) |
+| External services | Embedding services, Pinecone, Supabase, MongoDB and paid ads are charged by their providers. Set a limit in each |
+
+Long tasks, agents, large document ingestion and scheduled collection use more. Screen names follow Anthropic's documentation as read in December 2026.
+
 ## Install in claude.ai or the desktop app
 
 1. Open **Customize** in the left sidebar, then **Plugins** (or go to [claude.ai/customize/plugins](https://claude.ai/customize/plugins)).
@@ -185,6 +202,8 @@ Cloud sessions do not add a marketplace listed only in this file.
 An organization owner can instead put the same two keys in **Organization settings**, **Claude Code**, **Managed settings**, so that Claude Code registers the marketplace and installs the plugins at each member's next session.
 
 ## First use
+
+Optional, before the setup: in a Cowork session with your company folder, attach the [preparation file](docs/assets/preparacao-claude.txt) (Portuguese; Claude answers in your language) and ask Claude to follow it. It first asks you to set a spending limit, then checks the plugins and Python, runs one test calculation and, with your permission, protects the company data in `.gitignore`. It was not tested in Cowork.
 
 Open your company folder in Cowork (desktop app) or in Claude Code, then run:
 

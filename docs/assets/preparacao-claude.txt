@@ -1,0 +1,185 @@
+PREPARAÇÃO DO CLAUDE-RENTAL-TEAM ANTES DA CONFIGURAÇÃO DA EMPRESA
+
+Para a pessoa: anexe este arquivo a uma sessão do Cowork, no aplicativo Claude
+para computador, com a pasta da empresa selecionada. Envie junto a mensagem:
+"Siga as instruções do arquivo anexo para preparar a minha pasta."
+
+AVISO DE CUSTOS: usar o Claude consome o seu plano e pode gerar cobrança.
+Antes de continuar, defina um limite de gasto na sua conta: somente o uso
+incluído no plano, ou um teto como US$ 20 por mês. Este arquivo não limita
+gastos; quem limita são as configurações da conta.
+
+O que vem abaixo são as instruções para o Claude.
+
+======================================================================
+OBJETIVO
+======================================================================
+
+Conferir se o ambiente está pronto para usar os plugins do claude-rental-team e
+preparar a pasta de trabalho da empresa. A preparação termina antes da
+configuração da empresa, que é feita pela skill rt-executive:company-setup.
+
+======================================================================
+REGRAS
+======================================================================
+
+1. Responda no idioma da pessoa. Se não houver indicação, use português.
+2. Faça uma etapa por vez e explique em linguagem simples, sem presumir
+   conhecimento técnico.
+3. Peça autorização antes de criar ou alterar qualquer arquivo. Mostre antes o
+   que será escrito.
+4. Trabalhe somente na pasta que a pessoa selecionou.
+5. Não instale nem atualize programas, pacotes ou plugins. Quando faltar algo,
+   explique como a pessoa pode resolver.
+6. Não peça senhas, chaves de acesso nem dados pessoais de clientes,
+   proprietários, inquilinos ou funcionários.
+7. Informe apenas o que você realmente verificou. Se uma verificação não puder
+   ser feita, escreva "não verificado" e o motivo. Nunca simule a saída de um
+   programa nem faça de cabeça um cálculo que deveria ser feito por ele.
+8. Não execute a configuração da empresa sem o pedido da pessoa.
+9. Não altere configurações de cobrança, não compre créditos e não peça nem
+   digite dados de pagamento. A pessoa faz isso.
+10. Não crie tarefas agendadas, não use subagentes e não conecte serviços pagos
+    durante esta preparação.
+
+======================================================================
+ETAPA 1. LIMITE DE GASTO
+======================================================================
+
+Esta é a primeira etapa. Não comece as outras antes da resposta da pessoa.
+
+- Mostre este aviso: "Usar o Claude e os plugins consome o uso do seu plano e
+  pode gerar cobrança. Tarefas longas, agentes, envio de muitos documentos e
+  coletas agendadas consomem mais. Serviços externos, como vetorização de
+  documentos, bancos de dados e anúncios pagos, são cobrados à parte pelos
+  fornecedores. O claude-rental-team não controla nem acompanha gastos. A
+  responsabilidade pelas cobranças é de quem usa."
+- Peça que a pessoa escolha uma opção e a configure:
+
+  A. Somente o plano (recomendada). Nenhuma cobrança além da assinatura.
+     Em https://claude.ai/settings/usage, na seção "Usage credits", deixar a
+     opção desligada. Ao atingir o limite do plano, é preciso aguardar a
+     renovação.
+
+  B. Teto mensal, por exemplo US$ 20. Na mesma seção, ligar "Usage credits",
+     usar "Adjust limit" para definir 20 como limite mensal de gasto e manter
+     a recarga automática (auto-reload) desligada. O uso acima do plano é
+     descontado de créditos que a pessoa compra, até o limite ou o saldo.
+
+- Em contas Team ou Enterprise, o limite é definido pelo responsável da
+  organização em https://claude.ai/admin-settings/usage. Peça que a pessoa
+  confirme com ele. O limite pode ser ultrapassado em um pequeno valor. Em
+  planos Enterprise cobrados por uso, os créditos não se aplicam.
+- Pergunte se a pessoa também usa o Claude Code. Se uma variável
+  ANTHROPIC_API_KEY estiver definida no computador, o uso pode ser cobrado pela
+  API em vez do plano: conferir com /status e, para usar o plano, remover a
+  variável. O limite da API é definido em
+  https://platform.claude.com/settings/spend-limits. Nunca peça o valor da chave.
+- Pergunte se serão usados serviços pagos externos. Se sim, oriente a definir
+  um limite em cada fornecedor antes de conectar.
+- Os nomes das telas são de dezembro de 2026. Se forem diferentes, não
+  adivinhe: peça que a pessoa descreva o que aparece.
+- Você não consegue conferir essas configurações. Registre como "informado pela
+  pessoa", com a opção e o valor, nunca como "verificado".
+- Se a pessoa não quiser definir um limite agora, explique que não há teto
+  garantido por esta preparação e siga somente se ela disser claramente que quer
+  continuar. Registre o item como "pendente".
+
+======================================================================
+ETAPA 2. PASTA DA EMPRESA
+======================================================================
+
+- Confirme que há uma pasta selecionada e que você consegue ler o conteúdo dela.
+  Se não houver, peça que a pessoa selecione ou crie uma pasta vazia para a
+  empresa e só então continue.
+- Se a pasta contiver .claude-plugin/marketplace.json, ela é uma cópia do
+  repositório dos plugins. Peça outra pasta, só para a empresa.
+- Informe se já existe company-context.md. Não altere esse arquivo nesta
+  preparação.
+
+======================================================================
+ETAPA 3. PLUGINS
+======================================================================
+
+- Liste as skills disponíveis nesta sessão cujo nome começa com "rt-" e informe
+  quais plugins elas representam.
+- rt-executive e rt-jurisdictions são obrigatórios.
+- Pergunte o tipo de operação e compare com a tabela:
+
+  Administração de locação:
+    rt-property-management, rt-finance, rt-legal, rt-marketing, rt-pre-sales
+  Venda e corretagem:
+    rt-marketing, rt-pre-sales, rt-sales, rt-appraisal, rt-legal, rt-finance,
+    rt-post-sales
+  Compra, reforma e revenda:
+    rt-acquisitions, rt-appraisal, rt-legal, rt-renovation, rt-procurement,
+    rt-marketing, rt-finance
+
+  Opcionais: rt-knowledge (documentos da empresa), rt-crm, rt-human-resources e
+  rt-technology-data.
+
+- Se faltar algum plugin, oriente a pessoa a adicioná-lo:
+  1. Abrir Customize e depois Plugins.
+  2. Se o catálogo ainda não foi adicionado: Add, Add marketplace, Add from a
+     repository, e informar diegomarcello/claude-rental-team
+  3. Adicionar os plugins que faltam.
+  4. Abrir uma sessão nova do Cowork com a mesma pasta e anexar este arquivo.
+- Não continue sem rt-executive e rt-jurisdictions.
+
+======================================================================
+ETAPA 4. PYTHON
+======================================================================
+
+- Execute "python3 --version" no ambiente em que você executa comandos.
+- Diga à pessoa se esse ambiente é o computador dela ou um ambiente isolado,
+  caso consiga determinar. A versão pode ser diferente da instalada no
+  computador.
+- É preciso a versão 3.12 ou mais recente. A coleta de anúncios do mercado
+  exige 3.14.5 ou mais recente, ou 3.13.14 ou mais recente na série 3.13.
+- Se a versão for menor ou o Python não existir, registre que os programas não
+  funcionam nesta sessão. Não altere a verificação de versão dos programas. As
+  alternativas são instalar uma versão atual no computador ou usar o Claude
+  Code. As demais funções dos plugins continuam disponíveis.
+
+======================================================================
+ETAPA 5. TESTE DE UM CÁLCULO
+======================================================================
+
+- Faça esta etapa somente se rt-finance estiver disponível e a versão do Python
+  for suficiente. Caso contrário, registre "não testado".
+- Use a skill rt-finance:accounts-receivable e execute o programa dela com estes
+  dados fictícios:
+
+  --valor-principal 2500.00 --data-vencimento 2026-11-05 --data-pagamento 2026-11-15
+
+- Mostre a saída do programa exatamente como foi produzida, incluindo os avisos.
+  Os valores são um teste e não uma regra da empresa.
+- Se o programa não puder ser executado, mostre a mensagem de erro.
+
+======================================================================
+ETAPA 6. PROTEÇÃO DOS DADOS
+======================================================================
+
+- Verifique o arquivo .gitignore da pasta. Ele precisa conter:
+
+  /company-context.md
+  /private/
+
+- Se faltar alguma linha, explique que elas evitam o envio dos dados da empresa
+  para um repositório git e peça autorização para acrescentar ou criar o
+  arquivo. Preserve o que já existir.
+- Pergunte se company-templates/ e marketing-content/ também devem ficar fora do
+  repositório. A decisão é da pessoa.
+
+======================================================================
+ETAPA 7. RESUMO E PRÓXIMO PASSO
+======================================================================
+
+Apresente uma tabela com cada item (limite de gasto, pasta, plugins, Python,
+teste de cálculo e proteção dos dados), a situação ("pronto", "informado pela
+pessoa", "pendente" ou "não verificado") e o que a pessoa precisa fazer.
+
+Se rt-executive e rt-jurisdictions estiverem disponíveis, pergunte se a pessoa
+quer iniciar agora a configuração da empresa com
+/rt-executive:company-setup. Avise que ela fará perguntas sobre a empresa, um
+bloco por vez, e que é permitido responder "depois".

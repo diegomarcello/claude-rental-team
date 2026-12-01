@@ -16,6 +16,23 @@ A instalação é feita na tela de plugins do Claude. Em seguida, a empresa regi
 | Contas e chaves das plataformas | Para as [ferramentas externas](ferramentas-de-marketing.md) |
 | MongoDB ou Supabase | Para copiar a [coleta de mercado](coleta-de-mercado.md) para um banco próprio |
 
+## Custos e limite de gasto
+
+> **Aviso.** Usar o Claude e os plugins consome o uso do seu plano e pode gerar cobrança. O claude-rental-team não controla nem acompanha gastos, e instruções dadas ao Claude não funcionam como limite. A responsabilidade pelas cobranças é de quem usa. Defina o limite antes do primeiro uso.
+
+| Escolha | Como configurar em Pro ou Max | O que acontece |
+|---|---|---|
+| Somente o plano (recomendada) | Em [Settings, Usage](https://claude.ai/settings/usage), manter **Usage credits** desligado | Sem cobrança além da assinatura; no limite do plano, é preciso aguardar a renovação |
+| Teto mensal, como US$ 20 | Na mesma tela, ligar **Usage credits**, usar **Adjust limit** para definir o limite mensal e manter a recarga automática (auto-reload) desligada | O uso acima do plano é descontado de créditos comprados, até o limite ou o saldo |
+
+| Situação | O que fazer |
+|---|---|
+| Team ou Enterprise | O responsável pela organização define em [Organization settings, Usage](https://claude.ai/admin-settings/usage). O limite pode ser ultrapassado em um pequeno valor. Em Enterprise cobrado por uso, os créditos não se aplicam |
+| Claude Code com `ANTHROPIC_API_KEY` | O uso pode ser cobrado pela API em vez do plano. Conferir com `/status`; para usar o plano, remover a variável. O limite da API é definido em [Spend limits](https://platform.claude.com/settings/spend-limits) |
+| Serviços externos | Vetorização de documentos, Pinecone, Supabase, MongoDB e anúncios pagos são cobrados pelos fornecedores. Definir o limite em cada um |
+
+Tarefas longas, agentes, envio de muitos documentos e coletas agendadas consomem mais. Os nomes das telas seguem a documentação da Anthropic consultada em dezembro de 2026.
+
 ## 1. Instalar no claude.ai ou no aplicativo
 
 1. Abra **Customize** na barra lateral e depois **Plugins** (ou acesse [claude.ai/customize/plugins](https://claude.ai/customize/plugins)).
@@ -49,6 +66,8 @@ Não confie em um cálculo que o programa não executou.
 Com este repositório, foi testada a adição do catálogo nessa tela. Salvo o que a [revisão de conteúdo](https://github.com/diegomarcello/claude-rental-team/blob/main/CONTENT-REVIEW.md) registra como testado, os demais passos desta página seguem a documentação da Anthropic consultada em dezembro de 2026; os nomes dos botões podem mudar.
 
 ## 2. Configurar a empresa
+
+Antes, se quiser, deixe o Claude conferir o ambiente e preparar a pasta com o [arquivo de preparação](preparar-com-claude.md).
 
 Abra a pasta da empresa no Cowork (aplicativo para computador) ou no Claude Code e execute:
 

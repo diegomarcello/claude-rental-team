@@ -47,7 +47,8 @@ O claude-rental-team é um conjunto de plugins para o Claude que organiza o trab
 
 1. [Como funciona](como-funciona.md): as peças do pacote e o caminho de um pedido.
 2. [Primeiros passos](primeiros-passos.md): instalação e configuração da empresa.
-3. [Uso no dia a dia](dia-a-dia.md): rotinas, exemplos de pedidos e cálculos.
-4. [Fluxos de trabalho](fluxos.md): a sequência entre departamentos.
-5. [Departamentos](departamentos.md): catálogo completo de skills, comandos e agentes.
-6. [Governança e limites](governanca.md): aprovações, dados e o que ainda não foi verificado.
+3. [Preparar com o Claude](preparar-com-claude.md): um arquivo para o Claude conferir o ambiente e a pasta.
+4. [Uso no dia a dia](dia-a-dia.md): rotinas, exemplos de pedidos e cálculos.
+5. [Fluxos de trabalho](fluxos.md): a sequência entre departamentos.
+6. [Departamentos](departamentos.md): catálogo completo de skills, comandos e agentes.
+7. [Governança e limites](governanca.md): aprovações, dados e o que ainda não foi verificado.

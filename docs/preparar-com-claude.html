@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparar com o Claude · claude-rental-team</title>
+<meta name="description" content="Documentação do claude-rental-team: plugins para o Claude Code voltados à operação imobiliária.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="masthead">
+<a class="brand" href="index.html">claude-rental-team</a>
+<p>Documentação · versão 0.8.0 (rascunho)</p>
+<a class="repository" href="https://github.com/diegomarcello/claude-rental-team">Repositório</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Seções da documentação"><ol><li><a href="index.html">Visão geral</a></li><li><a href="como-funciona.html">Como funciona</a></li><li><a href="primeiros-passos.html">Primeiros passos</a></li><li><a href="preparar-com-claude.html" aria-current="page">Preparar com o Claude</a></li><li><a href="dia-a-dia.html">Uso no dia a dia</a></li><li><a href="fluxos.html">Fluxos de trabalho</a></li><li><a href="base-de-conhecimento.html">Documentos da empresa</a></li><li><a href="conteudo-e-marketing.html">Conteúdo e marketing</a></li><li><a href="ferramentas-de-marketing.html">Ferramentas externas</a></li><li><a href="coleta-de-mercado.html">Coleta de mercado</a></li><li><a href="departamentos.html">Departamentos</a></li><li><a href="governanca.html">Governança e limites</a></li></ol></nav>
+<main id="conteudo">
+<article>
+<h1>Preparar com o Claude</h1>
+<p>Um arquivo de instruções para o Claude conferir o ambiente e preparar a pasta da empresa, no aplicativo para computador, antes da <a href="primeiros-passos.html#2-configurar-a-empresa">configuração da empresa</a>. Serve para qualquer pessoa que vá usar os plugins.</p>
+<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">Nesta página</p><ul><li><a href="#o-que-voce-faz">O que você faz</a></li><li><a href="#o-que-o-claude-faz">O que o Claude faz</a></li><li><a href="#conferir-o-teste">Conferir o teste</a></li><li><a href="#depois-da-preparacao">Depois da preparação</a></li></ul></nav>
+<p><strong><a href="assets/preparacao-claude.txt" download>Baixar o arquivo de preparação</a></strong></p>
+<aside class="callout"><p><strong>Ainda não testado no Cowork.</strong> Confira o que o Claude informar. Os programas podem rodar em um ambiente isolado, com uma versão do Python diferente da instalada no computador.</p></aside>
+<aside class="callout"><p><strong>Aviso de custos.</strong> Usar o Claude consome o seu plano e pode gerar cobrança. Antes de anexar o arquivo, <a href="primeiros-passos.html#custos-e-limite-de-gasto">defina um limite de gasto</a>: somente o uso do plano, ou um teto como US$ 20 por mês.</p></aside>
+<h2 id="o-que-voce-faz">O que você faz</h2>
+<p>O Claude não clica nas telas do aplicativo por conta própria nesta preparação. Estes passos são seus:</p>
+<ol><li>Instale o aplicativo Claude para computador e entre com um plano pago.</li><li>Em <strong>Customize</strong>, <strong>Plugins</strong>, clique em <strong>Add</strong>, <strong>Add marketplace</strong> e <strong>Add from a repository</strong>, e informe <code>diegomarcello/claude-rental-team</code>.</li><li>Adicione <code>rt-executive</code>, <code>rt-jurisdictions</code> e os departamentos que usar.</li><li>Crie uma pasta para a empresa.</li><li>Abra o Cowork, selecione essa pasta e anexe o arquivo baixado.</li><li>Envie a mensagem abaixo e informe, quando perguntado, o limite de gasto que você configurou.</li></ol>
+<pre tabindex="0"><code>Siga as instruções do arquivo anexo para preparar a minha pasta.</code></pre>
+<h2 id="o-que-o-claude-faz">O que o Claude faz</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Etapa</th><th scope="col">O que ele confere ou prepara</th></tr></thead><tbody><tr><td>Limite de gasto</td><td>Mostra o aviso de custos e pede a sua escolha antes de continuar. Ele não consegue conferir a configuração</td></tr><tr><td>Pasta</td><td>Se há uma pasta da empresa selecionada e se já existe um <code>company-context.md</code></td></tr><tr><td>Plugins</td><td>Quais estão disponíveis e quais faltam para o seu tipo de operação</td></tr><tr><td>Python</td><td>Se a versão atende aos programas</td></tr><tr><td>Cálculo</td><td>Um teste com dados fictícios, se o <code>rt-finance</code> estiver instalado</td></tr><tr><td>Proteção dos dados</td><td>As linhas do <code>.gitignore</code>, com a sua autorização</td></tr><tr><td>Resumo</td><td>O que está pronto, o que falta e o próximo passo</td></tr></tbody></table></div>
+<p>As instruções mandam o Claude pedir autorização antes de criar ou alterar arquivos, não instalar programas e não pedir senhas, chaves ou dados pessoais. São instruções ao modelo: leia os pedidos de permissão do aplicativo antes de aceitar.</p>
+<h2 id="conferir-o-teste">Conferir o teste</h2>
+<p>No teste de cálculo, com aluguel de R$ 2.500,00 e dez dias de atraso, o resultado esperado é <strong>R$ 2.558,33</strong>. O Claude deve mostrar a saída do programa. Se ele apresentar o valor sem executar o programa, considere o teste não realizado.</p>
+<h2 id="depois-da-preparacao">Depois da preparação</h2>
+<pre tabindex="0"><code>/rt-executive:company-setup</code></pre>
+<p>A configuração pergunta pelas decisões da empresa. Veja os itens em <a href="primeiros-passos.html#2-configurar-a-empresa">Primeiros passos</a>.</p>
+</article>
+<nav class="pager" aria-label="Páginas vizinhas"><a rel="prev" href="primeiros-passos.html"><span>Anterior</span> Primeiros passos</a><a rel="next" href="dia-a-dia.html"><span>Próxima</span> Uso no dia a dia</a></nav>
+<footer>
+<p>Projeto independente distribuído sob a licença GPL versão 2. Claude e Claude Code são produtos da Anthropic.</p>
+<p>O conteúdo é um rascunho e não constitui parecer jurídico, tributário ou de avaliação.</p>
+<p>O uso consome o seu plano e pode gerar cobrança. <a href="primeiros-passos.html#custos-e-limite-de-gasto">Defina um limite de gasto</a> antes de usar.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

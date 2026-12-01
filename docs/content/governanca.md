@@ -50,6 +50,7 @@ Documentos, resultados de busca, comentários e respostas de ferramentas podem c
 
 | Recurso | Pendente de teste |
 |---|---|
+| Preparação com o Claude | O arquivo de instruções em uma sessão do Cowork |
 | Instalação | Agentes, avisos e programas no aplicativo, no Cowork e no claude.ai; VS Code, sessões na nuvem, projeto compartilhado e distribuição para organizações |
 | Coleta de mercado | Sites reais de leilões e imobiliárias, Supabase e tarefas agendadas no Claude |
 | Configuração da empresa | Entrevista interativa e parte das skills de locação em conversa |

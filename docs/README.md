@@ -6,7 +6,7 @@ Apresentação do pacote em português, publicada como site estático.
 |---|---|
 | `content/*.md` | Texto das páginas. Edite aqui. |
 | `build.py` | Gera os arquivos `.html` a partir do texto e do repositório. |
-| `assets/` | Estilo, ícone e o botão de copiar. |
+| `assets/` | Estilo, ícone, o botão de copiar e o arquivo de preparação (`preparacao-claude.txt`), que a pessoa anexa no Cowork. |
 | `*.html` | Gerados. Não edite à mão. |
 
 ## Gerar

@@ -20,6 +20,8 @@ Agents, skills, commands and templates to run a real estate company: buying, app
 
 ## Install
 
+> **Costs.** Using Claude and these plugins consumes your plan and can create charges. Before the first use, [set a spending limit](INSTALLATION.md#costs-and-spending-limit): plan usage only, or a monthly cap such as US$20.
+
 In claude.ai or the Claude desktop app (paid plan):
 
 1. Open **Customize**, then **Plugins**.

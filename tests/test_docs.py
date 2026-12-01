@@ -53,6 +53,20 @@ class DocsTest(unittest.TestCase):
                 agent = list(ROOT.glob(f"*/agents/{plugin}.md"))
                 self.assertTrue(plugin in plugins or agent, f"{file}: {plugin}")
 
+    def test_preparation_file(self):
+        text = (DOCS / "assets/preparacao-claude.txt").read_text(encoding="utf-8")
+        plugins = {name: ROOT / folder for name, folder, _ in build.plugins()}
+        for plugin, skill in re.findall(r"(rt-[a-z-]+):([a-z-]+)", text):
+            self.assertTrue((plugins[plugin] / "skills" / skill / "SKILL.md").is_file(), f"{plugin}:{skill}")
+        for plugin in re.findall(r"\brt-[a-z]+(?:-[a-z]+)*", text):
+            self.assertIn(plugin, plugins)
+        args = re.search(r"^ +(--valor-principal .+)$", text, re.M).group(1)
+        script = next(ROOT.glob("*/skills/*/scripts/accounts_receivable.py"))
+        out = subprocess.run([sys.executable, "-B", str(script), *args.split()],
+                             capture_output=True, text=True, check=True).stdout
+        self.assertIn('"2558.33"', out)
+        self.assertIn("R$ 2.558,33", CONTENT["preparar-com-claude.md"])
+
     def test_calculation_examples_match_the_scripts(self):
         text = CONTENT["dia-a-dia.md"]
         expected = {
