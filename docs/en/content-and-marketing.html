@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content and marketing · claude-rental-team</title>
+<meta name="description" content="claude-rental-team documentation: Claude plugins to run a real estate company.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+<header class="masthead">
+<a class="brand" href="index.html">claude-rental-team</a>
+<p>Documentation · version 0.8.0 (draft)</p>
+<a class="language" href="../conteudo-e-marketing.html" hreflang="pt-BR" lang="pt-BR" title="Ler este site em português">Português</a>
+<a class="repository" href="https://github.com/diegomarcello/claude-rental-team">Repository</a>
+<a class="support" href="https://zuquis-support.lovable.app/" target="_blank" rel="noopener" aria-label="Open a support ticket (opens in a new tab)">Open a support ticket</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Documentation sections"><ol><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="prepare-with-claude.html">Prepare with Claude</a></li><li><a href="daily-use.html">Daily use</a></li><li><a href="workflows.html">Workflows</a></li><li><a href="company-documents.html">Company documents</a></li><li><a href="content-and-marketing.html" aria-current="page">Content and marketing</a></li><li><a href="marketing-tools.html">External tools</a></li><li><a href="market-collection.html">Market collection</a></li><li><a href="departments.html">Departments</a></li><li><a href="governance.html">Governance and limits</a></li></ol></nav>
+<main id="conteudo">
+<article>
+<h1>Content and marketing</h1>
+<p>The company records its brand, produces pieces with Claude's help, approves each text and follows what is published until it is withdrawn.</p>
+<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">On this page</p><ul><li><a href="#set-up-the-brand">Set up the brand</a></li><li><a href="#the-cycle-of-a-piece">The cycle of a piece</a></li><li><a href="#what-is-checked">What is checked</a></li><li><a href="#maintenance">Maintenance</a></li><li><a href="#everyday-requests">Everyday requests</a></li><li><a href="#where-the-files-live">Where the files live</a></li><li><a href="#care">Care</a></li></ul></nav>
+<aside class="callout"><p><strong>Publishing is the company's decision.</strong> By default, a person publishes and the package records it. The company can authorize publishing through an <a href="marketing-tools.html">external tool</a>, always with approved text and an explicit request.</p></aside>
+<h2 id="set-up-the-brand">Set up the brand</h2>
+<pre tabindex="0"><code>/rt-marketing:brand-setup</code></pre>
+<p>The same step is offered in the <a href="getting-started.html">company setup</a>.</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Record</th><th scope="col">Content</th></tr></thead><tbody><tr><td>Brand profile</td><td>Positioning, audience, tone of voice, vocabulary, visual identity, channels and approvers</td></tr><tr><td>Rules</td><td>Mandatory texts, banned terms, character limit per channel and review period by type</td></tr><tr><td>Materials</td><td>Brand guide, previous listings and campaigns, sent to the <a href="company-documents.html">knowledge base</a></td></tr></tbody></table></div>
+<p>The knowledge base is optional. Without it, the content library works normally.</p>
+<h2 id="the-cycle-of-a-piece">The cycle of a piece</h2>
+<ol><li><strong>Request.</strong> The team describes the piece and gives the real property data.</li><li><strong>Drafting.</strong> Claude writes following the brand and the country's rules.</li><li><strong>Check.</strong> The program points out errors and warnings.</li><li><strong>Approval.</strong> The responsible person approves that specific text.</li><li><strong>Publication.</strong> The team publishes, or uses an authorized tool, and the place is recorded.</li><li><strong>Maintenance.</strong> Deadlines, property changes and reviews are followed.</li><li><strong>Withdrawal.</strong> The piece is removed from the channels and archived.</li></ol>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Draft</td><td>Being written</td></tr><tr><td>In review</td><td>Awaiting a decision</td></tr><tr><td>Approved</td><td>Cleared to publish</td></tr><tr><td>Published</td><td>Recorded in at least one channel</td></tr><tr><td>Needs update</td><td>The property changed</td></tr><tr><td>Archived</td><td>Closed</td></tr></tbody></table></div>
+<h2 id="what-is-checked">What is checked</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Unfilled fields</td><td>Error</td></tr><tr><td>Exclusionary language and terms banned by the company</td><td>Error</td></tr><tr><td>Missing mandatory text and character limit</td><td>Error</td></tr><tr><td>Brazil: CRECI number in advertising and owner authorization in property listings</td><td>Error</td></tr><tr><td>Personal document number in the text</td><td>Error</td></tr><tr><td>Expired deadline or image right</td><td>Error</td></tr><tr><td>A phrase that describes the ideal resident, and unsupported promises</td><td>Warning</td></tr><tr><td>United States: broker identification and equal housing. Europe: energy class</td><td>Warning</td></tr></tbody></table></div>
+<p>An error blocks approval, unless the approver records the reason for accepting it.</p>
+<aside class="callout"><p><strong>Limit of the check.</strong> It looks for patterns in a starter list. Passing does not mean the text is legally correct or free of discrimination. Human review is still needed.</p></aside>
+<h2 id="maintenance">Maintenance</h2>
+<pre tabindex="0"><code>/rt-marketing:rt-content-review</code></pre>
+<p>The review first shows what is published and wrong, then what expires soon, what awaits approval and what needs to be reassessed.</p>
+<p>When a property is sold, leased, withdrawn or changes price, every piece with the same reference is flagged:</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Request</th><th scope="col">Effect</th></tr></thead><tbody><tr><td>"Property AP-101 was leased"</td><td>Lists where each piece is still published, for withdrawal</td></tr><tr><td>"The price of AP-205 changed"</td><td>Flags the pieces for a new version and approval</td></tr></tbody></table></div>
+<p>Pieces without a property reference are not found this way. The review does not run by itself: set a day and an owner.</p>
+<h2 id="everyday-requests">Everyday requests</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Request</th><th scope="col">Expected result</th></tr></thead><tbody><tr><td>"Brazil. Write the listing for property AP-101 for the portal"</td><td>Text, check and pending items</td></tr><tr><td>"Prepare three posts for the December campaign"</td><td>Drafts registered for review</td></tr><tr><td>"What expires in the next 30 days?"</td><td>List by deadline</td></tr><tr><td>"Update the listing with the new price"</td><td>A new version, which needs new approval</td></tr></tbody></table></div>
+<h2 id="where-the-files-live">Where the files live</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Path in the project</th><th scope="col">Content</th></tr></thead><tbody><tr><td><code>marketing-content/brand.md</code></td><td>Brand profile</td></tr><tr><td><code>marketing-content/rules.json</code></td><td>The company's rules</td></tr><tr><td><code>marketing-content/items/</code></td><td>All versions of each piece</td></tr><tr><td><code>marketing-content/approved/</code></td><td>Approved, current text</td></tr><tr><td><code>marketing-content/registry.json</code></td><td>Status, approvals, publications and history</td></tr></tbody></table></div>
+<p>Messages sent to many people by pre-sales, CRM and post-sales follow the same cycle.</p>
+<h2 id="care">Care</h2>
+<ul><li>Do not use anyone's image, testimonial or name without recorded permission.</li><li>The approver is recorded by the name given; the program does not confirm identity.</li><li>Changing the file of an approved piece cancels the approval.</li></ul>
+</article>
+<nav class="pager" aria-label="Neighbouring pages"><a rel="prev" href="company-documents.html"><span>Previous</span> Company documents</a><a rel="next" href="marketing-tools.html"><span>Next</span> External tools</a></nav>
+<footer>
+<p>Independent project distributed under the GPL version 2 license. Claude and Claude Code are Anthropic products.</p><p>The content is a draft and is not legal, tax or valuation advice.</p><p>Use consumes your plan and can create charges. <a href="getting-started.html#costs-and-spending-limit">Set a spending limit</a> before you use it.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

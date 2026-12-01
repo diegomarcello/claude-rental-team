@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market collection · claude-rental-team</title>
+<meta name="description" content="claude-rental-team documentation: Claude plugins to run a real estate company.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+<header class="masthead">
+<a class="brand" href="index.html">claude-rental-team</a>
+<p>Documentation · version 0.8.0 (draft)</p>
+<a class="language" href="../coleta-de-mercado.html" hreflang="pt-BR" lang="pt-BR" title="Ler este site em português">Português</a>
+<a class="repository" href="https://github.com/diegomarcello/claude-rental-team">Repository</a>
+<a class="support" href="https://zuquis-support.lovable.app/" target="_blank" rel="noopener" aria-label="Open a support ticket (opens in a new tab)">Open a support ticket</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Documentation sections"><ol><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="prepare-with-claude.html">Prepare with Claude</a></li><li><a href="daily-use.html">Daily use</a></li><li><a href="workflows.html">Workflows</a></li><li><a href="company-documents.html">Company documents</a></li><li><a href="content-and-marketing.html">Content and marketing</a></li><li><a href="marketing-tools.html">External tools</a></li><li><a href="market-collection.html" aria-current="page">Market collection</a></li><li><a href="departments.html">Departments</a></li><li><a href="governance.html">Governance and limits</a></li></ol></nav>
+<main id="conteudo">
+<article>
+<h1>Market collection</h1>
+<p>The company can gather in a database the properties published on auctioneer and agency sites, and follow what comes in, changes value or leaves.</p>
+<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">On this page</p><ul><li><a href="#set-up">Set up</a></li><li><a href="#how-the-site-is-accessed">How the site is accessed</a></li><li><a href="#where-the-data-lives">Where the data lives</a></li><li><a href="#what-is-stored">What is stored</a></li><li><a href="#collect-and-search">Collect and search</a></li><li><a href="#turn-it-into-an-automatic-process">Turn it into an automatic process</a></li><li><a href="#care">Care</a></li><li><a href="#limits">Limits</a></li></ul></nav>
+<aside class="callout"><p><strong>Before collecting, a person reads the site's terms.</strong> Each source needs approval. The program respects the <code>robots.txt</code> file, pauses between requests and stops when the site refuses. It does not log in or get around checks. If the site has an API or an official file, prefer that route.</p></aside>
+<h2 id="set-up">Set up</h2>
+<pre tabindex="0"><code>/rt-property-management:market-data-setup</code></pre>
+<p>The same step is offered in the <a href="getting-started.html">company setup</a>.</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Step</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>Storage</td><td>Choose between a local database, a copy to MongoDB or a copy to Supabase</td></tr><tr><td>Source</td><td>Give the site, the type, the country, the listing pages and the address of the terms</td></tr><tr><td>Rules</td><td>Claude opens a page, with your agreement, and defines where each piece of information comes from</td></tr><tr><td>Test</td><td>One page is read, before approval, and the result is checked. No listing is saved</td></tr><tr><td>Approval</td><td>The responsible person confirms that the terms allow collection</td></tr></tbody></table></div>
+<p>You must approve again when the address, the rules or the terms of a source change. Approvals hold for the path of the project folder: if it is moved or renamed, approve the sources and the external database again.</p>
+<h2 id="how-the-site-is-accessed">How the site is accessed</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Aspect</th><th scope="col">Behavior</th></tr></thead><tbody><tr><td>Identification</td><td>The program identifies itself as <code>claude-rental-team-collector</code>, with the version and, if the company gives one, a contact</td></tr><tr><td>Pause</td><td>5 seconds between requests by default, never less than 2. A whole-number <code>Crawl-delay</code> in <code>robots.txt</code> can raise the pause</td></tr><tr><td>Reach</td><td>Only the source's site address, with or without <code>www.</code>. Another subdomain needs another source</td></tr><tr><td>Pages</td><td>HTML or XML up to 3 MB, with at most 5 redirects. PDF files are not read</td></tr><tr><td>Stop</td><td>The source stops if the site answers 401, 403, 407, 429, 451 or 503, asks for human verification or does not deliver <code>robots.txt</code> (a missing file does not stop it)</td></tr></tbody></table></div>
+<aside class="callout"><p><strong>Python version for collecting.</strong> You need Python 3.14.5 or newer, or 3.13.14 or later in the 3.13 series (check with <code>python3 --version</code>). Earlier versions ignore part of the <code>robots.txt</code> rules: on them, the test, the approval and the collection stop with a warning. Querying, importing and sending the data work from Python 3.12.</p></aside>
+<h2 id="where-the-data-lives">Where the data lives</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Option</th><th scope="col">What is needed</th></tr></thead><tbody><tr><td>Local database</td><td>Nothing beyond <code>python3</code> 3.12 or newer</td></tr><tr><td>MongoDB</td><td>The <code>pymongo</code> package and the connection address in an environment variable</td></tr><tr><td>Supabase</td><td>A secret key in an environment variable and the table created with the supplied command</td></tr></tbody></table></div>
+<p>The local database always exists. The external one receives a copy, after authorization. <strong>Keys and connection addresses are never typed in the conversation.</strong></p>
+<p>The names of the database, collection, table and environment variables can be changed in the setup.</p>
+<h2 id="what-is-stored">What is stored</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Group</th><th scope="col">Information</th></tr></thead><tbody><tr><td>Property</td><td>Title, reference, type, address, neighborhood, city, state, area, bedrooms, parking and occupancy</td></tr><tr><td>Values</td><td>Price, appraisal, first and second bids, with the currency (in Europe, set in the source's rule)</td></tr><tr><td>Auction</td><td>Dates, mode, auctioneer and notice address</td></tr><tr><td>Tracking</td><td>Page address, first and last collection, status and change history</td></tr></tbody></table></div>
+<p>Free-text descriptions are not stored in the database, because auction texts often name people. Personal data removal recognizes only some formats:</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Removed</th><th scope="col">Not recognized</th></tr></thead><tbody><tr><td>CPF, with punctuation or 11 digits in a row</td><td>Names</td></tr><tr><td>CNPJ with punctuation</td><td>CNPJ without punctuation</td></tr><tr><td>Brazilian phone with area code in parentheses</td><td>Phones in other formats, including the United States and Europe</td></tr><tr><td>US social security number with hyphens</td><td>European identification documents</td></tr><tr><td>Email</td><td>People's addresses written in property fields</td></tr></tbody></table></div>
+<aside class="callout"><p><strong>Pending pages store text.</strong> When the rules find no title or value, up to 20,000 characters of the page text stay in <code>private/market-data/pending/</code> and can name people. The file is deleted when the listing is completed.</p></aside>
+<h2 id="collect-and-search">Collect and search</h2>
+<pre tabindex="0"><code>/rt-property-management:rt-market-collect all</code></pre>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Request</th><th scope="col">Expected result</th></tr></thead><tbody><tr><td>"Run the collection and say what changed since yesterday"</td><td>New, changed and removed properties</td></tr><tr><td>"List auctions in Campinas up to R$ 400k with a round in December"</td><td>Filtered list</td></tr><tr><td>"Export the results to a spreadsheet"</td><td>A CSV file in the project</td></tr></tbody></table></div>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">You can filter by</th><th scope="col">Note</th></tr></thead><tbody><tr><td>Source, city, state, transaction and property type</td><td>Part of the text is enough; accents must match</td></tr><tr><td>Status</td><td>By default only active listings appear; you can ask for removed ones or all</td></tr><tr><td>Maximum value</td><td>Compares the price or, if missing, the first bid and then the second</td></tr><tr><td>Minimum area</td><td>Listings without an area are left out</td></tr><tr><td>Date of first collection and period of the rounds</td><td>Auction dates consider the first and second round</td></tr></tbody></table></div>
+<p>The list shows up to 50 listings unless you ask for another number; the CSV export has all those found.</p>
+<p>When the rules find no title or value, the page stays pending, and Claude can complete it from the text. If the site refuses access, the source is stopped. Properties are marked as removed only after a complete collection.</p>
+<h2 id="turn-it-into-an-automatic-process">Turn it into an automatic process</h2>
+<pre tabindex="0"><code>/rt-property-management:market-data-schedule</code></pre>
+<p>Because the data and the authorizations live on the computer, the task must run locally.</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Where to schedule</th><th scope="col">Condition</th></tr></thead><tbody><tr><td>Scheduled task in Claude Cowork</td><td>Computer on and app open; check that it has access to the sites</td></tr><tr><td>Scheduled task in Claude Code for desktop</td><td>Computer on and app open</td></tr><tr><td><code>/loop</code> command in a session</td><td>Only while the session is open; expires in 30 days</td></tr><tr><td>System scheduler, without Claude</td><td>Does not use the model; pending pages wait</td></tr><tr><td>Cloud routines</td><td>Not supported, because they cannot reach the local files</td></tr></tbody></table></div>
+<p>The task instruction must forbid new approvals and new attempts on blocked sources.</p>
+<h2 id="care">Care</h2>
+<ul><li>The values are asking values, not verified, and may be out of date.</li><li>Before any bid, read the official notice and the property registry.</li><li>To screen opportunities, use the acquisitions department; for appraisal comparisons, say that they are asking prices.</li><li>Decide how long the data will be kept. The cleanup (<code>purge</code>) deletes, only in the local database, listings withdrawn from the sites more days ago than you give. External copies and pending pages must be deleted separately.</li></ul>
+<h2 id="limits">Limits</h2>
+<ul><li>Pages that depend on JavaScript are not read by the program. In those cases, Claude can collect through the browser, only on an approved source, and import the result.</li><li>When the site changes, the rules must be adjusted.</li><li>By default, a run reads up to 50 listing pages and 50 listings per source; each source can be adjusted up to 500. When the limit stops the reading, removed properties are not assessed.</li><li>The collection and the local database were tested on simulated sites and on a public practice site; MongoDB on a temporary server. <strong>Real auction and agency sites, Supabase and scheduling in Claude were not tested.</strong></li></ul>
+</article>
+<nav class="pager" aria-label="Neighbouring pages"><a rel="prev" href="marketing-tools.html"><span>Previous</span> External tools</a><a rel="next" href="departments.html"><span>Next</span> Departments</a></nav>
+<footer>
+<p>Independent project distributed under the GPL version 2 license. Claude and Claude Code are Anthropic products.</p><p>The content is a draft and is not legal, tax or valuation advice.</p><p>Use consumes your plan and can create charges. <a href="getting-started.html#costs-and-spending-limit">Set a spending limit</a> before you use it.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

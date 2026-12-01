@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepare with Claude · claude-rental-team</title>
+<meta name="description" content="claude-rental-team documentation: Claude plugins to run a real estate company.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+<header class="masthead">
+<a class="brand" href="index.html">claude-rental-team</a>
+<p>Documentation · version 0.8.0 (draft)</p>
+<a class="language" href="../preparar-com-claude.html" hreflang="pt-BR" lang="pt-BR" title="Ler este site em português">Português</a>
+<a class="repository" href="https://github.com/diegomarcello/claude-rental-team">Repository</a>
+<a class="support" href="https://zuquis-support.lovable.app/" target="_blank" rel="noopener" aria-label="Open a support ticket (opens in a new tab)">Open a support ticket</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Documentation sections"><ol><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="prepare-with-claude.html" aria-current="page">Prepare with Claude</a></li><li><a href="daily-use.html">Daily use</a></li><li><a href="workflows.html">Workflows</a></li><li><a href="company-documents.html">Company documents</a></li><li><a href="content-and-marketing.html">Content and marketing</a></li><li><a href="marketing-tools.html">External tools</a></li><li><a href="market-collection.html">Market collection</a></li><li><a href="departments.html">Departments</a></li><li><a href="governance.html">Governance and limits</a></li></ol></nav>
+<main id="conteudo">
+<article>
+<h1>Prepare with Claude</h1>
+<p>An instruction file for Claude to check the environment and prepare the company folder, in the desktop app, before the <a href="getting-started.html#2-set-up-the-company">company setup</a>. It works for anyone who will use the plugins.</p>
+<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">On this page</p><ul><li><a href="#what-you-do">What you do</a></li><li><a href="#what-claude-does">What Claude does</a></li><li><a href="#check-the-test">Check the test</a></li><li><a href="#after-the-preparation">After the preparation</a></li></ul></nav>
+<p><strong><a href="../assets/preparation-claude.txt" download>Download the preparation file</a></strong></p>
+<aside class="callout"><p><strong>Not tested in Cowork yet.</strong> Check what Claude reports. The programs may run in an isolated environment, with a different Python version from the one installed on the computer.</p></aside>
+<aside class="callout"><p><strong>Cost notice.</strong> Using Claude consumes your plan and can create charges. Before you attach the file, <a href="getting-started.html#costs-and-spending-limit">set a spending limit</a>: plan usage only, or a cap such as US$ 20 per month.</p></aside>
+<h2 id="what-you-do">What you do</h2>
+<p>Claude does not click the app screens by itself in this preparation. These steps are yours:</p>
+<ol><li>Install the Claude desktop app and sign in with a paid plan.</li><li>In <strong>Customize</strong>, <strong>Plugins</strong>, click <strong>Add</strong>, <strong>Add marketplace</strong> and <strong>Add from a repository</strong>, and enter <code>diegomarcello/claude-rental-team</code>.</li><li>Add <code>rt-executive</code>, <code>rt-jurisdictions</code> and the departments you use.</li><li>Create a folder for the company.</li><li>Open Cowork, select that folder and attach the downloaded file.</li><li>Send the message below and, when asked, say which spending limit you set.</li></ol>
+<pre tabindex="0"><code>Follow the instructions in the attached file to prepare my folder.</code></pre>
+<h2 id="what-claude-does">What Claude does</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Step</th><th scope="col">What it checks or prepares</th></tr></thead><tbody><tr><td>Spending limit</td><td>Shows the cost notice and asks for your choice before continuing. It cannot check the setting</td></tr><tr><td>Folder</td><td>Whether a company folder is selected and whether a <code>company-context.md</code> already exists</td></tr><tr><td>Plugins</td><td>Which are available and which are missing for your type of operation</td></tr><tr><td>Python</td><td>Whether the version meets the programs' needs</td></tr><tr><td>Calculation</td><td>A test with fictitious data, if <code>rt-finance</code> is installed</td></tr><tr><td>Data protection</td><td>The <code>.gitignore</code> lines, with your authorization</td></tr><tr><td>Summary</td><td>What is ready, what is missing and the next step</td></tr></tbody></table></div>
+<p>The instructions tell Claude to ask for authorization before creating or changing files, not to install programs and not to ask for passwords, keys or personal data. These are instructions to the model: read the app's permission requests before you accept.</p>
+<h2 id="check-the-test">Check the test</h2>
+<p>In the calculation test, with a rent of R$ 2,500.00 and ten days late, the expected result is <strong>R$ 2,558.33</strong>. Claude must show the program's output. If it gives the value without running the program, treat the test as not done.</p>
+<h2 id="after-the-preparation">After the preparation</h2>
+<pre tabindex="0"><code>/rt-executive:company-setup</code></pre>
+<p>The setup asks about the company's decisions. See the items in <a href="getting-started.html#2-set-up-the-company">Getting started</a>.</p>
+</article>
+<nav class="pager" aria-label="Neighbouring pages"><a rel="prev" href="getting-started.html"><span>Previous</span> Getting started</a><a rel="next" href="daily-use.html"><span>Next</span> Daily use</a></nav>
+<footer>
+<p>Independent project distributed under the GPL version 2 license. Claude and Claude Code are Anthropic products.</p><p>The content is a draft and is not legal, tax or valuation advice.</p><p>Use consumes your plan and can create charges. <a href="getting-started.html#costs-and-spending-limit">Set a spending limit</a> before you use it.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 ## 0.8.0 - unreleased
 
+- English edition of the documentation site under `docs/en/` (sources in `docs/content/en/`), with a language switch on every page and an English preparation file.
+- **Open a support ticket** button in the header of every page of the site, linking to the support page.
 - Cost disclaimer and spending limit instructions (plan usage only, or a monthly cap such as US$20) in the README, the installation guide and the site; the preparation file asks for the choice before anything else.
 - Preparation file on the site: attached to a Cowork session, it asks Claude to check the folder, the plugins and Python, run a test calculation and protect the company data before `company-setup`.
 - The documentation, the site and the skills give the **Customize** screen of claude.ai and the desktop app as the main way to install; Claude Code is the alternative.

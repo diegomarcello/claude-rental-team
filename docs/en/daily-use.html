@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily use · claude-rental-team</title>
+<meta name="description" content="claude-rental-team documentation: Claude plugins to run a real estate company.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+<header class="masthead">
+<a class="brand" href="index.html">claude-rental-team</a>
+<p>Documentation · version 0.8.0 (draft)</p>
+<a class="language" href="../dia-a-dia.html" hreflang="pt-BR" lang="pt-BR" title="Ler este site em português">Português</a>
+<a class="repository" href="https://github.com/diegomarcello/claude-rental-team">Repository</a>
+<a class="support" href="https://zuquis-support.lovable.app/" target="_blank" rel="noopener" aria-label="Open a support ticket (opens in a new tab)">Open a support ticket</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Documentation sections"><ol><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="prepare-with-claude.html">Prepare with Claude</a></li><li><a href="daily-use.html" aria-current="page">Daily use</a></li><li><a href="workflows.html">Workflows</a></li><li><a href="company-documents.html">Company documents</a></li><li><a href="content-and-marketing.html">Content and marketing</a></li><li><a href="marketing-tools.html">External tools</a></li><li><a href="market-collection.html">Market collection</a></li><li><a href="departments.html">Departments</a></li><li><a href="governance.html">Governance and limits</a></li></ol></nav>
+<main id="conteudo">
+<article>
+<h1>Daily use</h1>
+<p>Day to day, the team describes the task, checks what Claude asked, and takes the delivery to whoever approves.</p>
+<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">On this page</p><ul><li><a href="#ways-to-ask">Ways to ask</a></li><li><a href="#a-good-request">A good request</a></li><li><a href="#suggested-routine">Suggested routine</a></li><li><a href="#requests-by-area">Requests by area</a></li><li><a href="#example-overdue-rent">Example: overdue rent</a></li><li><a href="#example-owner-payout">Example: owner payout</a></li><li><a href="#how-to-read-the-delivery">How to read the delivery</a></li><li><a href="#before-you-use-a-delivery">Before you use a delivery</a></li></ul></nav>
+<h2 id="ways-to-ask">Ways to ask</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Way</th><th scope="col">When to use</th><th scope="col">Example</th></tr></thead><tbody><tr><td>Plain language</td><td>Most of the time</td><td>"Prepare the collection for a rent that is 20 days overdue"</td></tr><tr><td>Direct skill</td><td>When you already know the process</td><td><code>/rt-finance:collections</code></td></tr><tr><td>Command</td><td>Recurring tasks with a defined input</td><td><code>/rt-property-management:rt-screen-tenant</code></td></tr><tr><td>Agent</td><td>A task that involves a whole role</td><td>"Use the rt-lease-admin agent to review the portfolio"</td></tr><tr><td>Router</td><td>When you do not know who handles it</td><td><code>/rt-executive:router-executive</code></td></tr></tbody></table></div>
+<h2 id="a-good-request">A good request</h2>
+<p>Always give:</p>
+<ol><li><strong>Country and city</strong>, or state.</li><li><strong>Goal</strong>: what must come out ready.</li><li><strong>Data</strong>: amounts, dates, index, guarantee and relevant clauses.</li><li><strong>Situation</strong>: what has already happened and the deadline.</li></ol>
+<p>Compare:</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Vague request</th><th scope="col">Complete request</th></tr></thead><tbody><tr><td>"Do the rent adjustment"</td><td>"Brazil. Fictitious contract adjusted by IPCA. Calculate the new rent from R$ 3,500.00, with cumulative change of 4.62%, and prepare the notice to the tenant for review"</td></tr></tbody></table></div>
+<p>Use names and documents only when the task needs them. In tests, use fictitious data.</p>
+<h2 id="suggested-routine">Suggested routine</h2>
+<p>The cadences below are a starting point. The package does not define owners or deadlines: each company adjusts its own.</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">When</th><th scope="col">Activity</th><th scope="col">Where to ask</th></tr></thead><tbody><tr><td>Daily</td><td>Reconcile receipts and identify late payments</td><td><code>rt-finance:accounts-receivable</code></td></tr><tr><td>Daily</td><td>Qualify leads and schedule visits</td><td><code>rt-pre-sales:lead-qualification</code>, <code>rt-pre-sales:visit-scheduling</code></td></tr><tr><td>Daily</td><td>Triage maintenance requests</td><td><code>rt-property-management:maintenance-requests</code></td></tr><tr><td>Daily</td><td>Collect listings and see what changed</td><td><code>/rt-property-management:rt-market-collect</code></td></tr><tr><td>Weekly</td><td>Resume open contacts</td><td><code>rt-pre-sales:follow-up-cadence</code></td></tr><tr><td>Weekly</td><td>Update the cash projection</td><td><code>rt-finance:cash-flow-forecast</code></td></tr><tr><td>Weekly</td><td>Review published content</td><td><code>/rt-marketing:rt-content-review</code></td></tr><tr><td>Monthly</td><td>Pay out amounts to owners</td><td><code>rt-finance:owner-payouts</code></td></tr><tr><td>Monthly</td><td>Close the month and review KPIs</td><td><code>rt-finance:financial-close</code>, <code>rt-executive:company-kpis</code></td></tr><tr><td>On the lease anniversary</td><td>Adjust the rent</td><td><code>rt-property-management:lease-administration</code></td></tr><tr><td>When a property is sold, leased or changes price</td><td>Update or withdraw the content</td><td><code>rt-marketing:content-maintenance</code></td></tr><tr><td>When a company document changes</td><td>Update the knowledge base</td><td><code>rt-knowledge:knowledge-ingest</code></td></tr><tr><td>With each new lease</td><td>Screen the tenant, contract and inspect</td><td><code>rt-property-management:tenant-screening</code>, <code>rt-legal:contract-drafting-review</code>, <code>rt-property-management:move-inspections</code></td></tr></tbody></table></div>
+<h2 id="requests-by-area">Requests by area</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Area</th><th scope="col">Sample request</th></tr></thead><tbody><tr><td>Leasing</td><td>"Brazil. Build the tenant screening file with the attached documents and point out what is missing"</td></tr><tr><td>Finance</td><td>"Brazil. Prepare the month's payout statement with a 10% management fee and an authorized repair of R$ 350.00"</td></tr><tr><td>Legal</td><td>"Brazil. Review this residential lease draft and list the clauses at risk"</td></tr><tr><td>Marketing</td><td>"Write the listing for property AP-101 for the portal and register it for approval"</td></tr><tr><td>Marketing</td><td>"AP-101 was leased: what needs to come down?"</td></tr><tr><td>Documents</td><td>"What does our legal practice say about the security deposit?"</td></tr><tr><td>Market</td><td>"Which auction properties under R$ 400k have a round in December?"</td></tr><tr><td>Sales</td><td>"Brazil. Simulate the financing under SAC and Price and show the income commitment"</td></tr><tr><td>Appraisal</td><td>"Do the comparative market analysis with these six samples"</td></tr><tr><td>Works</td><td>"Build the scope and budget for this property's renovation, with contingency"</td></tr><tr><td>Management</td><td>"Review the approval matrix and point out segregation-of-duties conflicts"</td></tr></tbody></table></div>
+<h2 id="example-overdue-rent">Example: overdue rent</h2>
+<p>Fictitious data: rent of R$ 2,500.00, due on 2026-11-05 and paid on 2026-11-15. Claude runs the receivables script:</p>
+<pre tabindex="0"><code>python3 accounts_receivable.py --valor-principal 2500.00 --data-vencimento 2026-11-05 --data-pagamento 2026-11-15</code></pre>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Result</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Days late</td><td>10</td></tr><tr><td>Fine</td><td>R$ 50.00</td></tr><tr><td>Interest</td><td>R$ 8.33</td></tr><tr><td>Updated amount</td><td>R$ 2,558.33</td></tr></tbody></table></div>
+<p>The script warns that it applied the default percentages of a 2% fine and 1% interest per month. <strong>Check the contract before you use the amount.</strong></p>
+<h2 id="example-owner-payout">Example: owner payout</h2>
+<p>Fictitious data: rent received of R$ 5,000.00, management fee of 10%, authorized repair of R$ 350.00 and clearing on 2026-11-10.</p>
+<pre tabindex="0"><code>python3 owner_payout.py --aluguel-recebido 5000 --taxa-adm-pct 10 --reparos-autorizados 350 --data-compensacao 2026-11-10</code></pre>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Result</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Management fee</td><td>R$ 500.00</td></tr><tr><td>Total deductions</td><td>R$ 850.00</td></tr><tr><td>Net payout</td><td>R$ 4,150.00</td></tr><tr><td>Expected date</td><td>2026-11-13</td></tr></tbody></table></div>
+<p>The default period is three business days. Holidays must be provided, or the date considers only weekends.</p>
+<h2 id="how-to-read-the-delivery">How to read the delivery</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">What appears</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>Pending items</td><td>Provide the data or record the decision</td></tr><tr><td>Items marked as a proposal</td><td>Choose and confirm before applying</td></tr><tr><td>Named approver</td><td>Take the delivery to that person</td></tr><tr><td>Draft reference</td><td>Ask for professional review on what is decisive</td></tr><tr><td>Calculation warnings</td><td>Check the contract and assumptions</td></tr><tr><td>Quoted passage from a company document</td><td>Open the original and check that it is approved</td></tr><tr><td>Content check errors</td><td>Fix the text before approving</td></tr></tbody></table></div>
+<h2 id="before-you-use-a-delivery">Before you use a delivery</h2>
+<ul class="checklist"><li>The country and state are correct.</li><li>The amounts and dates match the contract.</li><li>The company decisions used are confirmed.</li><li>The decisive legal rule was checked at the official source.</li><li>The person with authority approved.</li></ul>
+</article>
+<nav class="pager" aria-label="Neighbouring pages"><a rel="prev" href="prepare-with-claude.html"><span>Previous</span> Prepare with Claude</a><a rel="next" href="workflows.html"><span>Next</span> Workflows</a></nav>
+<footer>
+<p>Independent project distributed under the GPL version 2 license. Claude and Claude Code are Anthropic products.</p><p>The content is a draft and is not legal, tax or valuation advice.</p><p>Use consumes your plan and can create charges. <a href="getting-started.html#costs-and-spending-limit">Set a spending limit</a> before you use it.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

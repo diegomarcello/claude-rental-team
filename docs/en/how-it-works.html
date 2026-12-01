@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · claude-rental-team</title>
+<meta name="description" content="claude-rental-team documentation: Claude plugins to run a real estate company.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+<header class="masthead">
+<a class="brand" href="index.html">claude-rental-team</a>
+<p>Documentation · version 0.8.0 (draft)</p>
+<a class="language" href="../como-funciona.html" hreflang="pt-BR" lang="pt-BR" title="Ler este site em português">Português</a>
+<a class="repository" href="https://github.com/diegomarcello/claude-rental-team">Repository</a>
+<a class="support" href="https://zuquis-support.lovable.app/" target="_blank" rel="noopener" aria-label="Open a support ticket (opens in a new tab)">Open a support ticket</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Documentation sections"><ol><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html" aria-current="page">How it works</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="prepare-with-claude.html">Prepare with Claude</a></li><li><a href="daily-use.html">Daily use</a></li><li><a href="workflows.html">Workflows</a></li><li><a href="company-documents.html">Company documents</a></li><li><a href="content-and-marketing.html">Content and marketing</a></li><li><a href="marketing-tools.html">External tools</a></li><li><a href="market-collection.html">Market collection</a></li><li><a href="departments.html">Departments</a></li><li><a href="governance.html">Governance and limits</a></li></ol></nav>
+<main id="conteudo">
+<article>
+<h1>How it works</h1>
+<p>Each department of the company is an independent plugin. The company installs only the departments it uses, and Claude then follows the processes described in them.</p>
+<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">On this page</p><ul><li><a href="#the-parts">The parts</a></li><li><a href="#the-path-of-a-request">The path of a request</a></li><li><a href="#source-of-information">Source of information</a></li><li><a href="#files-in-the-company-project">Files in the company project</a></li><li><a href="#confirming-company-decisions">Confirming company decisions</a></li><li><a href="#countries">Countries</a></li></ul></nav>
+<h2 id="the-parts">The parts</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Part</th><th scope="col">What it is</th><th scope="col">Example</th></tr></thead><tbody><tr><td>Plugin</td><td>The package of one department</td><td><code>rt-finance</code></td></tr><tr><td>Skill</td><td>The script for one task: inputs, process, rules, approval and test cases</td><td><code>rt-finance:collections</code></td></tr><tr><td>Router</td><td>The skill that chooses which other skill handles the request</td><td><code>rt-finance:router-finance</code></td></tr><tr><td>Agent</td><td>A specialized role that brings together one or more skills</td><td><code>rt-lease-admin</code></td></tr><tr><td>Command</td><td>A shortcut started only by a person</td><td><code>/rt-finance:rt-owner-payout</code></td></tr><tr><td>Reference</td><td>The skill's content for one country</td><td><code>brazil.md</code></td></tr><tr><td>Known issues</td><td>Corrections that take precedence over the reference</td><td><code>known-issues.md</code></td></tr><tr><td>Jurisdictions</td><td>Country rules shared by the departments</td><td><code>rt-jurisdictions:jurisdiction-lookup</code></td></tr><tr><td>Script</td><td>A calculation or record made by a program, not estimated</td><td><code>accounts_receivable.py</code></td></tr><tr><td>Company setup</td><td>The questions about the decisions the skills use</td><td><code>/rt-executive:company-setup</code></td></tr><tr><td>Session reminder</td><td>A reminder of pending setup when a session starts in Cowork or Claude Code</td><td><code>rt-executive</code></td></tr><tr><td>Knowledge base</td><td>Company documents in a vector database</td><td><code>rt-knowledge</code></td></tr><tr><td>Content library</td><td>Versions, approvals and publications of marketing</td><td><code>rt-marketing:content-production</code></td></tr><tr><td>External tool</td><td>A platform connected by the company, by key or MCP server</td><td><code>rt-marketing:tools-setup</code></td></tr><tr><td>Market collection</td><td>Auction and agency listings in a database</td><td><code>rt-property-management:market-data-collect</code></td></tr></tbody></table></div>
+<h2 id="the-path-of-a-request">The path of a request</h2>
+<ol><li><strong>Request.</strong> The person describes the task in plain language or uses a command.</li><li><strong>Skill.</strong> Claude loads the matching skill. If two fit, the router asks which one.</li><li><strong>Country.</strong> The jurisdiction is identified. If it is not clear, Claude asks.</li><li><strong>Reference.</strong> Claude reads only the reference for that country and the known issues.</li><li><strong>Company.</strong> Claude consults the project's <code>company-context.md</code> and asks for what is missing.</li><li><strong>Documents.</strong> If there is a knowledge base and the task depends on the company's practice, Claude searches for passages and cites the source.</li><li><strong>Delivery.</strong> The result shows what was done, the calculations with their inputs and the pending items.</li><li><strong>Approval.</strong> The delivery says who must approve. The decision always belongs to a person.</li></ol>
+<h2 id="source-of-information">Source of information</h2>
+<p>In each answer, the package tries to separate sources that have different weight, in this order:</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Type</th><th scope="col">Source</th><th scope="col">How to treat it</th></tr></thead><tbody><tr><td>Legal rule</td><td>Country reference</td><td>Check the official source before deciding</td></tr><tr><td>Company decision</td><td>Confirmed <code>company-context.md</code></td><td>Counts as an internal rule, within the law</td></tr><tr><td>Company document</td><td>Knowledge base</td><td>Approved ones guide; drafts only inform</td></tr><tr><td>Market practice</td><td>Country reference</td><td>Assess whether it holds in your market</td></tr></tbody></table></div>
+<h2 id="files-in-the-company-project">Files in the company project</h2>
+<p>The package is installed through the <a href="getting-started.html#1-install-in-claude-ai-or-the-app">Claude plugins screen</a> or Claude Code. The company's data stays in its own working folder, outside the plugins.</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">File or folder</th><th scope="col">Content</th><th scope="col">Care</th></tr></thead><tbody><tr><td><code>company-context.md</code></td><td>Profile, approval limits, rates, policies and confirmation table</td><td>Never publish</td></tr><tr><td><code>company-templates/</code></td><td>Company templates or drafts approved by the company</td><td>Use copies without personal data</td></tr><tr><td><code>private/</code></td><td>Documents that must not be versioned</td><td>Keep out of git</td></tr><tr><td><code>private/knowledge/</code></td><td>Configuration and text of the <a href="company-documents.html">indexed documents</a></td><td>Holds the full text of the documents</td></tr><tr><td><code>private/market-data/</code></td><td>Sources, local database and pending pages of the <a href="market-collection.html">market collection</a></td><td>Third-party data, not verified</td></tr><tr><td><code>marketing-content/</code></td><td>Brand profile, rules, <a href="content-and-marketing.html">content pieces</a> and <a href="marketing-tools.html">tools</a></td><td>May hold addresses and unpublished campaigns</td></tr></tbody></table></div>
+<p>Authorizations to collect from websites, send data to external services and publish are kept in each user's home folder, in <code>.claude-rental-team</code>. So they must be given on each computer.</p>
+<h2 id="confirming-company-decisions">Confirming company decisions</h2>
+<p><code>company-context.md</code> has a table called <code>Setup status</code>. An item counts as a company rule only when it is <code>confirmed</code> and records who confirmed it.</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>pending</code></td><td>Not answered yet. Claude asks or marks the gap.</td></tr><tr><td><code>confirmed</code></td><td>An identified person stated that this is the real rule.</td></tr><tr><td><code>not-applicable</code></td><td>Does not apply to the company, with the reason recorded.</td></tr></tbody></table></div>
+<p>Values filled in as examples do not become rules just by being in the file. This is especially true for the approval matrix and the collections ladder.</p>
+<h2 id="countries">Countries</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Region</th><th scope="col">Reference language</th><th scope="col">Note</th></tr></thead><tbody><tr><td>Brazil</td><td>Portuguese</td><td>Includes the leasing pilot, with draft templates and calculations</td></tr><tr><td>United States</td><td>English</td><td>State rules only where the file cites them</td></tr><tr><td>Europe</td><td>English</td><td>Focus on Portugal, Spain, Germany and France</td></tr></tbody></table></div>
+<p>Claude answers in the language of the person asking.</p>
+</article>
+<nav class="pager" aria-label="Neighbouring pages"><a rel="prev" href="index.html"><span>Previous</span> Overview</a><a rel="next" href="getting-started.html"><span>Next</span> Getting started</a></nav>
+<footer>
+<p>Independent project distributed under the GPL version 2 license. Claude and Claude Code are Anthropic products.</p><p>The content is a draft and is not legal, tax or valuation advice.</p><p>Use consumes your plan and can create charges. <a href="getting-started.html#costs-and-spending-limit">Set a spending limit</a> before you use it.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

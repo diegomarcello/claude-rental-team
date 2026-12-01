@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company documents · claude-rental-team</title>
+<meta name="description" content="claude-rental-team documentation: Claude plugins to run a real estate company.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+<header class="masthead">
+<a class="brand" href="index.html">claude-rental-team</a>
+<p>Documentation · version 0.8.0 (draft)</p>
+<a class="language" href="../base-de-conhecimento.html" hreflang="pt-BR" lang="pt-BR" title="Ler este site em português">Português</a>
+<a class="repository" href="https://github.com/diegomarcello/claude-rental-team">Repository</a>
+<a class="support" href="https://zuquis-support.lovable.app/" target="_blank" rel="noopener" aria-label="Open a support ticket (opens in a new tab)">Open a support ticket</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Documentation sections"><ol><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="prepare-with-claude.html">Prepare with Claude</a></li><li><a href="daily-use.html">Daily use</a></li><li><a href="workflows.html">Workflows</a></li><li><a href="company-documents.html" aria-current="page">Company documents</a></li><li><a href="content-and-marketing.html">Content and marketing</a></li><li><a href="marketing-tools.html">External tools</a></li><li><a href="market-collection.html">Market collection</a></li><li><a href="departments.html">Departments</a></li><li><a href="governance.html">Governance and limits</a></li></ol></nav>
+<main id="conteudo">
+<article>
+<h1>Company documents</h1>
+<p>The company can upload its own legal practices, opinions, templates, policies and procedures. They are indexed in a vector database that the company connects itself, and the skills then consult them.</p>
+<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">On this page</p><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#supported-components">Supported components</a></li><li><a href="#install-and-connect">Install and connect</a></li><li><a href="#upload-documents">Upload documents</a></li><li><a href="#search">Search</a></li><li><a href="#which-source-prevails">Which source prevails</a></li><li><a href="#where-the-data-lives">Where the data lives</a></li><li><a href="#care-and-limits">Care and limits</a></li></ul></nav>
+<aside class="callout"><p><strong>Optional, external component.</strong> The vector database and the embedding model are chosen, installed and paid for by the company. Without them, the rest of the package works normally.</p></aside>
+<h2 id="how-it-works">How it works</h2>
+<ol><li><strong>Reading.</strong> The file is read on the computer and split into passages.</li><li><strong>Review.</strong> A check looks for personal data before anything is sent.</li><li><strong>Embedding.</strong> A model turns each passage into a numeric representation.</li><li><strong>Indexing.</strong> The vector database stores that representation.</li><li><strong>Search.</strong> In a request, Claude finds the nearby passages and cites the source.</li></ol>
+<h2 id="supported-components">Supported components</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Vector database</th><th scope="col">Where the vectors live</th><th scope="col">What is needed</th></tr></thead><tbody><tr><td>Local ChromaDB</td><td>In the project folder</td><td>The <code>chromadb</code> Python package</td></tr><tr><td>ChromaDB on a server</td><td>On the company's server</td><td>Address and, if any, a token</td></tr><tr><td>Pinecone</td><td>In the Pinecone cloud</td><td>Account, document index and key</td></tr></tbody></table></div>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Embedding</th><th scope="col">Where the text goes</th><th scope="col">Note</th></tr></thead><tbody><tr><td>Ollama, <code>bge-m3</code> model</td><td>Stays on the computer</td><td>Multilingual, suited to Portuguese</td></tr><tr><td>ChromaDB default</td><td>Stays on the computer</td><td>A model aimed mainly at English</td></tr><tr><td>Service compatible with the OpenAI API</td><td>To the chosen provider</td><td>Includes OpenAI and Voyage AI; needs a key</td></tr></tbody></table></div>
+<p>Local ChromaDB with Ollama sends no data off the computer once the programs and the model are installed.</p>
+<h2 id="install-and-connect">Install and connect</h2>
+<p>Add the <code>rt-knowledge</code> plugin on the <a href="getting-started.html#1-install-in-claude-ai-or-the-app">plugins screen</a>. The setup runs programs and reads keys from environment variables: it was written for Claude Code and has not been tested in the app.</p>
+<pre tabindex="0"><code>/rt-knowledge:knowledge-setup</code></pre>
+<p>The same step is offered in the <a href="getting-started.html">company setup</a>. Claude asks which combination you want, guides the installation and tests the connection. Access keys are set as environment variables in the terminal. <strong>Never type them in the conversation.</strong></p>
+<h2 id="upload-documents">Upload documents</h2>
+<pre tabindex="0"><code>/rt-knowledge:knowledge-ingest</code></pre>
+<p>Accepted formats: <code>.txt</code>, <code>.md</code>, <code>.docx</code> and <code>.pdf</code> with selectable text, up to 20 MB. Scanned documents need text recognition first.</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Question</th><th scope="col">Options</th></tr></thead><tbody><tr><td>Type</td><td>Legal practice, contract template, policy, procedure, case guidance, brand guide, marketing content, campaign or other</td></tr><tr><td>Country</td><td>Brazil, United States, Europe or all</td></tr><tr><td>Status</td><td>Draft or approved, with who approved</td></tr></tbody></table></div>
+<p>Before upload, Claude shows a preview with the number of passages, possible personal data and external destinations. Uploading the same file again updates the content. You can also list, remove and reindex.</p>
+<h2 id="search">Search</h2>
+<p>Just make the request normally, or ask directly:</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Request</th><th scope="col">Expected result</th></tr></thead><tbody><tr><td>"What does our legal practice say about the security deposit?"</td><td>Passages cited with title, section and status</td></tr><tr><td>"Review this contract against our approved templates"</td><td>A review that shows where the text departs from the template</td></tr></tbody></table></div>
+<h2 id="which-source-prevails">Which source prevails</h2>
+<ol><li>The law and official rules named in the country reference.</li><li>The decisions confirmed in <code>company-context.md</code>.</li><li>Approved company documents.</li><li>Draft documents, as information only.</li></ol>
+<p>When a document conflicts with the law or a confirmed decision, Claude must show both and say who resolves it.</p>
+<h2 id="where-the-data-lives">Where the data lives</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Data</th><th scope="col">Location</th></tr></thead><tbody><tr><td>Passage text, document list and configuration</td><td><code>private/knowledge/</code> in the company project</td></tr><tr><td>Vectors, identifiers, country and type</td><td>The chosen vector database</td></tr><tr><td>Text and search questions, if the embedding service is external</td><td>The contracted provider</td></tr><tr><td>Record of the authorization to send outside</td><td>The user's home folder on the computer</td></tr></tbody></table></div>
+<h2 id="care-and-limits">Care and limits</h2>
+<ul><li>Upload anonymized copies. Cases with names and documents under confidentiality require a decision from whoever answers for data protection.</li><li>The personal data check looks for patterns, such as a CPF and an email. It does not recognize names or addresses.</li><li>Vectors may allow part of the text to be rebuilt. Treat the vector database as a place for sensitive data.</li><li>The authorization to send outside and the release of personal data are recorded when Claude runs the command after your answer. The program does not confirm the identity of whoever authorized: check the commands before you allow them.</li><li>There is no per-user access control: whoever opens the project searches all the documents.</li><li>To share the knowledge base with the team, you must share the <code>private/knowledge/</code> folder through a channel the company controls.</li><li>Headers, footers and footnotes of <code>.docx</code> files are not read.</li><li>The connection to Pinecone and to external embedding services was tested only in simulation. Run a test with fictitious data before use.</li></ul>
+</article>
+<nav class="pager" aria-label="Neighbouring pages"><a rel="prev" href="workflows.html"><span>Previous</span> Workflows</a><a rel="next" href="content-and-marketing.html"><span>Next</span> Content and marketing</a></nav>
+<footer>
+<p>Independent project distributed under the GPL version 2 license. Claude and Claude Code are Anthropic products.</p><p>The content is a draft and is not legal, tax or valuation advice.</p><p>Use consumes your plan and can create charges. <a href="getting-started.html#costs-and-spending-limit">Set a spending limit</a> before you use it.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External tools · claude-rental-team</title>
+<meta name="description" content="claude-rental-team documentation: Claude plugins to run a real estate company.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+<header class="masthead">
+<a class="brand" href="index.html">claude-rental-team</a>
+<p>Documentation · version 0.8.0 (draft)</p>
+<a class="language" href="../ferramentas-de-marketing.html" hreflang="pt-BR" lang="pt-BR" title="Ler este site em português">Português</a>
+<a class="repository" href="https://github.com/diegomarcello/claude-rental-team">Repository</a>
+<a class="support" href="https://zuquis-support.lovable.app/" target="_blank" rel="noopener" aria-label="Open a support ticket (opens in a new tab)">Open a support ticket</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Documentation sections"><ol><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="prepare-with-claude.html">Prepare with Claude</a></li><li><a href="daily-use.html">Daily use</a></li><li><a href="workflows.html">Workflows</a></li><li><a href="company-documents.html">Company documents</a></li><li><a href="content-and-marketing.html">Content and marketing</a></li><li><a href="marketing-tools.html" aria-current="page">External tools</a></li><li><a href="market-collection.html">Market collection</a></li><li><a href="departments.html">Departments</a></li><li><a href="governance.html">Governance and limits</a></li></ol></nav>
+<main id="conteudo">
+<article>
+<h1>External tools</h1>
+<p>The company can connect to marketing the platforms it already uses, such as Meta and Google. For each one, it decides what Claude is allowed to do.</p>
+<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">On this page</p><ul><li><a href="#set-up">Set up</a></li><li><a href="#tools">Tools</a></li><li><a href="#permission-levels">Permission levels</a></li><li><a href="#connection-steps">Connection steps</a></li><li><a href="#publish-through-a-tool">Publish through a tool</a></li><li><a href="#platform-rules">Platform rules</a></li><li><a href="#sample-requests">Sample requests</a></li><li><a href="#certificate-problem-on-macos">Certificate problem on macOS</a></li><li><a href="#what-was-tested">What was tested</a></li></ul></nav>
+<aside class="callout"><p><strong>The decision is the company's.</strong> The default is read-only. Publishing, sending messages or activating ads requires a recorded authorization, approved text and an explicit request at that moment.</p></aside>
+<h2 id="set-up">Set up</h2>
+<pre tabindex="0"><code>/rt-marketing:tools-setup</code></pre>
+<p>The same step is offered in the <a href="getting-started.html">company setup</a>. Claude asks, one tool at a time, which to connect, the permission level and who is deciding.</p>
+<h2 id="tools">Tools</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Tool</th><th scope="col">Connection</th><th scope="col">Possible levels</th><th scope="col">Publishes through Claude?</th></tr></thead><tbody><tr><td>Meta Ads</td><td>Official MCP server or key</td><td>Read, draft, publish</td><td>Yes, through the official server, if authorized</td></tr><tr><td>WhatsApp Business Platform, Cloud API (Meta)</td><td>API key</td><td>Read, publish</td><td>No: a person sends</td></tr><tr><td>Facebook Page and Instagram</td><td>API key</td><td>Read, publish</td><td>No: a person publishes</td></tr><tr><td>Google Business Profile</td><td>API key, after Google approval</td><td>Read, publish</td><td>No: a person publishes</td></tr><tr><td>Google Ads</td><td>Official MCP server</td><td>Read, draft</td><td>No</td></tr><tr><td>Google Analytics 4</td><td>Official MCP server or key</td><td>Read</td><td>No</td></tr><tr><td>Google Search Console</td><td>API key</td><td>Read</td><td>No</td></tr></tbody></table></div>
+<p>For WhatsApp, Facebook, Instagram and Business Profile, an official server was not confirmed. The publish level records the company's decision, but sending stays manual.</p>
+<p>Other platforms can be registered as custom tools, without an automatic connection test.</p>
+<aside class="callout"><p><strong>MCP server</strong> is the connector through which Claude Code uses a platform's functions.</p></aside>
+<h2 id="permission-levels">Permission levels</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Level</th><th scope="col">What Claude can do</th></tr></thead><tbody><tr><td>Read</td><td>Query data and reports</td></tr><tr><td>Draft</td><td>Also create drafts or materials that do not go live</td></tr><tr><td>Publish</td><td>Also publish, send or activate, only approved content and on request</td></tr></tbody></table></div>
+<p><strong>The effective limit is the access key's permissions.</strong> For read, grant only read permissions on the platform. The setup lists which to grant.</p>
+<h2 id="connection-steps">Connection steps</h2>
+<ol><li><strong>Decide.</strong> Choose the tool, the level and the owner.</li><li><strong>Get the credential</strong> on the platform, with the listed permissions.</li><li><strong>Set the key</strong> as an environment variable in the terminal. <strong>Never type it in the conversation.</strong></li><li><strong>Install the official server,</strong> when there is one. A person runs the command.</li><li><strong>Require confirmation.</strong> Add the indicated rule to the Claude Code settings, so that each call to the tool asks for permission.</li><li><strong>Test</strong> with a read-only query.</li></ol>
+<h2 id="publish-through-a-tool">Publish through a tool</h2>
+<p>Before any publication, Claude must:</p>
+<ol><li>Confirm that the tool is authorized and that the current text is <a href="content-and-marketing.html">approved and current</a>.</li><li>Show the text, the destination, the audience and the cost, and ask for confirmation.</li><li>Use only the functions of the official server. The package has no publishing code of its own: without a server able to publish, a person publishes.</li><li>Create ads paused when the tool allows it.</li><li>Record the publication.</li></ol>
+<p>These steps are instructions to the model. The confirmation rules of Claude Code and the key's permissions are the controls that do not depend on them.</p>
+<h2 id="platform-rules">Platform rules</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Topic</th><th scope="col">Care</th></tr></thead><tbody><tr><td>Real estate ads on Meta</td><td>Declare the special housing category and the country; there are targeting restrictions on age, gender, ZIP code, radius and lookalike audiences</td></tr><tr><td>WhatsApp messages</td><td>Require prior consent; outside the service window, only approved templates</td></tr><tr><td>Google Business Profile</td><td>API access depends on Google approval</td></tr><tr><td>Google Analytics</td><td>Do not add the write option to the official server</td></tr></tbody></table></div>
+<h2 id="sample-requests">Sample requests</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Request</th><th scope="col">Condition</th></tr></thead><tbody><tr><td>"Which ads brought the most contacts this month?"</td><td>Read on the ads or analytics platform</td></tr><tr><td>"Create the paused campaign for the approved properties"</td><td>Draft permission</td></tr><tr><td>"Publish the approved post on Instagram"</td><td>Publish permission, a capable connector and confirmation</td></tr><tr><td>"Disconnect Google Ads"</td><td>Removes the record; also revoke the key on the platform</td></tr></tbody></table></div>
+<h2 id="certificate-problem-on-macos">Certificate problem on macOS</h2>
+<p>If the test reports a certificate failure and Python was installed from python.org, run the <strong>Install Certificates.command</strong> file in the Python folder under Applications. Never turn verification off.</p>
+<h2 id="what-was-tested">What was tested</h2>
+<p>The connection test addresses responded and refused an invalid key. No tool was tested with a real account, and the server installation commands came from the official documentation. Run the first test on an account without production data.</p>
+</article>
+<nav class="pager" aria-label="Neighbouring pages"><a rel="prev" href="content-and-marketing.html"><span>Previous</span> Content and marketing</a><a rel="next" href="market-collection.html"><span>Next</span> Market collection</a></nav>
+<footer>
+<p>Independent project distributed under the GPL version 2 license. Claude and Claude Code are Anthropic products.</p><p>The content is a draft and is not legal, tax or valuation advice.</p><p>Use consumes your plan and can create charges. <a href="getting-started.html#costs-and-spending-limit">Set a spending limit</a> before you use it.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

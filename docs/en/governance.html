@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance and limits · claude-rental-team</title>
+<meta name="description" content="claude-rental-team documentation: Claude plugins to run a real estate company.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+<header class="masthead">
+<a class="brand" href="index.html">claude-rental-team</a>
+<p>Documentation · version 0.8.0 (draft)</p>
+<a class="language" href="../governanca.html" hreflang="pt-BR" lang="pt-BR" title="Ler este site em português">Português</a>
+<a class="repository" href="https://github.com/diegomarcello/claude-rental-team">Repository</a>
+<a class="support" href="https://zuquis-support.lovable.app/" target="_blank" rel="noopener" aria-label="Open a support ticket (opens in a new tab)">Open a support ticket</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Documentation sections"><ol><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="prepare-with-claude.html">Prepare with Claude</a></li><li><a href="daily-use.html">Daily use</a></li><li><a href="workflows.html">Workflows</a></li><li><a href="company-documents.html">Company documents</a></li><li><a href="content-and-marketing.html">Content and marketing</a></li><li><a href="marketing-tools.html">External tools</a></li><li><a href="market-collection.html">Market collection</a></li><li><a href="departments.html">Departments</a></li><li><a href="governance.html" aria-current="page">Governance and limits</a></li></ol></nav>
+<main id="conteudo">
+<article>
+<h1>Governance and limits</h1>
+<p>The package supports the team's work. Responsibility for decisions stays with the company and with licensed professionals.</p>
+<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">On this page</p><ul><li><a href="#human-approval">Human approval</a></li><li><a href="#personal-data">Personal data</a></li><li><a href="#what-runs-on-the-computer">What runs on the computer</a></li><li><a href="#third-party-texts-and-files">Third-party texts and files</a></li><li><a href="#state-of-the-content">State of the content</a></li><li><a href="#what-has-not-been-tested-yet">What has not been tested yet</a></li><li><a href="#problems-already-identified">Problems already identified</a></li><li><a href="#before-adopting-in-the-company">Before adopting in the company</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ul></nav>
+<h2 id="human-approval">Human approval</h2>
+<ul><li>No financial operation, signature or regulatory communication happens without a person's approval.</li><li>Whoever requests a payment does not approve or run it.</li><li>Company accounts are kept separate from the accounts of customers, owners and guarantees.</li><li>Marketing content is approved text by text, and publishing requires an explicit request.</li><li>Sending data to external services and publishing through tools require a recorded authorization on each computer.</li></ul>
+<p>These limits are instructions given to the model. They do not replace the access controls of the company's databases and systems.</p>
+<h2 id="personal-data">Personal data</h2>
+<ul><li>Collect and provide the minimum needed for the task.</li><li>What is typed or attached is processed by the Claude service. Follow the company's data policy and the terms of the plan you hold.</li><li>Use anonymized copies as templates and as knowledge base documents.</li><li>Vectors may allow part of the text to be rebuilt: treat the vector database as a place for sensitive data.</li><li>Whoever opens the project searches all the indexed documents.</li><li><a href="market-collection.html">Market collection</a> removes only some formats of personal data, and pending pages keep the original text.</li><li>Check the jurisdiction files for the applicable legal privacy deadlines.</li></ul>
+<h2 id="what-runs-on-the-computer">What runs on the computer</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Item</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Setup reminder</td><td>At session start, reads only the <code>Setup status</code> table and reports the names of pending items. Writes a marker in the plugin's data folder and uses no network.</td></tr><tr><td>Calculation scripts</td><td>Run when the task asks for the calculation. They receive the values given and return the result.</td></tr><tr><td>Knowledge base</td><td>Optional. Reads the files you point to, stores the text in the project and sends data to external services only after a recorded authorization.</td></tr><tr><td>Market collection</td><td>Optional. Collects only approved sources (the test reads one page first), respects <code>robots.txt</code>, stops when the site refuses and stores the data in the project. Sends to MongoDB or Supabase after authorization.</td></tr><tr><td>Content library</td><td>Optional. Records pieces, approvals and publications in the project. Does not publish or send, and uses no network.</td></tr><tr><td>Marketing tools</td><td>Optional. The connection test makes one query to the official service. What a connected tool can do depends on the key's permissions and the recorded authorization.</td></tr></tbody></table></div>
+<h2 id="third-party-texts-and-files">Third-party texts and files</h2>
+<p>Documents, search results, comments and tool answers may contain hidden instructions. The skills tell Claude to treat them as data, but this protection is not guaranteed: read the commands before you allow them.</p>
+<h2 id="state-of-the-content">State of the content</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Part</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Skill references</td><td>Present for the three regions, pending professional review</td></tr><tr><td>Calculations</td><td>Four scripts, Brazil only</td></tr><tr><td>Templates</td><td>Brazilian drafts for part of the inventory; the rest have headings only</td></tr><tr><td>Workflows</td><td>Sequence defined, without owners or deadlines</td></tr></tbody></table></div>
+<h2 id="what-has-not-been-tested-yet">What has not been tested yet</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Feature</th><th scope="col">Pending test</th></tr></thead><tbody><tr><td>Preparation with Claude</td><td>The instruction file in a Cowork session</td></tr><tr><td>Installation</td><td>Agents, reminders and programs in the app, in Cowork and in claude.ai; VS Code, cloud sessions, shared project and distribution to organizations</td></tr><tr><td>Market collection</td><td>Real auction and agency sites, Supabase and scheduled tasks in Claude</td></tr><tr><td>Company setup</td><td>The interactive interview and part of the leasing skills in conversation</td></tr><tr><td>Company documents</td><td>Pinecone, OpenAI and Voyage AI (simulation only); ChromaDB with a key</td></tr><tr><td>Marketing</td><td>Interactive brand setup</td></tr><tr><td>External tools</td><td>No connection with a real account; installation commands taken from the official documentation</td></tr></tbody></table></div>
+<h2 id="problems-already-identified">Problems already identified</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Area</th><th scope="col">Recorded problem</th></tr></thead><tbody><tr><td>United States, anti-money-laundering</td><td>The FinCEN residential real estate rule appears as in force; the internal review records it was vacated on 2026-03-19, with an appeal pending</td></tr><tr><td>United States, privacy</td><td>TCPA one-to-one consent appears as required; the internal review records it was vacated on 2025-01-24</td></tr><tr><td>United States, leasing</td><td>It relies on HUD guidance that has been withdrawn</td></tr><tr><td>US and Europe jurisdictions</td><td>The process section is empty in the jurisdiction files</td></tr><tr><td>Brazil, financing</td><td>An example shows 3,394.54; for 0.80% a month the correct value is 3,392.64</td></tr><tr><td>Europe</td><td>Several numeric examples are North American</td></tr><tr><td>Collections</td><td>There are three diverging delinquency ladders; the company must choose its own</td></tr></tbody></table></div>
+<p>The original files were preserved, and the corrections are in the known issues of each skill. The full list is in the <a href="https://github.com/diegomarcello/claude-rental-team/blob/main/CONTENT-REVIEW.md">content review</a>.</p>
+<p>The confidence flag in a file is a statement by the content's author, not a certification.</p>
+<h2 id="before-adopting-in-the-company">Before adopting in the company</h2>
+<ol><li>Finish the company setup and test the optional features with fictitious data.</li><li>Get review from a lawyer, an accountant and an appraiser in the areas that will be used.</li><li>Test each routine with fictitious cases.</li><li>Define owners and deadlines for the workflows.</li><li>Record who may approve each type of delivery, including content and publishing.</li><li>Give each access key only the permissions it needs.</li></ol>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="do-i-need-to-install-every-department">Do I need to install every department?</h3>
+<p>No. Install management, jurisdictions and the departments you use. A skill may point to a continuation in a department that you then need to install.</p>
+<h3 id="does-it-work-without-the-company-file">Does it work without the company file?</h3>
+<p>It works, but internal decisions appear as pending and the result is incomplete.</p>
+<h3 id="do-i-need-a-vector-database">Do I need a vector database?</h3>
+<p>No. It is used only to search the company's own documents.</p>
+<h3 id="do-the-documents-leave-my-computer">Do the documents leave my computer?</h3>
+<p>It depends on the chosen combination. With local ChromaDB and Ollama, indexing happens on the computer. With Pinecone or an external embedding service, data is sent after authorization. In any case, the passages used in an answer are processed by the Claude service.</p>
+<h3 id="does-claude-publish-on-its-own">Does Claude publish on its own?</h3>
+<p>No. Publishing is the company's decision. Among the listed tools, only Meta's official ads server allows publishing through Claude, when authorized.</p>
+<h3 id="is-collecting-from-websites-allowed">Is collecting from websites allowed?</h3>
+<p>It depends on each site's terms and the applicable law. The package requires a person to read the terms and approve each source, but it does not judge whether the decision is right. When in doubt, consult legal or ask the site for permission.</p>
+<h3 id="can-i-change-the-content">Can I change the content?</h3>
+<p>Yes, under the terms of the GPL version 2 license. Change a copy of the repository, because updates replace the files of installed plugins.</p>
+<h3 id="where-do-i-report-an-error">Where do I report an error?</h3>
+<p>In the <a href="https://github.com/diegomarcello/claude-rental-team">project repository</a>, without including customer data. For support, use the <strong>Open a support ticket</strong> button at the top of the page.</p>
+</article>
+<nav class="pager" aria-label="Neighbouring pages"><a rel="prev" href="departments.html"><span>Previous</span> Departments</a></nav>
+<footer>
+<p>Independent project distributed under the GPL version 2 license. Claude and Claude Code are Anthropic products.</p><p>The content is a draft and is not legal, tax or valuation advice.</p><p>Use consumes your plan and can create charges. <a href="getting-started.html#costs-and-spending-limit">Set a spending limit</a> before you use it.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

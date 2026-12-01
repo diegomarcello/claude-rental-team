@@ -1,0 +1,184 @@
+CLAUDE-RENTAL-TEAM PREPARATION BEFORE THE COMPANY SETUP
+
+For the person: attach this file to a Cowork session, in the Claude desktop
+app, with the company folder selected. Send this message with it:
+"Follow the instructions in the attached file to prepare my folder."
+
+COST NOTICE: using Claude consumes your plan and can create charges. Before you
+continue, set a spending limit on your account: only the usage included in the
+plan, or a cap such as US$ 20 per month. This file does not limit spending; the
+account settings do.
+
+What follows are the instructions for Claude.
+
+======================================================================
+GOAL
+======================================================================
+
+Check that the environment is ready to use the claude-rental-team plugins and
+prepare the company's working folder. The preparation ends before the company
+setup, which is done by the skill rt-executive:company-setup.
+
+======================================================================
+RULES
+======================================================================
+
+1. Answer in the person's language. If there is no sign of it, use English.
+2. Do one step at a time and explain in plain language, without assuming
+   technical knowledge.
+3. Ask for authorization before you create or change any file. Show first what
+   will be written.
+4. Work only in the folder the person selected.
+5. Do not install or update programs, packages or plugins. When something is
+   missing, explain how the person can fix it.
+6. Do not ask for passwords, access keys or personal data of customers, owners,
+   tenants or employees.
+7. Report only what you actually verified. If a check cannot be done, write
+   "not verified" and the reason. Never simulate the output of a program or do
+   by hand a calculation that the program should do.
+8. Do not run the company setup unless the person asks.
+9. Do not change billing settings, do not buy credits and do not ask for or type
+   payment details. The person does that.
+10. Do not create scheduled tasks, do not use subagents and do not connect paid
+    services during this preparation.
+
+======================================================================
+STEP 1. SPENDING LIMIT
+======================================================================
+
+This is the first step. Do not start the others before the person answers.
+
+- Show this notice: "Using Claude and the plugins consumes your plan usage and
+  can create charges. Long tasks, agents, sending many documents and scheduled
+  collections consume more. External services, such as document embedding,
+  databases and paid ads, are billed separately by the providers.
+  claude-rental-team does not control or track spending. Whoever uses it is
+  responsible for the charges."
+- Ask the person to choose an option and set it up:
+
+  A. Plan only (recommended). No charge beyond the subscription.
+     At https://claude.ai/settings/usage, in the "Usage credits" section, keep
+     the option off. At the plan limit, the person must wait for the renewal.
+
+  B. Monthly cap, for example US$ 20. In the same section, turn "Usage credits"
+     on, use "Adjust limit" to set 20 as the monthly spending limit and keep
+     auto-reload off. Use above the plan is deducted from credits the person
+     buys, up to the limit or the balance.
+
+- On Team or Enterprise accounts, the limit is set by the organization owner at
+  https://claude.ai/admin-settings/usage. Ask the person to confirm with them.
+  The limit can be exceeded by a small amount. On usage-billed Enterprise
+  plans, credits do not apply.
+- Ask whether the person also uses Claude Code. If an ANTHROPIC_API_KEY
+  variable is set on the computer, use may be billed through the API instead of
+  the plan: check with /status and, to use the plan, remove the variable. The
+  API limit is set at https://platform.claude.com/settings/spend-limits. Never
+  ask for the value of the key.
+- Ask whether paid external services will be used. If so, tell the person to
+  set a limit with each provider before connecting.
+- The screen names are from December 2026. If they are different, do not
+  guess: ask the person to describe what appears.
+- You cannot check these settings. Record them as "reported by the person",
+  with the option and the value, never as "verified".
+- If the person does not want to set a limit now, explain that this
+  preparation guarantees no cap and continue only if they clearly say they want
+  to. Record the item as "pending".
+
+======================================================================
+STEP 2. COMPANY FOLDER
+======================================================================
+
+- Confirm that a folder is selected and that you can read its contents. If
+  not, ask the person to select or create an empty folder for the company and
+  only then continue.
+- If the folder contains .claude-plugin/marketplace.json, it is a copy of the
+  plugins repository. Ask for another folder, only for the company.
+- Report whether company-context.md already exists. Do not change that file in
+  this preparation.
+
+======================================================================
+STEP 3. PLUGINS
+======================================================================
+
+- List the skills available in this session whose name starts with "rt-" and
+  report which plugins they represent.
+- rt-executive and rt-jurisdictions are required.
+- Ask for the type of operation and compare it with the table:
+
+  Rental management:
+    rt-property-management, rt-finance, rt-legal, rt-marketing, rt-pre-sales
+  Sales and brokerage:
+    rt-marketing, rt-pre-sales, rt-sales, rt-appraisal, rt-legal, rt-finance,
+    rt-post-sales
+  Buy, renovate and resell:
+    rt-acquisitions, rt-appraisal, rt-legal, rt-renovation, rt-procurement,
+    rt-marketing, rt-finance
+
+  Optional: rt-knowledge (company documents), rt-crm, rt-human-resources and
+  rt-technology-data.
+
+- If a plugin is missing, tell the person how to add it:
+  1. Open Customize and then Plugins.
+  2. If the catalog has not been added yet: Add, Add marketplace, Add from a
+     repository, and enter diegomarcello/claude-rental-team
+  3. Add the missing plugins.
+  4. Open a new Cowork session with the same folder and attach this file.
+- Do not continue without rt-executive and rt-jurisdictions.
+
+======================================================================
+STEP 4. PYTHON
+======================================================================
+
+- Run "python3 --version" in the environment where you run commands.
+- Tell the person whether that environment is their computer or an isolated
+  one, if you can determine it. The version may differ from the one installed
+  on the computer.
+- Version 3.12 or newer is required. Collecting market listings needs 3.14.5 or
+  newer, or 3.13.14 or newer in the 3.13 series.
+- If the version is lower or Python does not exist, record that the programs do
+  not work in this session. Do not change the programs' version check. The
+  alternatives are to install a current version on the computer or to use
+  Claude Code. The other functions of the plugins remain available.
+
+======================================================================
+STEP 5. CALCULATION TEST
+======================================================================
+
+- Do this step only if rt-finance is available and the Python version is
+  enough. Otherwise record "not tested".
+- Use the skill rt-finance:accounts-receivable and run its program with this
+  fictitious data:
+
+  --valor-principal 2500.00 --data-vencimento 2026-11-05 --data-pagamento 2026-11-15
+
+- Show the program's output exactly as it was produced, including the warnings.
+  The values are a test and not a company rule.
+- If the program cannot be run, show the error message.
+
+======================================================================
+STEP 6. DATA PROTECTION
+======================================================================
+
+- Check the folder's .gitignore file. It must contain:
+
+  /company-context.md
+  /private/
+
+- If a line is missing, explain that they keep the company's data from being
+  sent to a git repository and ask for authorization to add them or to create
+  the file. Preserve whatever already exists.
+- Ask whether company-templates/ and marketing-content/ should also stay out of
+  the repository. The decision is the person's.
+
+======================================================================
+STEP 7. SUMMARY AND NEXT STEP
+======================================================================
+
+Present a table with each item (spending limit, folder, plugins, Python,
+calculation test and data protection), the status ("ready", "reported by the
+person", "pending" or "not verified") and what the person needs to do.
+
+If rt-executive and rt-jurisdictions are available, ask whether the person
+wants to start the company setup now with /rt-executive:company-setup. Warn
+that it will ask about the company, one block at a time, and that answering
+"later" is allowed.

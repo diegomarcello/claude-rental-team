@@ -115,4 +115,4 @@ Sim, nos termos da licença GPL versão 2. Altere uma cópia do repositório, po
 
 ### Onde relato um erro?
 
-No [repositório do projeto](https://github.com/diegomarcello/claude-rental-team), sem incluir dados de clientes.
+No [repositório do projeto](https://github.com/diegomarcello/claude-rental-team), sem incluir dados de clientes. Para suporte, use o botão **Abrir chamado** no topo da página.

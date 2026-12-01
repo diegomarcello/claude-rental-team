@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · claude-rental-team</title>
+<meta name="description" content="claude-rental-team documentation: Claude plugins to run a real estate company.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+<header class="masthead">
+<a class="brand" href="index.html">claude-rental-team</a>
+<p>Documentation · version 0.8.0 (draft)</p>
+<a class="language" href="../primeiros-passos.html" hreflang="pt-BR" lang="pt-BR" title="Ler este site em português">Português</a>
+<a class="repository" href="https://github.com/diegomarcello/claude-rental-team">Repository</a>
+<a class="support" href="https://zuquis-support.lovable.app/" target="_blank" rel="noopener" aria-label="Open a support ticket (opens in a new tab)">Open a support ticket</a>
+</header>
+<div class="layout">
+<nav class="menu" aria-label="Documentation sections"><ol><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="getting-started.html" aria-current="page">Getting started</a></li><li><a href="prepare-with-claude.html">Prepare with Claude</a></li><li><a href="daily-use.html">Daily use</a></li><li><a href="workflows.html">Workflows</a></li><li><a href="company-documents.html">Company documents</a></li><li><a href="content-and-marketing.html">Content and marketing</a></li><li><a href="marketing-tools.html">External tools</a></li><li><a href="market-collection.html">Market collection</a></li><li><a href="departments.html">Departments</a></li><li><a href="governance.html">Governance and limits</a></li></ol></nav>
+<main id="conteudo">
+<article>
+<h1>Getting started</h1>
+<p>You install on the Claude plugins screen. Then the company records its own decisions before the first real use.</p>
+<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">On this page</p><ul><li><a href="#requirements">Requirements</a></li><li><a href="#costs-and-spending-limit">Costs and spending limit</a></li><li><a href="#1-install-in-claude-ai-or-the-app">1. Install in claude.ai or the app</a></li><li><a href="#2-set-up-the-company">2. Set up the company</a></li><li><a href="#3-protect-the-data">3. Protect the data</a></li><li><a href="#4-check">4. Check</a></li><li><a href="#share-with-other-people">Share with other people</a></li><li><a href="#alternative-claude-code">Alternative: Claude Code</a></li><li><a href="#common-problems">Common problems</a></li><li><a href="#updates">Updates</a></li></ul></nav>
+<h2 id="requirements">Requirements</h2>
+<ul><li>A paid Claude plan, in claude.ai or the desktop app. <a href="#alternative-claude-code">Claude Code</a> is the alternative.</li><li>For the company's files and programs: a working folder, separate from this repository, opened in Cowork or Claude Code.</li><li><code>python3</code> 3.12 or newer on the computer, for the setup reminder, the calculations, the documents, marketing and market collection. The programs refuse older versions. <a href="market-collection.html#how-the-site-is-accessed">Market collection</a> needs 3.14.5 or newer, or 3.13.14 or a later 3.13.</li></ul>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Optional</th><th scope="col">When it is needed</th></tr></thead><tbody><tr><td>ChromaDB or a Pinecone account</td><td>To index <a href="company-documents.html">company documents</a></td></tr><tr><td>Ollama or an embedding service</td><td>To turn the documents into vectors</td></tr><tr><td><code>pypdf</code> package</td><td>To read PDF files</td></tr><tr><td>Accounts and keys of the platforms</td><td>For the <a href="marketing-tools.html">external tools</a></td></tr><tr><td>MongoDB or Supabase</td><td>To copy the <a href="market-collection.html">market collection</a> to your own database</td></tr></tbody></table></div>
+<h2 id="costs-and-spending-limit">Costs and spending limit</h2>
+<aside class="callout"><p><strong>Notice.</strong> Using Claude and the plugins consumes your plan usage and can create charges. claude-rental-team does not control or track spending, and instructions given to Claude do not work as a limit. Whoever uses it is responsible for the charges. Set the limit before the first use.</p></aside>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Choice</th><th scope="col">How to set it up on Pro or Max</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>Plan only (recommended)</td><td>In <a href="https://claude.ai/settings/usage">Settings, Usage</a>, keep <strong>Usage credits</strong> off</td><td>No charge beyond the subscription; at the plan limit, you wait for the renewal</td></tr><tr><td>Monthly cap, such as US$ 20</td><td>On the same screen, turn <strong>Usage credits</strong> on, use <strong>Adjust limit</strong> to set the monthly limit and keep auto-reload off</td><td>Use above the plan is deducted from purchased credits, up to the limit or the balance</td></tr></tbody></table></div>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Situation</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>Team or Enterprise</td><td>The organization owner sets it in <a href="https://claude.ai/admin-settings/usage">Organization settings, Usage</a>. The limit can be exceeded by a small amount. On usage-billed Enterprise, credits do not apply</td></tr><tr><td>Claude Code with <code>ANTHROPIC_API_KEY</code></td><td>Use may be billed through the API instead of the plan. Check with <code>/status</code>; to use the plan, remove the variable. The API limit is set in <a href="https://platform.claude.com/settings/spend-limits">Spend limits</a></td></tr><tr><td>External services</td><td>Document embedding, Pinecone, Supabase, MongoDB and paid ads are billed by the providers. Set the limit with each one</td></tr></tbody></table></div>
+<p>Long tasks, agents, sending many documents and scheduled collections consume more. The screen names follow the Anthropic documentation as consulted in December 2026.</p>
+<h2 id="1-install-in-claude-ai-or-the-app">1. Install in claude.ai or the app</h2>
+<ol><li>Open <strong>Customize</strong> in the sidebar and then <strong>Plugins</strong> (or go to <a href="https://claude.ai/customize/plugins">claude.ai/customize/plugins</a>).</li><li>Click <strong>Add</strong>, <strong>Add marketplace</strong> and <strong>Add from a repository</strong>.</li><li>Enter <code>diegomarcello/claude-rental-team</code>.</li><li>Add <code>rt-executive</code> (management) and <code>rt-jurisdictions</code> (jurisdictions) first, because the others rely on them.</li><li>Add the departments for your type of operation.</li><li>Open a new conversation and type <code>/</code> to see the installed skills.</li></ol>
+<aside class="callout"><p>**Do not type <code>/plugin</code> or ask Claude to install the repository.** Neither one installs.</p></aside>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Operation</th><th scope="col">Additional plugins</th></tr></thead><tbody><tr><td>Rental management</td><td><code>rt-property-management</code>, <code>rt-finance</code>, <code>rt-legal</code>, <code>rt-marketing</code>, <code>rt-pre-sales</code></td></tr><tr><td>Sales and brokerage</td><td><code>rt-marketing</code>, <code>rt-pre-sales</code>, <code>rt-sales</code>, <code>rt-appraisal</code>, <code>rt-legal</code>, <code>rt-finance</code>, <code>rt-post-sales</code></td></tr><tr><td>Buy, renovate and resell</td><td><code>rt-acquisitions</code>, <code>rt-appraisal</code>, <code>rt-legal</code>, <code>rt-renovation</code>, <code>rt-procurement</code>, <code>rt-marketing</code>, <code>rt-finance</code></td></tr></tbody></table></div>
+<p>To index your own documents, add <code>rt-knowledge</code>. For <a href="market-collection.html">market collection</a>, add <code>rt-property-management</code>. The full list is in <a href="departments.html">Departments</a>.</p>
+<h3 id="what-works-where">What works where</h3>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Part</th><th scope="col">Chat</th><th scope="col">Cowork</th></tr></thead><tbody><tr><td>Skills and commands</td><td>Yes</td><td>Yes</td></tr><tr><td>Agents and the setup reminder</td><td>No</td><td>Yes, according to Anthropic</td></tr><tr><td>Company files: setup, content library and market data</td><td>No working folder</td><td>In the company folder</td></tr><tr><td>Programs, such as the calculations</td><td>Not tested</td><td>Not tested</td></tr></tbody></table></div>
+<p>Do not trust a calculation that the program did not run.</p>
+<p>With this repository, adding the catalog on that screen was tested. Except for what the <a href="https://github.com/diegomarcello/claude-rental-team/blob/main/CONTENT-REVIEW.md">content review</a> records as tested, the other steps on this page follow the Anthropic documentation as consulted in December 2026; button names may change.</p>
+<h2 id="2-set-up-the-company">2. Set up the company</h2>
+<p>Before that, if you want, let Claude check the environment and prepare the folder with the <a href="prepare-with-claude.html">preparation file</a>.</p>
+<p>Open the company folder in Cowork (desktop app) or Claude Code and run:</p>
+<pre tabindex="0"><code>/rt-executive:company-setup</code></pre>
+<p>The setup asks one block at a time. The last four items are optional and depend on the matching plugins.</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Item</th><th scope="col">What to provide</th></tr></thead><tbody><tr><td>Company context</td><td>Identification, markets, business lines, owners, rates, guarantees, deadlines and systems</td></tr><tr><td>Approval limits</td><td>Each line of the matrix: operation, limit, who requests, who approves and evidence</td></tr><tr><td>Collections ladder</td><td>Days, action, channel, owner, approver and notice period to the guarantor</td></tr><tr><td>Leasing templates</td><td>Collection notice, receivables aging, lease summary, move inspection record and tenant application form</td></tr><tr><td>Company documents</td><td>Legal practices, opinions, templates, policies and procedures for the <a href="company-documents.html">knowledge base</a></td></tr><tr><td>Brand and content</td><td>Brand profile, mandatory texts, banned terms, review periods and <a href="content-and-marketing.html">marketing</a> materials</td></tr><tr><td>External tools</td><td>Which <a href="marketing-tools.html">marketing tools</a> to connect and what each may do</td></tr><tr><td>Market collection</td><td>Whether there will be <a href="market-collection.html">collection from auction and agency sites</a>, and where to store it</td></tr></tbody></table></div>
+<p>For each leasing template, you can point to your own document without personal data, ask for a draft to review, leave it for later or mark it as not applicable. Answering "later" is always allowed: the item stays pending.</p>
+<aside class="callout"><p><strong>When the reminder appears.</strong> Installing does not run any step. <code>rt-executive</code> shows a reminder in the first session after installation and shows it again while the project's <code>company-context.md</code> has pending items, in Cowork and Claude Code. The leasing skills also ask for what they need at the moment of use.</p></aside>
+<h2 id="3-protect-the-data">3. Protect the data</h2>
+<p>If the company folder is a git repository, add to the <code>.gitignore</code> file:</p>
+<pre tabindex="0"><code>/company-context.md
+/private/</code></pre>
+<p>Also consider whether <code>company-templates/</code> and <code>marketing-content/</code> should stay out of the repository. Access keys are set as environment variables and never typed in the conversation.</p>
+<h2 id="4-check">4. Check</h2>
+<ul><li>Confirm that the departments show as installed on the <strong>Customize</strong>, <strong>Plugins</strong> screen. In Claude Code, use <code>claude plugin list</code>.</li><li>Open <code>company-context.md</code> and review the <code>Setup status</code> table.</li><li>Make a test request with fictitious data, like those in <a href="daily-use.html">Daily use</a>.</li></ul>
+<h2 id="share-with-other-people">Share with other people</h2>
+<p>The repository is public. Another person needs no invitation, no GitHub account and no access to your Claude account: send them the address of this page or of the <a href="https://github.com/diegomarcello/claude-rental-team">repository</a>.</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Situation</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>One person, on their own account</td><td>The <a href="#1-install-in-claude-ai-or-the-app">installation steps</a></td></tr><tr><td>Member of a Team or Enterprise organization</td><td>The same steps, <a href="#team-and-enterprise-members">if the organization allows it</a></td></tr><tr><td>Owner who will release it to the organization</td><td><a href="#distribute-to-the-organization">Distribute to the organization</a></td></tr><tr><td>Team that uses the company's same repository in Claude Code</td><td><a href="#share-through-the-project-in-claude-code">Share through the project</a></td></tr></tbody></table></div>
+<ul><li>Each person installs on their own account. Your installation does not reach anyone else.</li><li>Installing does not share company data. <code>company-context.md</code>, the <code>private/</code> folder, the templates and the content stay in your working folder. Share them only through a private channel chosen by the company.</li><li>Access keys and permissions that send data outside are set on each computer.</li></ul>
+<h3 id="team-and-enterprise-members">Team and Enterprise members</h3>
+<p>Add the catalog yourself, as in the <a href="#1-install-in-claude-ai-or-the-app">installation</a>. If the options do not appear or the repository is refused, ask an organization owner to check:</p>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Setting</th><th scope="col">Effect</th></tr></thead><tbody><tr><td>Skills</td><td>Must be on to use plugins</td></tr><tr><td><strong>User-created skills</strong>, on the <strong>Policy</strong> tab</td><td>When off, members cannot add catalogs or upload plugins</td></tr><tr><td>Catalog lists in the managed settings of Claude Code (<code>strictKnownMarketplaces</code>, <code>blockedMarketplaces</code>)</td><td>Refuse repositories that are not allowed</td></tr></tbody></table></div>
+<h3 id="distribute-to-the-organization">Distribute to the organization</h3>
+<p>For Team and Enterprise plans. It requires the Owner or Primary Owner role (on Enterprise, also a custom role that manages the organization's libraries), with Cowork and Skills on.</p>
+<p>An organization catalog cannot be synced from a public repository. Make a private copy: create an empty private repository in the organization's GitHub (a fork of a public repository stays public) and run:</p>
+<pre tabindex="0"><code>git clone -c core.longpaths=true https://github.com/diegomarcello/claude-rental-team.git
+cd claude-rental-team
+git remote rename origin upstream
+git remote add origin https://github.com/YOUR-ORG/claude-rental-team.git
+git push -u origin main</code></pre>
+<ol><li>Open <strong>Organization settings</strong>, <strong>Plugins &amp; skills</strong> and the <strong>Marketplaces</strong> tab.</li><li>Select <strong>Add</strong> (<strong>Add plugins</strong> in some versions) and then <strong>Sync from GitHub</strong>.</li><li>Connect GitHub and, if asked, install the Claude GitHub App on the private repository.</li><li>Enter <code>YOUR-ORG/claude-rental-team</code>, choose the <strong>Default access</strong> and click <strong>Create</strong>.</li><li>To change a plugin, use the <strong>Inventory</strong> tab, the row menu and <strong>Default access</strong>.</li></ol>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Default access</th><th scope="col">Members</th></tr></thead><tbody><tr><td><strong>Required</strong></td><td>Have the plugin and cannot turn it off</td></tr><tr><td><strong>Installed by default</strong></td><td>Have the plugin and can turn it off</td></tr><tr><td><strong>Available to install</strong></td><td>Find it in <strong>Customize</strong>, <strong>Plugins</strong> and add it</td></tr><tr><td><strong>Not available</strong></td><td>Do not see the plugin</td></tr></tbody></table></div>
+<p>Release <code>rt-executive</code> and <code>rt-jurisdictions</code> to everyone who receives another department.</p>
+<p>To deliver a new version, update the private copy and check that the catalog synced; if not, use <strong>Re-sync</strong> on the <strong>Marketplaces</strong> tab:</p>
+<pre tabindex="0"><code>git pull upstream main
+git push origin main</code></pre>
+<p>Without a private repository, the owner can upload a <code>.zip</code> of each plugin folder (<strong>Add</strong> and then <strong>Upload a plugin</strong>) and repeat the upload with each new version.</p>
+<h2 id="alternative-claude-code">Alternative: Claude Code</h2>
+<p>Use it in place of the Customize screen if you work in Claude Code.</p>
+<h3 id="terminal">Terminal</h3>
+<pre tabindex="0"><code>claude plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git
+claude plugin install rt-executive@claude-rental-team
+claude plugin install rt-jurisdictions@claude-rental-team
+claude plugin list</code></pre>
+<p>Install each department with the same command and the plugin name. Inside a Claude Code session in the terminal, the equivalents are <code>/plugin marketplace add</code> and <code>/plugin install</code>.</p>
+<p>Use the full address. The short form <code>diegomarcello/claude-rental-team</code> can make Claude Code download over SSH, which fails on a computer without a GitHub SSH key. You need Git. To use a local copy, give the folder path in place of the address.</p>
+<h3 id="other-claude-code-apps">Other Claude Code apps</h3>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">App</th><th scope="col">How to install</th></tr></thead><tbody><tr><td>VS Code extension</td><td>Type <code>/plugins</code>, add <code>https://github.com/diegomarcello/claude-rental-team.git</code> on the <strong>Marketplaces</strong> tab and install on the <strong>Plugins</strong> tab</td></tr><tr><td>Desktop app, Code tab</td><td>Add the catalog once with the terminal command, click <strong>+</strong> next to the message box and select <strong>Add plugins</strong> (or <strong>Plugins</strong>). Not available in WSL sessions; in SSH sessions, the automatic reminders may not run</td></tr><tr><td>Claude Code on the web</td><td>Add the plugins on the <a href="#1-install-in-claude-ai-or-the-app">Customize screen</a> and open a new session. Plugins installed on the computer are not carried over</td></tr></tbody></table></div>
+<h3 id="share-through-the-project-in-claude-code">Share through the project in Claude Code</h3>
+<p>For a team that works in the same company repository. In that repository, run:</p>
+<pre tabindex="0"><code>claude plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git --scope project
+claude plugin install rt-executive@claude-rental-team --scope project
+claude plugin install rt-jurisdictions@claude-rental-team --scope project</code></pre>
+<p>Add the other departments the same way. The commands write the <code>.claude/settings.json</code> file; include it in git:</p>
+<pre tabindex="0"><code>{
+  "enabledPlugins": {
+    "rt-executive@claude-rental-team": true,
+    "rt-jurisdictions@claude-rental-team": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-rental-team": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/diegomarcello/claude-rental-team.git"
+      }
+    }
+  }
+}</code></pre>
+<p>Then each colleague:</p>
+<ol><li>Opens the repository in Claude Code and accepts the folder trust prompt, which registers the catalog.</li><li>Runs <code>claude plugin install &lt;plugin&gt;@claude-rental-team --scope project</code> for each plugin listed. The file alone does not install.</li></ol>
+<p>Cloud sessions do not add a catalog that is listed only in this file.</p>
+<p>Alternatively, the organization owner puts the same two keys in <strong>Organization settings</strong>, <strong>Claude Code</strong>, <strong>Managed settings</strong>, and Claude Code registers the catalog and installs the plugins in each member's next session.</p>
+<h2 id="common-problems">Common problems</h2>
+<div class="table" role="region" tabindex="0" aria-label="Tabela"><table><thead><tr><th scope="col">Symptom</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>Message that <code>/plugin</code> is not available</td><td>Do not type the command or ask Claude to install. Use the <a href="#1-install-in-claude-ai-or-the-app">Customize screen</a></td></tr><tr><td>The <strong>Plugins</strong> page does not appear</td><td>Plugins require a paid plan</td></tr><tr><td>The <strong>Add marketplace</strong> option does not appear, or the repository is refused</td><td>In an organization, see <a href="#team-and-enterprise-members">Team and Enterprise members</a></td></tr><tr><td>Claude Code: "SSH authentication failed" or "Permission denied (publickey)"</td><td>Add the catalog with the full address, <code>https://github.com/diegomarcello/claude-rental-team.git</code></td></tr><tr><td>Claude Code: "Filename too long" when adding the catalog (Windows)</td><td>Run <code>git config --global core.longpaths true</code> and add it again</td></tr><tr><td>Claude Code: "Plugin not found in marketplace"</td><td>Check with <code>claude plugin marketplace list</code>. If <code>claude-rental-team</code> does not appear, adding failed; if it appears, update the catalog</td></tr><tr><td>"<code>python3</code> is not recognized" (Windows)</td><td>Install Python 3.12 or newer and make sure the <code>python3</code> command works in a new terminal</td></tr><tr><td>Message "Python 3.12 or newer is required"</td><td>Check with <code>python3 --version</code> and install a newer version. The <code>python3</code> that ships with macOS may be old. If the knowledge base was set up with the old version, delete <code>private/knowledge/venv</code> and redo the setup</td></tr><tr><td>Message "collecting needs Python"</td><td>The Python found ignores some <code>robots.txt</code> rules. Install 3.14.5 or newer, or 3.13.14 or later in the 3.13 series</td></tr><tr><td>The setup reminder does not appear</td><td>Check that <code>rt-executive</code> is installed and <code>python3</code> works, and open a new session</td></tr><tr><td>Certificate failure on macOS, with Python from python.org</td><td>Run <strong>Install Certificates.command</strong> in the Python folder under Applications. Never turn verification off</td></tr><tr><td>A PDF is not read</td><td>Install <code>pypdf</code>; scanned documents need text recognition</td></tr></tbody></table></div>
+<h2 id="updates">Updates</h2>
+<p>On the <strong>Customize</strong> screen, use <strong>Check for updates</strong> on the catalog or turn on <strong>Sync automatically</strong>. A plugin is updated when its version changes. The company's files stay in the working folder and are not replaced.</p>
+<p>In Claude Code:</p>
+<pre tabindex="0"><code>claude plugin marketplace update claude-rental-team
+claude plugin update rt-executive@claude-rental-team</code></pre>
+<p>Repeat the second command for each installed plugin and restart the session. Automatic update is off for this catalog unless you turn it on in <code>/plugin</code>.</p>
+</article>
+<nav class="pager" aria-label="Neighbouring pages"><a rel="prev" href="how-it-works.html"><span>Previous</span> How it works</a><a rel="next" href="prepare-with-claude.html"><span>Next</span> Prepare with Claude</a></nav>
+<footer>
+<p>Independent project distributed under the GPL version 2 license. Claude and Claude Code are Anthropic products.</p><p>The content is a draft and is not legal, tax or valuation advice.</p><p>Use consumes your plan and can create charges. <a href="getting-started.html#costs-and-spending-limit">Set a spending limit</a> before you use it.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>
