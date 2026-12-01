@@ -70,4 +70,4 @@ These are software and process, not reviewed legal content.
 | Content library | `brand-setup` interview. Checks are pattern searches with a short starter list, not legal review; United States and Europe get basic warnings only |
 | Marketing tools | No connection with a real account; MCP server installation commands taken from official documentation |
 | Market data collection | Real auction and agency sites, Supabase, and scheduled tasks in Claude Cowork or Claude Code |
-| Installation | Installing the plugins from the marketplace |
+| Installation | Tested only with `claude plugin` 2.1.150 on Windows: all 17 plugins installed from the HTTPS address, with git long paths enabled because the test used a long configuration folder. The short `owner/repo` form failed without a GitHub SSH key. Not tested: `/plugin`, VS Code, the desktop app, Cowork, claude.ai, cloud sessions, and hooks or scripts after installation |

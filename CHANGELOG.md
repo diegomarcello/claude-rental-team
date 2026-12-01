@@ -2,6 +2,9 @@
 
 ## 0.8.0 - unreleased
 
+- Installation instructions per app: terminal, VS Code, desktop app, Cowork, claude.ai chat and Claude Code on the web, including what to do when `/plugin` isn't available.
+- The marketplace is added with the full HTTPS address; troubleshooting covers SSH failures and long paths on Windows.
+- `company-setup` and `brand-setup` no longer assume that `/plugin` is available when asking to install a plugin.
 - Market data collection in `rt-property-management`: auction and agency sources, extraction rules, change history, local SQLite with copy to MongoDB or Supabase, CSV export.
 - Safeguards: terms approval per source, robots.txt, pause between requests, stop on refusal, no logins, common personal data patterns removed.
 - Documentation states which personal data formats are removed and that pending pages keep their text.

@@ -18,6 +18,18 @@ Agents, skills, commands and templates to run a real estate company: buying, app
 | Market data | Optional: listings from auction and agency sites in a local, MongoDB or Supabase database, run on demand or on a schedule | [property-management](property-management/) |
 | Calculations | Late charges, owner payout, rent adjustment and fine, SAC and Price simulation (Brazil) | finance, property-management, sales |
 
+## Install
+
+In Claude Code in a terminal:
+
+```
+/plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git
+/plugin install rt-executive@claude-rental-team
+/plugin install rt-jurisdictions@claude-rental-team
+```
+
+Where `/plugin` isn't available, such as VS Code, the desktop app, Cowork, claude.ai or the web, the steps differ: see [INSTALLATION.md](INSTALLATION.md).
+
 ## First use
 
 1. [Install](INSTALLATION.md) `rt-executive`, `rt-jurisdictions` and the departments you use.
@@ -25,7 +37,7 @@ Agents, skills, commands and templates to run a real estate company: buying, app
 
 ## Requirements
 
-- Claude Code.
+- Claude Code, with Git. Cowork and claude.ai load the plugins with [limits](INSTALLATION.md#cowork-and-claudeai-chat).
 - `python3` 3.12 or newer for the setup reminder, the calculations, the knowledge base, the marketing tools and the market data collector. The scripts refuse older versions. Collecting market listings needs 3.14.5 or newer, or 3.13.14 or a later 3.13.
 - Optional: `chromadb` or a Pinecone account, an embedding service, `pypdf` for PDF files, accounts of the marketing tools you connect, and `pymongo` or a Supabase project for the market data copy.
 

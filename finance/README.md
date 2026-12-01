@@ -6,12 +6,14 @@ Plugin: `rt-finance` · Status: draft. Each skill has references for Brazil (Por
 
 ## Install
 
-Run inside Claude Code, from the marketplace in this repository.
+In Claude Code in a terminal, from the marketplace in [this repository](https://github.com/diegomarcello/claude-rental-team):
 
 ```
-/plugin marketplace add diegomarcello/claude-rental-team
+/plugin marketplace add https://github.com/diegomarcello/claude-rental-team.git
 /plugin install rt-finance@claude-rental-team
 ```
+
+For VS Code, the desktop app, Cowork, claude.ai or the web, where the steps differ, see the [installation guide](https://github.com/diegomarcello/claude-rental-team/blob/main/INSTALLATION.md).
 
 ## Calculations and setup questions
 

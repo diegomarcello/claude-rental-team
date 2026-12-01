@@ -46,7 +46,7 @@ The built-in checks always apply and cannot be turned off in this file.
 
 ## 4. Brand material
 
-Ask for brand manuals, tone of voice guides, approved listings, past campaigns and results. To make them searchable, use `rt-knowledge:knowledge-ingest` with category `brand-guide`, `campaign` or `marketing-content`. If the knowledge base is not configured, use `rt-knowledge:knowledge-setup`; if the plugin is not installed, ask the user to run `/plugin install rt-knowledge@claude-rental-team`. The library works without it.
+Ask for brand manuals, tone of voice guides, approved listings, past campaigns and results. To make them searchable, use `rt-knowledge:knowledge-ingest` with category `brand-guide`, `campaign` or `marketing-content`. If the knowledge base is not configured, use `rt-knowledge:knowledge-setup`; if the plugin is not installed, ask the user to install it from the `claude-rental-team` marketplace (`/plugin install rt-knowledge@claude-rental-team` in a terminal; where `/plugin` isn't available, the app's plugin screen). The library works without it.
 
 Old campaigns can contain client names, photos and contacts: ask for anonymized copies. A public company e-mail or phone is flagged too, and needs the user's decision to be accepted.
 

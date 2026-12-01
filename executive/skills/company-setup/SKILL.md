@@ -61,7 +61,7 @@ For each, ask which applies:
 
 Ask whether the company wants to send its own documents, such as legal practices, opinions, contract templates, policies and procedures, so that the other skills can consult them. Explain that this indexes them in a vector database that the company connects (ChromaDB or Pinecone) with an embedding model.
 
-1. **Yes:** run `rt-knowledge:knowledge-setup`, then `rt-knowledge:knowledge-ingest`. If the `rt-knowledge` plugin is not installed, ask the user to run `/plugin install rt-knowledge@claude-rental-team`.
+1. **Yes:** run `rt-knowledge:knowledge-setup`, then `rt-knowledge:knowledge-ingest`. If the `rt-knowledge` plugin is not installed, ask the user to install it from the `claude-rental-team` marketplace (`/plugin install rt-knowledge@claude-rental-team` in a terminal; where `/plugin` isn't available, the app's plugin screen).
 2. **Later:** keep `pending`.
 3. **Not needed:** mark `not-applicable` and write why.
 
@@ -71,7 +71,7 @@ Mark `confirmed` only when the connection passed the check and the user says whi
 
 Ask whether the company wants to set up its brand profile and content rules and send brand material, past campaigns and listings.
 
-1. **Yes:** run `rt-marketing:brand-setup`. If the `rt-marketing` plugin is not installed, ask the user to run `/plugin install rt-marketing@claude-rental-team`.
+1. **Yes:** run `rt-marketing:brand-setup`. If the `rt-marketing` plugin is not installed, ask the user to install it from the `claude-rental-team` marketplace (`/plugin install rt-marketing@claude-rental-team` in a terminal; where `/plugin` isn't available, the app's plugin screen).
 2. **Later:** keep `pending`.
 3. **Not needed:** mark `not-applicable` and write why.
 
@@ -89,7 +89,7 @@ Whether Claude may publish through a tool is the company's decision, recorded fo
 
 Ask whether the company wants to collect listings from auction and real estate agency websites into a local, MongoDB or Supabase database.
 
-1. **Yes:** run `rt-property-management:market-data-setup`. If the `rt-property-management` plugin is not installed, ask the user to run `/plugin install rt-property-management@claude-rental-team`.
+1. **Yes:** run `rt-property-management:market-data-setup`. If the `rt-property-management` plugin is not installed, ask the user to install it from the `claude-rental-team` marketplace (`/plugin install rt-property-management@claude-rental-team` in a terminal; where `/plugin` isn't available, the app's plugin screen).
 2. **Later:** keep `pending`.
 3. **No:** mark `not-applicable`.
 
