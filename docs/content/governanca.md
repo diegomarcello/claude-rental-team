@@ -19,6 +19,7 @@ Esses limites são instruções dadas ao modelo. Eles não substituem os control
 - Use cópias anonimizadas como modelos e como documentos da base de conhecimento.
 - Vetores podem permitir reconstruir parte do texto: trate o banco vetorial como local de dados sensíveis.
 - Quem abre o projeto consulta todos os documentos indexados.
+- A [coleta de mercado](coleta-de-mercado.md) remove apenas alguns formatos de dados pessoais, e as páginas pendentes guardam o texto original.
 - Confira nos arquivos de jurisdição os prazos legais de privacidade aplicáveis.
 
 ## O que roda no computador

@@ -20,6 +20,7 @@ Cada departamento da empresa é um plugin independente. A empresa instala apenas
 | Base de conhecimento | Documentos da empresa em um banco vetorial | `rt-knowledge` |
 | Biblioteca de conteúdo | Versões, aprovações e publicações do marketing | `rt-marketing:content-production` |
 | Ferramenta externa | Plataforma conectada pela empresa, por chave ou servidor MCP | `rt-marketing:tools-setup` |
+| Coleta de mercado | Anúncios de leilões e imobiliárias em um banco de dados | `rt-property-management:market-data-collect` |
 
 ## O caminho de um pedido
 

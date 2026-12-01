@@ -5,7 +5,7 @@ A instalação é feita dentro do Claude Code. Em seguida, a empresa registra su
 ## Requisitos
 
 - Claude Code instalado e autenticado.
-- `python3` disponível no computador, para o aviso de configuração, os cálculos, os documentos e o marketing.
+- `python3` disponível no computador, para o aviso de configuração, os cálculos, os documentos, o marketing e a coleta de mercado.
 - Uma pasta de trabalho da empresa, separada deste repositório.
 
 | Opcional | Quando é preciso |
@@ -41,7 +41,7 @@ Depois, instale os departamentos do seu tipo de operação.
 | Venda e corretagem | `rt-marketing`, `rt-pre-sales`, `rt-sales`, `rt-appraisal`, `rt-legal`, `rt-finance`, `rt-post-sales` |
 | Compra, reforma e revenda | `rt-acquisitions`, `rt-appraisal`, `rt-legal`, `rt-renovation`, `rt-procurement`, `rt-marketing`, `rt-finance` |
 
-Para indexar documentos próprios, acrescente `rt-knowledge`.
+Para indexar documentos próprios, acrescente `rt-knowledge`. Para a [coleta de mercado](coleta-de-mercado.md), acrescente `rt-property-management`.
 
 Cada departamento é instalado com o mesmo formato:
 

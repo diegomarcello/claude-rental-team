@@ -21,7 +21,11 @@ Brazil script: rent adjustment and termination fine (`lease-administration`). `l
 
 Collects listings from auction and real estate agency websites into `private/market-data/` (SQLite), with an optional copy to MongoDB or Supabase. `market-data-setup` defines sources, `market-data-collect` runs and searches, `market-data-schedule` makes it a recurring local task in Claude Cowork, Claude Code or the system scheduler.
 
-Fixed safeguards: only sources approved by a person after reading the site's terms; robots.txt obeyed; at least 2 seconds between requests; honest identification; no logins, cookies or CAPTCHA solving; the source stops when the site refuses; no free descriptions, and documents, e-mails and phones removed. Names written in short fields are not detected.
+Fixed safeguards: only sources approved by a person after reading the site's terms; robots.txt obeyed; at least 2 seconds between requests; honest identification; no logins, cookies or CAPTCHA solving; the source stops when the site refuses; no free description fields.
+
+Personal data removal covers only these formats: CPF (formatted or 11 digits), formatted CNPJ, formatted US social security numbers, e-mail addresses and Brazilian phones with the area code in parentheses. Names, other phone formats (including United States and European ones), unformatted CNPJ and European identity numbers are not detected.
+
+A page the rules cannot read keeps up to 20,000 characters of its text in `private/market-data/pending/`, which can name people, until the listing is completed. `purge` does not delete these files.
 
 | Component | Tested |
 |---|---|

@@ -3,7 +3,8 @@
 ## 0.8.0 - unreleased
 
 - Market data collection in `rt-property-management`: auction and agency sources, extraction rules, change history, local SQLite with copy to MongoDB or Supabase, CSV export.
-- Safeguards: terms approval per source, robots.txt, pause between requests, stop on refusal, no logins, personal data removed.
+- Safeguards: terms approval per source, robots.txt, pause between requests, stop on refusal, no logins, common personal data patterns removed.
+- Documentation states which personal data formats are removed and that pending pages keep their text.
 - New skills `market-data-setup`, `market-data-collect`, `market-data-schedule` and command `rt-market-collect`.
 - `company-setup` asks about market listings (`market-data` item).
 

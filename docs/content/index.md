@@ -31,7 +31,7 @@ O claude-rental-team é um conjunto de plugins para o Claude Code que organiza o
 - Não aprova, assina, paga nem protocola, e não publica ou envia comunicações por conta própria.
 - Não substitui advogado, contador, engenheiro ou avaliador habilitado.
 - Não coleta sites sem aprovação de uma pessoa, nem contorna bloqueios.
-- Não se conecta a nenhum serviço por conta própria, e não traz integração pronta com bancos, sistemas de gestão ou portais imobiliários.
+- Não se conecta a nenhum serviço sem configuração e autorização, e não traz integração pronta com bancos, sistemas de gestão ou portais imobiliários. A coleta de mercado lê páginas de fontes aprovadas, com regras definidas para cada site.
 - Não inventa alçadas, taxas ou políticas que a empresa não definiu.
 
 ## Recursos opcionais

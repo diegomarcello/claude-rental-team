@@ -26,7 +26,9 @@ Explain to the user:
 
 - Each site has terms of use. A person must read them and decide that collection is allowed. Prefer an official API, feed or data partnership when the site offers one.
 - The tool obeys robots.txt, waits between requests, identifies itself and stops when the site refuses.
-- Only fixed listing fields are stored. Free descriptions are not, because auction texts name people.
+- The database stores fixed listing fields, not free descriptions, because auction texts name people.
+- The tool removes CPF, formatted CNPJ and US social security numbers, e-mail addresses and Brazilian phones with the area code in parentheses. It does not detect names or other phone and identity formats.
+- A page the rules cannot read keeps its text in `private/market-data/pending/` until the listing is completed.
 
 ## 2. Storage
 

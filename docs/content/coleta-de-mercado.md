@@ -39,7 +39,17 @@ O banco local sempre existe. O externo recebe uma cópia, depois de autorizado. 
 | Leilão | Datas, modalidade, leiloeiro e endereço do edital |
 | Acompanhamento | Endereço da página, primeira e última coleta, situação e histórico de mudanças |
 
-Descrições livres não são guardadas, porque textos de leilão costumam citar pessoas. CPF, CNPJ, e-mail e telefone são removidos. Nomes escritos em campos curtos não são reconhecidos.
+Descrições livres não são guardadas no banco, porque textos de leilão costumam citar pessoas. A remoção de dados pessoais reconhece apenas alguns formatos:
+
+| Removido | Não reconhecido |
+|---|---|
+| CPF, com pontuação ou com 11 dígitos seguidos | Nomes |
+| CNPJ com pontuação | CNPJ sem pontuação |
+| Telefone brasileiro com DDD entre parênteses | Telefones em outros formatos, inclusive dos Estados Unidos e da Europa |
+| Número de seguro social dos EUA com hífens | Documentos de identificação europeus |
+| E-mail | Endereços de pessoas escritos em campos do imóvel |
+
+> **Páginas pendentes guardam texto.** Quando as regras não encontram título ou valor, até 20 mil caracteres do texto da página ficam em `private/market-data/pending/` e podem citar pessoas. O arquivo é apagado quando o anúncio é completado.
 
 ## Coletar e consultar
 
@@ -78,10 +88,11 @@ A instrução da tarefa deve proibir novas aprovações e novas tentativas em fo
 - Os valores são de oferta, não verificados, e podem estar desatualizados.
 - Antes de qualquer lance, leia o edital oficial e a matrícula.
 - Para triar oportunidades, use o departamento de aquisições; para comparativos de avaliação, informe que são preços pedidos.
-- Defina por quanto tempo os dados serão mantidos.
+- Defina por quanto tempo os dados serão mantidos. A limpeza (`purge`) apaga, somente no banco local, os anúncios retirados dos sites há mais dias do que o informado. Cópias externas e páginas pendentes precisam ser apagadas à parte.
 
 ## Limites
 
 - Páginas que dependem de JavaScript não são lidas pelo programa. Nesses casos, o Claude pode coletar pelo navegador, somente em fonte aprovada, e importar o resultado.
 - Quando o site muda, as regras precisam ser ajustadas.
+- Por padrão, uma execução lê até 50 páginas de listagem e 50 anúncios por fonte; cada fonte pode ser ajustada até 500. Quando o limite interrompe a leitura, os imóveis removidos não são avaliados.
 - A coleta e o banco local foram testados em sites simulados e em um site público de treino; o MongoDB, em um servidor temporário. **Sites reais de leilões e imobiliárias, o Supabase e o agendamento no Claude não foram testados.**

@@ -28,7 +28,7 @@ All plugins, skills and the marketplace share one version. Record each version i
 
 ## Skill content
 
-Skills about country rules use this layout. Operational skills (setup, knowledge, content and tools) have no country references.
+Skills about country rules use this layout. Operational skills (setup, knowledge, content, tools and market data) have no country references.
 
 ```
 <skill>/

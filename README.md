@@ -62,7 +62,7 @@ Agents, skills, commands and templates to run a real estate company: buying, app
   agents/rt-*.md
   commands/rt-*.md
   skills/<skill>/SKILL.md, references/, assets/, scripts/
-  scripts/                        tools shared by a plugin's skills (knowledge, marketing)
+  scripts/                        tools shared by a plugin's skills (knowledge, marketing, property-management)
   hooks/                          session start reminder (executive)
 jurisdictions/                    shared country rules
 orchestration/                    cross-department workflows

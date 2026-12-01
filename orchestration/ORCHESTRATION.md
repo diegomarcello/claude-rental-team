@@ -19,6 +19,7 @@ How departments work together. Start with `rt-executive:router-executive` when a
 | `rt-knowledge:knowledge-search` | Consults company documents, below the law and confirmed decisions |
 | `rt-marketing:content-production` | Checks, approves and records content created in a stage |
 | `rt-marketing:content-maintenance` | Removes or updates content when a property is sold or rented |
+| `rt-property-management:market-data-collect` | Supplies auction and agency listings to screening and comparative analysis, as unverified asking prices |
 
 ## Related
 
