@@ -15,6 +15,11 @@ import sys
 import unicodedata
 from pathlib import Path
 
+if sys.version_info < (3, 12):
+    sys.stderr.write(json.dumps({"error": "Python 3.12 or newer is required, found %d.%d. "
+                                          "Install a newer version and run again." % sys.version_info[:2]}) + "\n")
+    sys.exit(2)
+
 TYPES = ("listing", "ad", "social-post", "landing-page", "campaign", "blog", "email", "message", "material")
 ADVERTISING = ("listing", "ad", "social-post", "landing-page")
 JURISDICTIONS = ("brazil", "united-states", "europe")

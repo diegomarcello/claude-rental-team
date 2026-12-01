@@ -1,6 +1,6 @@
 ---
 name: company-setup
-description: "Use right after installing the rental team plugins, or when company setup is incomplete: asks the user for the company context, confirms approval limits, defines the collections ladder, completes the missing leasing templates, collects company documents such as legal practices sets up the marketing brand connects external tools and sets up the collection of market listings. PT: Configuração inicial da empresa, alçadas, régua, templates, documentos, marca, ferramentas e coleta de mercado."
+description: "Use right after installing the rental team plugins, or when company setup is incomplete: asks the user for the company context, confirms approval limits, defines the collections ladder, completes the missing leasing templates, collects company documents such as legal practices, sets up the marketing brand, connects external tools and sets up the collection of market listings. PT: Configuração inicial da empresa, alçadas, régua, templates, documentos, marca, ferramentas e coleta de mercado."
 license: GPL-2.0-only
 metadata:
   version: 0.8.0

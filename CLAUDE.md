@@ -28,3 +28,4 @@ Draft. Reference content is integrated and pending professional review; see `CON
 - Never commit client, tenant, owner, employee or financial data.
 - A plugin cannot read files outside its own folder once installed: refer to other departments by skill name, never by relative path.
 - After changing a plugin, run `claude plugin validate <folder>`. With `--strict`, the warning about the plugin-root `CLAUDE.md` is expected.
+- Scripts need Python 3.12 or newer, and collecting listings a later release (`robots_supported`). CI is in `.github/workflows/ci.yml`; when versions or jobs change, update it and `README.md`.

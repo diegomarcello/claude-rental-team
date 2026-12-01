@@ -15,7 +15,7 @@ Run inside Claude Code, from the marketplace in this repository.
 
 ## Requirements
 
-`python3`; `chromadb` 1.5.4 or later for Chroma; `pypdf` for PDF files; an embedding service. On macOS with Python from python.org, install its certificates before using external services.
+`python3` 3.12 or newer (also for `private/knowledge/venv`); `chromadb` 1.5.4 or later for Chroma; `pypdf` for PDF files; an embedding service. On macOS with Python from python.org, install its certificates before using external services.
 
 ## Skills
 

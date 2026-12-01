@@ -5,7 +5,7 @@ A instalação é feita dentro do Claude Code. Em seguida, a empresa registra su
 ## Requisitos
 
 - Claude Code instalado e autenticado.
-- `python3` disponível no computador, para o aviso de configuração, os cálculos, os documentos, o marketing e a coleta de mercado.
+- `python3` 3.12 ou mais recente no computador, para o aviso de configuração, os cálculos, os documentos, o marketing e a coleta de mercado. Os programas recusam versões anteriores. A [coleta de mercado](coleta-de-mercado.md#como-o-site-e-acessado) exige a 3.14.5 ou mais recente, ou a partir da 3.13.14.
 - Uma pasta de trabalho da empresa, separada deste repositório.
 
 | Opcional | Quando é preciso |
@@ -97,6 +97,8 @@ Avalie também se `company-templates/` e `marketing-content/` devem ficar fora d
 
 | Sintoma | O que fazer |
 |---|---|
+| Mensagem "Python 3.12 or newer is required" | Conferir com `python3 --version` e instalar uma versão mais nova. O `python3` que acompanha o macOS pode ser antigo. Se a base de conhecimento foi configurada com a versão antiga, apagar `private/knowledge/venv` e refazer a configuração |
+| Mensagem "collecting needs Python" | O Python encontrado ignora regras do `robots.txt`. Instalar a versão 3.14.5 ou mais recente, ou a partir da 3.13.14 na série 3.13 |
 | O aviso de configuração não aparece | Conferir se `rt-executive` está instalado e se `python3` funciona, e abrir nova sessão |
 | Falha de certificado no macOS, com Python do python.org | Executar **Install Certificates.command** na pasta do Python em Aplicativos. Nunca desativar a verificação |
 | Um PDF não é lido | Instalar `pypdf`; documentos digitalizados precisam de reconhecimento de texto |

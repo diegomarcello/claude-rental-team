@@ -28,7 +28,8 @@ Start from [templates/skill-template.md](templates/skill-template.md).
 
 ## Script requirements
 
-- Python 3 standard library, unless an optional component requires a package.
+- Python 3.12 or newer and the standard library, unless an optional component requires a package.
+- Refuse older versions with the check used in the other scripts.
 - JSON output; exit code 2 for input or configuration errors.
 - Money with `Decimal`.
 - No network access unless the skill is about a connection; then follow the external services rules in [CONVENTIONS.md](CONVENTIONS.md).

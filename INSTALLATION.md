@@ -5,7 +5,7 @@ A guide in Portuguese with the same steps is in [docs](docs/README.md).
 ## Requirements
 
 - Claude Code, signed in.
-- `python3`.
+- `python3` 3.12 or newer; the scripts refuse older versions. Collecting market listings needs 3.14.5 or newer, or 3.13.14 or a later 3.13.
 - A project folder for your company, separate from this repository.
 
 ## Add the marketplace
@@ -129,6 +129,8 @@ Then update the installed plugins in the `/plugin` menu. Company files stay in y
 
 | Problem | What to do |
 |---|---|
+| "Python 3.12 or newer is required" | Check `python3 --version` and install a newer version. The system `python3` of macOS can be older. If `private/knowledge/venv` was created with the old version, delete it and run the knowledge setup again |
+| "collecting needs Python" | The Python found ignores some robots.txt rules. Install 3.14.5 or newer, or 3.13.14 or a later 3.13 |
 | No setup reminder | Check that `rt-executive` is installed and `python3` works, then start a new session |
 | Certificate verification failed (macOS, Python from python.org) | Run `Install Certificates.command` in the Python folder under Applications, or set `SSL_CERT_FILE=/etc/ssl/cert.pem`. Never disable verification |
 | PDF cannot be read | Install `pypdf`; scanned files need OCR first |

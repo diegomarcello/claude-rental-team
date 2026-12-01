@@ -29,7 +29,7 @@ Esses limites são instruções dadas ao modelo. Eles não substituem os control
 | Aviso de configuração | Ao iniciar a sessão, lê apenas a tabela `Setup status` e informa os nomes dos itens pendentes. Grava um marcador na pasta de dados do plugin e não usa rede. |
 | Scripts de cálculo | Executados quando a tarefa pede o cálculo. Recebem os valores informados e devolvem o resultado. |
 | Base de conhecimento | Opcional. Lê os arquivos indicados, guarda o texto no projeto e envia dados a serviços externos somente após autorização registrada. |
-| Coleta de mercado | Opcional. Acessa somente fontes aprovadas, respeita o `robots.txt`, para quando o site recusa e guarda os dados no projeto. Envia a MongoDB ou Supabase após autorização. |
+| Coleta de mercado | Opcional. Coleta somente fontes aprovadas (o teste lê uma página antes), respeita o `robots.txt`, para quando o site recusa e guarda os dados no projeto. Envia a MongoDB ou Supabase após autorização. |
 | Biblioteca de conteúdo | Opcional. Registra peças, aprovações e publicações no projeto. Não publica nem envia, e não usa rede. |
 | Ferramentas de marketing | Opcional. O teste de conexão faz uma consulta ao serviço oficial. O que uma ferramenta conectada pode fazer depende das permissões da chave e da autorização registrada. |
 

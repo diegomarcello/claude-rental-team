@@ -15,7 +15,7 @@ Run inside Claude Code, from the marketplace in this repository.
 
 ## Calculations
 
-Brazil script: SAC and Price financing simulation (`financing-simulation`).
+Brazil script (needs `python3` 3.12 or newer): SAC and Price financing simulation (`financing-simulation`).
 
 ## Company documents
 

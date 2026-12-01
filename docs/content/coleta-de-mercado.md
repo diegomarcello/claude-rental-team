@@ -17,18 +17,34 @@ A mesma etapa é oferecida na [configuração da empresa](primeiros-passos.md).
 | Armazenamento | Escolha entre banco local, cópia para MongoDB ou cópia para Supabase |
 | Fonte | Informe o site, o tipo, o país, as páginas de listagem e o endereço dos termos |
 | Regras | O Claude abre uma página, com a sua concordância, e define de onde vem cada informação |
-| Teste | Uma página é lida e o resultado é conferido |
+| Teste | Uma página é lida, antes da aprovação, e o resultado é conferido. Nenhum anúncio é gravado |
 | Aprovação | A pessoa responsável confirma que os termos permitem a coleta |
+
+É preciso aprovar de novo quando mudam o endereço, as regras ou os termos de uma fonte. As aprovações valem para o caminho da pasta do projeto: se ela for movida ou renomeada, aprove outra vez as fontes e o banco externo.
+
+## Como o site é acessado
+
+| Aspecto | Comportamento |
+|---|---|
+| Identificação | O programa se apresenta como `claude-rental-team-collector`, com a versão e, se a empresa informar, um contato |
+| Pausa | 5 segundos entre acessos por padrão, nunca menos de 2. Um `Crawl-delay` em número inteiro no `robots.txt` pode aumentar a pausa |
+| Alcance | Somente o endereço do site da fonte, com ou sem `www.`. Outro subdomínio precisa de outra fonte |
+| Páginas | HTML ou XML de até 3 MB, com no máximo 5 redirecionamentos. Arquivos PDF não são lidos |
+| Interrupção | A fonte para se o site responder 401, 403, 407, 429, 451 ou 503, pedir verificação humana ou não entregar o `robots.txt` (a ausência do arquivo não interrompe) |
+
+> **Versão do Python para coletar.** É preciso o Python 3.14.5 ou mais recente, ou a partir da 3.13.14 na série 3.13 (confira com `python3 --version`). Versões anteriores ignoram parte das regras do `robots.txt`: nelas, o teste, a aprovação e a coleta param com um aviso. Consultar, importar e enviar os dados funciona a partir do Python 3.12.
 
 ## Onde ficam os dados
 
 | Opção | O que é preciso |
 |---|---|
-| Banco local | Nada além do `python3` |
+| Banco local | Nada além do `python3` 3.12 ou mais recente |
 | MongoDB | Pacote `pymongo` e o endereço de conexão em variável de ambiente |
 | Supabase | Chave secreta em variável de ambiente e a tabela criada com o comando fornecido |
 
 O banco local sempre existe. O externo recebe uma cópia, depois de autorizado. **Chaves e endereços de conexão nunca são digitados na conversa.**
+
+Os nomes do banco, da coleção, da tabela e das variáveis de ambiente podem ser alterados na configuração.
 
 ## O que é guardado
 
@@ -62,6 +78,16 @@ Descrições livres não são guardadas no banco, porque textos de leilão costu
 | "Rode a coleta e diga o que mudou desde ontem" | Imóveis novos, alterados e removidos |
 | "Liste leilões em Campinas até R$ 400 mil com praça em dezembro" | Lista filtrada |
 | "Exporte os resultados para planilha" | Arquivo CSV no projeto |
+
+| É possível filtrar por | Observação |
+|---|---|
+| Fonte, cidade, estado, transação e tipo de imóvel | Basta parte do texto; acentos precisam coincidir |
+| Situação | Por padrão aparecem só os anúncios ativos; é possível pedir os removidos ou todos |
+| Valor máximo | Compara o preço ou, na falta dele, o primeiro lance e depois o segundo |
+| Área mínima | Anúncios sem área ficam de fora |
+| Data da primeira coleta e período das praças | Datas de leilão consideram a primeira e a segunda praça |
+
+A lista mostra até 50 anúncios, salvo pedido de outro número; a exportação em CSV traz todos os encontrados.
 
 Quando as regras não encontram título ou valor, a página fica pendente, e o Claude pode completar a partir do texto. Se o site recusar o acesso, a fonte é interrompida. Imóveis só são marcados como removidos depois de uma coleta completa.
 

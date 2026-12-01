@@ -25,12 +25,12 @@ If it is not configured, use `rt-property-management:market-data-setup`.
 ## Run
 
 1. `sources`: show what is approved.
-2. `run --all` (approved sources only) or `run <id>`. A run can take minutes because of the pause between pages.
+2. `run --all` (approved sources only) or `run <id>`. A run can take minutes because of the pause between pages. `--limit <n>` reads at most n list pages and n listings per source, never above `max_pages`.
 3. Report per source: new, changed, same, gone, pending, errors. `blocked` means the site refused: stop, tell the user and do not retry the same day. `complete_run: false` means removals were not evaluated.
 
 ## Pending pages
 
-`pending` returns the text of pages where the rules found no title or value. Read only facts that appear in the text, write them to `private/market-data/drafts/import.json` as a list of `{"url": ..., "title": ..., "price": ...}` and run `import <source> <file>`. Leave out what is not stated. If many pages are pending, fix the source rules instead.
+`pending` returns the text of pages where the rules found no title or value, 10 at a time (`--limit`). Read only facts that appear in the text, write them to `private/market-data/drafts/import.json` as a list of `{"url": ..., "title": ..., "price": ...}` and run `import <source> <file>`. A file holds at most 500 records, and each needs a title and a value (price, bid or appraisal). Leave out what is not stated. If many pages are pending, fix the source rules instead.
 
 ## Browser collection
 
@@ -43,6 +43,19 @@ Only for an approved source whose terms allow it and whose pages need JavaScript
 ... changes --since 2026-12-01
 ... query --csv private/market-data/export.csv
 ```
+
+| Filter of `query` | Keeps |
+|---|---|
+| `--source <id>` | One source |
+| `--city`, `--state`, `--transaction`, `--type` | Listings whose field contains the text, ignoring case but not accents. `--type` is the property type |
+| `--status active`, `gone` or `all` | By default only `active`: removed listings are hidden |
+| `--max-price <value>` | Price or, without it, first bid, or else second bid, up to the value. Listings with none of them are left out |
+| `--min-area <m2>` | Area from the value up. Listings without area are left out |
+| `--new-since <YYYY-MM-DD>` | First collected on or after the date |
+| `--auction-from`, `--auction-to` (`YYYY-MM-DD`) | A first or second auction date inside the period |
+| `--limit <n>` | Number of listings shown, 50 by default. A CSV export has all matches |
+
+`changes` shows the latest 100 events since the date (`--limit`).
 
 Values can be wrong or outdated. Before any decision, open the source page and, for auctions, the official notice. To screen an opportunity use `rt-acquisitions:opportunity-screening`; for comparables use `rt-appraisal:comparative-market-analysis`, saying that these are asking prices, not closed sales.
 

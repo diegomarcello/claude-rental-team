@@ -72,7 +72,20 @@ def message(project, data_dir):
     )
 
 
+def unsupported_python():
+    """Hook output asking for a newer Python: the plugin tools refuse to run on this one."""
+    text = "Python 3.12 or newer is required, found %d.%d." % sys.version_info[:2]
+    return {
+        "systemMessage": f"claude-rental-team: {text} Install a newer version of python3.",
+        "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": (
+            f"claude-rental-team: {text} Its scripts will not run. Tell the user before running them.")},
+    }
+
+
 def main():
+    if sys.version_info < (3, 12):
+        print(json.dumps(unsupported_python()))
+        return 0
     try:
         try:
             event = json.load(sys.stdin)

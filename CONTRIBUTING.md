@@ -11,7 +11,9 @@ python3 -m unittest discover -s tests
 claude plugin validate <folder>
 ```
 
-5. Open a pull request.
+   Use Python 3.14.5 or newer, or 3.13.14 or a later 3.13, so that no collection test is skipped.
+
+5. Open a pull request and wait for the checks of [ci.yml](.github/workflows/ci.yml) to pass.
 
 Never include client, tenant, owner, employee or financial data, not even in examples or tests.
 

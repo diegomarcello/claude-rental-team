@@ -14,6 +14,11 @@ import re
 import sys
 from pathlib import Path
 
+if sys.version_info < (3, 12):
+    sys.stderr.write(json.dumps({"error": "Python 3.12 or newer is required, found %d.%d. "
+                                          "Install a newer version and run again." % sys.version_info[:2]}) + "\n")
+    sys.exit(2)
+
 sys.dont_write_bytecode = True
 
 import md_extract as extract_module  # noqa: E402

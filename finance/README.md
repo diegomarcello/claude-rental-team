@@ -15,7 +15,7 @@ Run inside Claude Code, from the marketplace in this repository.
 
 ## Calculations and setup questions
 
-Brazil scripts: late charges (`accounts-receivable`) and owner payout (`owner-payouts`). `collections` and `accounts-receivable` ask for the collections ladder and their missing template when used.
+Brazil scripts (need `python3` 3.12 or newer): late charges (`accounts-receivable`) and owner payout (`owner-payouts`). `collections` and `accounts-receivable` ask for the collections ladder and their missing template when used.
 
 ## Company documents
 

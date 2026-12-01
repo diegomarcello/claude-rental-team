@@ -26,7 +26,7 @@ Agents, skills, commands and templates to run a real estate company: buying, app
 ## Requirements
 
 - Claude Code.
-- `python3` for the setup reminder, the calculations, the knowledge base, the marketing tools and the market data collector.
+- `python3` 3.12 or newer for the setup reminder, the calculations, the knowledge base, the marketing tools and the market data collector. The scripts refuse older versions. Collecting market listings needs 3.14.5 or newer, or 3.13.14 or a later 3.13.
 - Optional: `chromadb` or a Pinecone account, an embedding service, `pypdf` for PDF files, accounts of the marketing tools you connect, and `pymongo` or a Supabase project for the market data copy.
 
 ## Departments
@@ -80,7 +80,17 @@ python3 -m unittest discover -s tests
 claude plugin validate <folder>
 ```
 
-ChromaDB tests are skipped unless `chromadb` is installed.
+Use Python 3.12 or newer. The collection tests need 3.14.5 or newer, or 3.13.14 or a later 3.13, and are skipped otherwise. ChromaDB tests are skipped unless `chromadb` is installed.
+
+GitHub Actions ([ci.yml](.github/workflows/ci.yml)) runs on pull requests, on pushes to `main` and on demand:
+
+| Job | Checks |
+|---|---|
+| Lint and repository checks | Syntax errors and likely bugs (Ruff); no private data or keys in git |
+| Tests | Python 3.12 to 3.15 on Linux and macOS, including that the site is up to date |
+| Refuses Python | Every script stops on 3.9 and 3.11 |
+| Tests with ChromaDB | The tests that need the optional packages |
+| Validate and install plugins | Each plugin is validated and installed, and its scripts start |
 
 ## Documentation
 

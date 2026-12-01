@@ -52,7 +52,17 @@ Headings only, not yet written.
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/owner-payouts/scripts/owner_payout.py --aluguel-recebido 5000.00 --taxa-adm-pct 10 --reparos-autorizados 350.00
 ```
 
-The values above are examples: use the user's data. Run with `--help` for all options.
+The values above are examples: use the user's data. Amounts and percentages use a decimal point; dates are `YYYY-MM-DD`.
+
+| Option | Required | Meaning |
+|---|---|---|
+| `--aluguel-recebido` | yes | Rent received |
+| `--taxa-adm-pct` | yes | Management fee in percent, up to 100 |
+| `--taxa-intermediacao`, `--retencoes-irrf`, `--reparos-autorizados` | no | Amounts deducted. Default 0 |
+| `--encargos-reembolsaveis` | no | Amount added to the payout. Default 0 |
+| `--data-compensacao` | no | Date the rent cleared. Without it no payment date is given |
+| `--dias-uteis-prazo` | no | Business days from clearing to payment. Default 3 |
+| `--feriado` | no | A holiday; repeat for each one |
 
 **Other countries:** no script exists. Compute with the formulas in the reference file and show every input and step.
 

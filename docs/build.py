@@ -7,8 +7,14 @@ the repository, so run this again after changing plugins:  python3 docs/build.py
 import html
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
+
+if sys.version_info < (3, 12):
+    sys.stderr.write(json.dumps({"error": "Python 3.12 or newer is required, found %d.%d. "
+                                          "Install a newer version and run again." % sys.version_info[:2]}) + "\n")
+    sys.exit(2)
 
 DOCS = Path(__file__).resolve().parent
 ROOT = DOCS.parent

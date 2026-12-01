@@ -53,7 +53,7 @@ Every skill carries the guardrail that sends it to `rt-knowledge:knowledge-searc
 
 ## Plugin tools
 
-A tool shared by several skills goes in `<plugin>/scripts/` and is called with `${CLAUDE_PLUGIN_ROOT}`. It uses the Python standard library unless an optional component requires more, prints JSON, exits with code 2 on a problem the user can fix, and has tests in `tests/`.
+A tool shared by several skills goes in `<plugin>/scripts/` and is called with `${CLAUDE_PLUGIN_ROOT}`. It runs on Python 3.12 or newer, uses the Python standard library unless an optional component requires more, prints JSON, exits with code 2 on a problem the user can fix, and has tests in `tests/`. Every script that can be run starts with the Python version check, copied from another script because plugins cannot share files; `tests/test_python_version.py` verifies it.
 
 ## External services
 

@@ -11,6 +11,8 @@ Apresentação do pacote em português, publicada como site estático.
 
 ## Gerar
 
+É preciso o Python 3.12 ou mais recente.
+
 ```bash
 python3 docs/build.py
 python3 -m unittest discover -s tests

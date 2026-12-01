@@ -53,7 +53,15 @@ Headings only, not yet written, for every country. Use it only through the `rece
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/accounts-receivable/scripts/accounts_receivable.py --valor-principal 2500.00 --data-vencimento 2026-11-05 --data-pagamento 2026-11-15
 ```
 
-The values above are examples: use the user's data. Run with `--help` for all options.
+The values above are examples: use the user's data. Amounts and percentages use a decimal point; dates are `YYYY-MM-DD`.
+
+| Option | Required | Meaning |
+|---|---|---|
+| `--valor-principal` | yes | Amount due |
+| `--data-vencimento`, `--data-pagamento` | yes | Due date and payment date |
+| `--multa-pct` | no | Late penalty in percent. Default 2, with a warning |
+| `--juros-mensal-pct` | no | Interest per month in percent, counted per day over 30 days. Default 1, with a warning |
+| `--correcao-pct` | no | Monetary correction in percent, applied once when late. Default 0 |
 
 **Other countries:** no script exists. Compute with the formulas in the reference file and show every input and step.
 

@@ -7,6 +7,12 @@
 - Documentation states which personal data formats are removed and that pending pages keep their text.
 - New skills `market-data-setup`, `market-data-collect`, `market-data-schedule` and command `rt-market-collect`.
 - `company-setup` asks about market listings (`market-data` item).
+- `opportunity-screening` and `comparative-market-analysis` point to the collected listings, as unverified asking values.
+- Documentation describes the collector's identification, source keys, search filters, reading limits and approvals.
+- Documentation lists the options of the calculation scripts, the content library, the marketing tools and the knowledge base.
+- Python 3.12 or newer is required: scripts refuse older versions, and the session start reminder warns.
+- Collecting listings needs Python 3.14.5 or newer, or 3.13.14 or a later 3.13: earlier versions ignore some robots.txt rules. `test`, `approve` and `run` stop on them.
+- Continuous integration in GitHub Actions: lint, tests on Python 3.12 to 3.15 (Linux and macOS), refusal of older versions, ChromaDB tests, and validation and installation of every plugin.
 
 ## 0.7.0 - unreleased
 

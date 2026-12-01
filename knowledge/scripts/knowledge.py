@@ -15,6 +15,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+if sys.version_info < (3, 12):
+    sys.stderr.write(json.dumps({"error": "Python 3.12 or newer is required, found %d.%d. "
+                                          "Install a newer version and run again. If private/knowledge/venv uses "
+                                          "the old one, delete it and run knowledge-setup again."
+                                          % sys.version_info[:2]}) + "\n")
+    sys.exit(2)
+
 sys.dont_write_bytecode = True  # keep the plugin folder clean
 
 import kb_backends as backends  # noqa: E402

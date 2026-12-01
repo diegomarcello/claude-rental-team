@@ -35,6 +35,7 @@ For each file or group, ask:
 | Is it in force and approved? | `--status` | `draft` (default) or `approved` |
 | Who approved it? | `--approved-by` | name or role, required for `approved` |
 | Since when? | `--effective-date` | `YYYY-MM-DD`, optional |
+| Under which name? | `--title` | optional, for one file at a time; default is the file name without extension |
 
 Never guess the approval. Without an explicit answer the document is a `draft`.
 

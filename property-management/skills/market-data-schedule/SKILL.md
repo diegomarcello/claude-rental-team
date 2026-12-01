@@ -22,7 +22,7 @@ Run it from the company project folder. Write the command directly, without shel
 
 ## Before scheduling
 
-At least one source is approved and `run --all` worked by hand in the same product where it will be scheduled.
+At least one source is approved and `run --all` worked by hand in the same product where it will be scheduled. That also shows that the Python found there can collect (3.14.5 or newer, or 3.13.14 or a later 3.13).
 
 ## Where to schedule
 
@@ -55,10 +55,10 @@ External keys must be available to the environment where the task runs. If they 
 
 ## System scheduler
 
-Offer a line only if the user asks, with the full path of the project and of the script, for example daily at 07:00:
+Offer a line only if the user asks, with the full path of the project, of the script and of the `python3` that ran the collection (`command -v python3` shows it): the scheduler may find an older one. For example daily at 07:00:
 
 ```
-0 7 * * * cd /path/to/company && python3 /path/to/collector.py --project . run --all >> private/market-data/cron.log 2>&1
+0 7 * * * cd /path/to/company && /path/to/python3 /path/to/collector.py --project . run --all >> private/market-data/cron.log 2>&1
 ```
 
 The user installs it.

@@ -1,11 +1,12 @@
 """Polite page fetching. These limits are not configurable below their floor.
 
-Only public web addresses of the approved source, robots.txt obeyed, one request
-at a time with a pause, no cookies or login, and the source stops as soon as the
-site refuses or shows a human check.
+Only public web addresses of the approved source, robots.txt obeyed (which needs a
+Python that reads all its rules), one request at a time with a pause, no cookies or
+login, and the source stops as soon as the site refuses or shows a human check.
 """
 import ipaddress
 import socket
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -40,6 +41,12 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+def robots_supported(version=None):
+    """Whether Python reads wildcards and rule order in robots.txt: from 3.13.14 in 3.13, and from 3.14.5."""
+    version = tuple(version or sys.version_info)[:3]
+    return version >= (3, 14, 5) or (3, 13, 14) <= version < (3, 14)
+
+
 def bare_host(url):
     host = (urllib.parse.urlsplit(url).hostname or "").lower()
     return host.removeprefix("www.")
@@ -47,6 +54,10 @@ def bare_host(url):
 
 class Fetcher:
     def __init__(self, allowed_urls, delay, version, contact="", allow_private=False, sleep=time.sleep):
+        if not robots_supported():
+            raise FetchError("collecting needs Python 3.14.5 or newer, or 3.13.14 or a later 3.13. Found "
+                             "%d.%d.%d, which ignores some robots.txt rules. Install a newer version and run again."
+                             % sys.version_info[:3])
         self.hosts = {bare_host(u) for u in allowed_urls}
         # the pause is skipped only for local test sites, which the command line cannot reach
         self.delay = 0.0 if allow_private else max(float(delay), MIN_DELAY)

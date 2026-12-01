@@ -22,7 +22,7 @@ Run it from the company project folder. Write the command directly, without shel
 
 ## Routine review
 
-1. Run `due` (default horizon: 14 days).
+1. Run `due` (default horizon: 14 days; change it with `--days <n>`). To look ahead from another date, put `--today <YYYY-MM-DD>` before the command.
 2. Present in this order:
 
 | Group | What to do |
@@ -38,6 +38,8 @@ Run it from the company project folder. Write the command directly, without shel
 
 3. Handle one item at a time, with `rt-marketing:content-production` for new versions.
 
+`list` shows the items and accepts `--status`, `--type` and `--property`.
+
 ## Property events
 
 When a property is sold, rented, withdrawn, repriced or changed:
@@ -46,7 +48,7 @@ When a property is sold, rented, withdrawn, repriced or changed:
 ... property AP-101 --event rented
 ```
 
-It flags every item with that reference. Show where each one is still online. A person removes it there; then record `unpublish <id>`, and `archive <id> --reason` or `revise`.
+The events are `sold`, `rented`, `withdrawn`, `price-changed` and `updated`; `--note` records details. It flags every item with that reference. Show where each one is still online. A person removes it there; then record `unpublish <id>`, and `archive <id> --reason` or `revise`.
 
 Content without a property reference is not found this way: ask whether campaigns or posts also mention the property.
 

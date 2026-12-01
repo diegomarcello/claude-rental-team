@@ -32,7 +32,16 @@ Simulate loan payments, interest, principal amortization, mandatory mortgage ins
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/financing-simulation/scripts/financing_simulation.py --valor-imovel 500000 --valor-entrada 100000 --prazo-meses 360 --taxa-anual-pct 10 --sistema PRICE
 ```
 
-The values above are examples: use the user's data. Run with `--help` for all options.
+The values above are examples: use the user's data. Amounts and percentages use a decimal point; dates are `YYYY-MM-DD`.
+
+| Option | Required | Meaning |
+|---|---|---|
+| `--valor-imovel`, `--valor-entrada` | yes | Property price and down payment |
+| `--prazo-meses` | yes | Term in months |
+| `--taxa-anual-pct` | yes | Effective interest rate per year in percent |
+| `--sistema` | yes | `PRICE` or `SAC` |
+| `--renda-mensal` | no | Monthly income. With it the first installment is compared with 30% of the income |
+| `--seguros-mensais` | no | Monthly insurance added to the installments. Default 0 |
 
 **Other countries:** no script exists. Compute with the formulas in the reference file and show every input and step.
 

@@ -21,6 +21,9 @@ import md_fetch  # noqa: E402
 import md_storage  # noqa: E402
 
 
+needs_collecting = unittest.skipUnless(md_fetch.robots_supported(), "this Python is refused for collecting")
+
+
 def detail(title, price, extra=""):
     data = {"@type": "Product", "name": title, "offers": {"price": price}}
     return (f'<html><body><script type="application/ld+json">{json.dumps(data)}</script>'
@@ -153,6 +156,27 @@ class ExtractTest(unittest.TestCase):
             md_extract.select(md_extract.parse("<a>"), "a:nth-child(2)")
 
 
+class RobotsVersionTest(Case):
+    def test_only_versions_that_read_all_rules_are_accepted(self):
+        for version in ((3, 12, 0), (3, 12, 16), (3, 13, 0), (3, 13, 13), (3, 14, 0), (3, 14, 4)):
+            self.assertFalse(md_fetch.robots_supported(version), version)
+        for version in ((3, 13, 14), (3, 13, 18), (3, 14, 5), (3, 15, 0), (3, 16, 0)):
+            self.assertTrue(md_fetch.robots_supported(version), version)
+
+    def test_a_refused_python_reads_no_page_but_keeps_the_data_usable(self):
+        with mock.patch.object(md_fetch, "robots_supported", return_value=True):
+            self.ready()
+        Site.requests.clear()
+        with mock.patch.object(md_fetch, "robots_supported", return_value=False):
+            for command in (("test", "leiloes", f"{self.url}/imovel/1"), ("approve", "leiloes", "--by", "G"),
+                            ("run", "leiloes"), ("run", "--all")):
+                self.assertIn("collecting needs Python", self.run_md(*command, ok=False)["error"], command)
+            self.assertEqual(self.run_md("sources")["sources"][0]["approved_by"], "Gerente")
+            self.assertEqual(self.run_md("query")["total"], 0)
+        self.assertEqual(Site.requests, [])
+
+
+@needs_collecting
 class FetchTest(Case):
     def fetcher(self, private=True, **options):
         return md_fetch.Fetcher([self.url], 5, "0", allow_private=private, **options)
@@ -172,6 +196,16 @@ class FetchTest(Case):
             fetcher.get(f"{self.url}/privado/imovel/9")
         self.assertEqual([path for path, *_ in Site.requests], ["/robots.txt"])
         self.assertIn("claude-rental-team-collector", Site.requests[0][1])
+
+    def test_robots_wildcards_and_rule_order_are_obeyed(self):
+        Site.pages["/robots.txt"] = ("User-agent: *\nAllow: /\nDisallow: /privado/\n"
+                                     "Disallow: /*/secreto\nDisallow: /*.php$\n")
+        fetcher = self.fetcher()
+        for path in ("/privado/1", "/imovel/secreto", "/imovel/1.php"):
+            with self.assertRaisesRegex(md_fetch.FetchError, "robots", msg=path):
+                fetcher.get(self.url + path)
+        fetcher.get(f"{self.url}/imovel/1")
+        self.assertEqual([path for path, *_ in Site.requests], ["/robots.txt", "/imovel/1"])
 
     def test_crawl_delay_is_respected(self):
         Site.pages["/robots.txt"] = "User-agent: *\nCrawl-delay: 30\n"
@@ -201,6 +235,7 @@ class FetchTest(Case):
         self.assertNotIn("/privado/imovel/9", [p for p, *_ in Site.requests])
 
 
+@needs_collecting
 class CollectorTest(Case):
     def test_collection_needs_a_person_approval(self):
         self.run_md("init")
@@ -295,6 +330,7 @@ class CollectorTest(Case):
 
 
 class SyncTest(Case):
+    @needs_collecting
     def test_supabase_receives_only_changes(self):
         self.run_md("init", "--sync", "supabase", "--url", self.url)
         self.source()
@@ -336,6 +372,7 @@ class SyncTest(Case):
         self.assertNotIn("pw", remote)
         self.assertEqual(md_storage.destination(settings, {"RT_MONGODB_URI": "mongodb://localhost:27017"}), "")
 
+    @needs_collecting
     def test_mongodb_upserts_by_key(self):
         calls = []
         collection = types.SimpleNamespace(bulk_write=lambda ops, ordered: calls.append(ops))

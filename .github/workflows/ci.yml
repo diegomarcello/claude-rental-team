@@ -1,0 +1,208 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Versions are pinned so that a new release does not break the build on its own.
+  CLAUDE_CODE_VERSION: "2.1.332"
+  RUFF_VERSION: "0.15.0"
+  CHROMADB_VERSION: "1.5.9"
+  PYPDF_VERSION: "7.2.0"
+
+jobs:
+  lint:
+    name: Lint and repository checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      # Only syntax errors and likely bugs, not style.
+      - name: Ruff
+        run: |
+          pip install "ruff==$RUFF_VERSION"
+          ruff check --isolated --select E9,F --target-version py312 --exclude .content-source .
+
+      - name: No private data or keys in git
+        run: |
+          found=$(git ls-files | grep -E \
+            -e '(^|/)private/' \
+            -e '^(company-templates|marketing-content)/' \
+            -e '^company-context\.md$' \
+            -e '^\.content-source/(.*/)?company-context\.md$' \
+            -e '(^|/)\.env($|\.)' \
+            -e '\.(pem|key|db|sqlite3?)$' \
+            | grep -vE '(^|/)\.env\.example$' || true)
+          if [ -n "$found" ]; then
+            echo "::error::Files that must not be committed:"
+            echo "$found"
+            exit 1
+          fi
+
+  # Calculations, tools, documentation consistency and the generated site.
+  test:
+    name: Tests (Python ${{ matrix.python }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.12", "3.13", "3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          # the newest patch release: older ones are refused for collecting
+          check-latest: true
+
+      # otherwise the collection tests would be skipped without anyone noticing
+      - name: This version must be able to collect
+        if: matrix.python != '3.12'
+        run: |
+          python -B -c "import sys; sys.path.insert(0, 'property-management/scripts'); import md_fetch; sys.exit(0 if md_fetch.robots_supported() else 'refused for collecting: ' + sys.version)"
+
+      # No packages installed on purpose: the tools must work with the standard library.
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+  old-python:
+    name: Refuses Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.9 is the system Python of macOS; 3.11 is the newest refused version
+        python: ["3.9", "3.11"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Every script stops with a clear message
+        run: |
+          message="Python 3.12 or newer is required"
+          failed=0
+          for script in */scripts/*.py */skills/*/scripts/*.py docs/build.py; do
+            grep -q __main__ "$script" || continue
+            code=0
+            output=$(python -B "$script" --help 2>&1) || code=$?
+            if [ "$code" -ne 2 ] || ! grep -q "$message" <<<"$output"; then
+              echo "::error::$script ended with $code: $output"
+              failed=1
+            fi
+          done
+          # the session start hook warns and lets the session start
+          output=$(python -B executive/hooks/setup_check.py <<<"{}")
+          if ! grep -q "$message" <<<"$output"; then
+            echo "::error::the session start hook did not warn: $output"
+            failed=1
+          fi
+          exit $failed
+
+  test-optional:
+    name: Tests with ChromaDB
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/ci.yml
+
+      - name: Install optional packages
+        run: pip install "chromadb==$CHROMADB_VERSION" "pypdf==$PYPDF_VERSION"
+
+      - name: Run tests
+        run: |
+          # fail here, otherwise a broken install would only skip the ChromaDB tests
+          python -c "import chromadb, pypdf"
+          python -m unittest discover -s tests -v
+
+  plugins:
+    name: Validate and install plugins
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DISABLE_AUTOUPDATER: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install Claude Code
+        run: npm install -g "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+
+      # Not --strict: the CLAUDE.md at each plugin root raises an expected warning.
+      - name: Validate the marketplace and every plugin
+        run: |
+          folders=$(python -c "import json; print(*[p['source'] for p in json.load(open('.claude-plugin/marketplace.json'))['plugins']])")
+          failed=0
+          for folder in . $folders; do
+            echo "::group::$folder"
+            claude plugin validate "$folder" || failed=1
+            echo "::endgroup::"
+          done
+          exit $failed
+
+      - name: Install every plugin from the local marketplace
+        run: |
+          claude plugin marketplace add "$GITHUB_WORKSPACE"
+          python - <<'EOF'
+          import json, subprocess
+          market = json.load(open(".claude-plugin/marketplace.json"))
+          for plugin in market["plugins"]:
+              subprocess.run(["claude", "plugin", "install", f"{plugin['name']}@{market['name']}"], check=True)
+          EOF
+
+      # Installed plugins run from a copy, so their scripts cannot depend on the repository.
+      - name: Check installed versions and start every installed script
+        run: |
+          claude plugin list --json > "$RUNNER_TEMP/installed.json"
+          cd "$RUNNER_TEMP"
+          python - "$GITHUB_WORKSPACE" <<'EOF'
+          import json, subprocess, sys
+          from pathlib import Path
+          market = json.loads((Path(sys.argv[1]) / ".claude-plugin/marketplace.json").read_text())
+          installed = {p["id"]: p for p in json.loads(Path("installed.json").read_text())}
+          scripts = 0
+          for plugin in market["plugins"]:
+              entry = installed[f"{plugin['name']}@{market['name']}"]
+              assert entry["version"] == plugin["version"], f"{plugin['name']}: {entry['version']}"
+              root = Path(entry["installPath"])
+              for script in sorted([*root.glob("scripts/*.py"), *root.glob("skills/*/scripts/*.py")]):
+                  print(script.relative_to(root), flush=True)
+                  subprocess.run([sys.executable, "-B", str(script), "--help"], check=True, capture_output=True)
+                  scripts += 1
+          assert scripts, "no installed script was found"
+          print(f"{len(market['plugins'])} plugins installed, {scripts} scripts started")
+          EOF

@@ -37,6 +37,19 @@ Write the text to a file in `marketing-content/drafts/` containing only what wil
 
 Ask for the property reference (used to find content when the property changes), the owner's authorization, the end date and the end of image rights. For a change to an existing item, use `revise <id> --file <path>`.
 
+| Option | Command | Meaning |
+|---|---|---|
+| `--file`, `--title`, `--type`, `--channel`, `--jurisdiction` | `new` | Required |
+| `--property`, `--authorization` | `new`, `set` | Property reference and owner's authorization |
+| `--campaign` | `new` | Campaign the item belongs to |
+| `--expires`, `--rights-until` | `new`, `set` | End of the content and of image or usage rights |
+| `--note` | `revise` | What changed, kept in the history |
+| `--review-by` | `approve`, `set` | Next review date. By default, counted from the approval with the days in `rules.json` |
+| `--date` | `publish` | Publication date. Default today |
+| `--today <date>` | before the command | Reference date used instead of today |
+
+Dates are `YYYY-MM-DD`.
+
 ## 3. Check
 
 Show errors and warnings. Fix errors in the text and `revise`. Checks are pattern searches: also review the text against the reference of the format for discrimination, accuracy and mandatory disclosures.

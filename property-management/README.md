@@ -15,13 +15,19 @@ Run inside Claude Code, from the marketplace in this repository.
 
 ## Calculations and setup questions
 
-Brazil script: rent adjustment and termination fine (`lease-administration`). `lease-administration`, `move-inspections` and `tenant-screening` ask for company decisions and their missing template when used.
+Brazil script (needs `python3` 3.12 or newer): rent adjustment and termination fine (`lease-administration`). `lease-administration`, `move-inspections` and `tenant-screening` ask for company decisions and their missing template when used.
 
 ## Market data collection
 
 Collects listings from auction and real estate agency websites into `private/market-data/` (SQLite), with an optional copy to MongoDB or Supabase. `market-data-setup` defines sources, `market-data-collect` runs and searches, `market-data-schedule` makes it a recurring local task in Claude Cowork, Claude Code or the system scheduler.
 
-Fixed safeguards: only sources approved by a person after reading the site's terms; robots.txt obeyed; at least 2 seconds between requests; honest identification; no logins, cookies or CAPTCHA solving; the source stops when the site refuses; no free description fields.
+Fixed safeguards: only sources approved by a person after reading the site's terms are collected; robots.txt obeyed; at least 2 seconds between requests (5 by default); honest identification; no logins, cookies or CAPTCHA solving; the source stops when the site refuses; no free description fields. The one exception to approval is `test`, which reads a single page to write the rules and stores no listing.
+
+**Python version.** Collecting needs Python 3.14.5 or newer, or 3.13.14 or a later 3.13: the robots.txt reader of earlier versions ignores some rules. On them `test`, `approve` and `run` stop with a message; searching, importing and sending the data work from Python 3.12.
+
+Site owners see the User-Agent `claude-rental-team-collector/<version>`, followed by the contact if the company set one. A robots.txt group for `claude-rental-team-collector` applies to it, and a whole-number `Crawl-delay` can lengthen the pause.
+
+Approvals are kept in the user's home folder, tied to the path of the project: moving or renaming the folder, or changing a source's address, rules or terms, requires new approval.
 
 Personal data removal covers only these formats: CPF (formatted or 11 digits), formatted CNPJ, formatted US social security numbers, e-mail addresses and Brazilian phones with the area code in parentheses. Names, other phone formats (including United States and European ones), unformatted CNPJ and European identity numbers are not detected.
 
@@ -35,7 +41,9 @@ A page the rules cannot read keeps up to 20,000 characters of its text in `priva
 | Real auction or agency sites | Not tested |
 | Scheduled tasks in Claude Cowork or Claude Code | Not tested |
 
-Limits: pages that need JavaScript are not read by the script (the skill describes browser collection with import); HTML selectors are a small subset; a changed site needs new rules.
+Limits: pages that need JavaScript are not read by the script (the skill describes browser collection with import); only HTML and XML pages up to 3 MB, with at most 5 redirects, on the host of the source (`www.` ignored); at most 500 list pages and 500 listings per source in a run (50 by default); HTML selectors are a small subset; a changed site needs new rules.
+
+Source keys, storage options and search filters are described in `market-data-setup` and `market-data-collect`.
 
 ## Company documents
 

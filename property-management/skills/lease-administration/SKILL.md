@@ -60,7 +60,17 @@ Headings only, not yet written, for every country. Use it only through the `leas
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/lease-administration/scripts/lease_administration.py reajuste --aluguel-atual 3500.00 --indice IPCA --variacao-pct 4.62
 ```
 
-The values above are examples: use the user's data. Run with `--help` for all options.
+The values above are examples: use the user's data. Amounts and percentages use a decimal point; dates are `YYYY-MM-DD`.
+
+| Command | Option | Required | Meaning |
+|---|---|---|---|
+| `reajuste` | `--aluguel-atual`, `--variacao-pct` | yes | Current rent and accumulated index variation in percent, which may be negative |
+| `reajuste` | `--indice` | yes | `IPCA`, `IGPM`, `INPC` or `IVAR` |
+| `reajuste` | `--permite-deflacao` | no | The contract allows the rent to fall. Without it a negative variation keeps the rent |
+| `multa` | `--aluguel-atual` | yes | Current rent |
+| `multa` | `--multa-alugueis` | no | Full fine, in months of rent. Default 3, with a warning |
+| `multa` | `--prazo-total-meses` | no | Contract term in months. Default 30, with a warning |
+| `multa` | `--meses-cumpridos` | no | Months completed. Default 0, with a warning |
 
 **Other countries:** no script exists. Compute with the formulas in the reference file and show every input and step.
 

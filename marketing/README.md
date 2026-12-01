@@ -15,7 +15,7 @@ Run inside Claude Code, from the marketplace in this repository.
 
 ## Brand and content library
 
-`brand-setup` records the brand profile and rules; `content-production` takes content from draft to approval; `content-maintenance` finds what must be updated or removed. Files are kept in the project's `marketing-content/` folder (needs `python3`). Nothing is published or sent by the tool, and its checks are pattern searches that do not replace review. Brand material can be indexed with `rt-knowledge`.
+`brand-setup` records the brand profile and rules; `content-production` takes content from draft to approval; `content-maintenance` finds what must be updated or removed. Files are kept in the project's `marketing-content/` folder (needs `python3` 3.12 or newer). Nothing is published or sent by the tool, and its checks are pattern searches that do not replace review. Brand material can be indexed with `rt-knowledge`.
 
 ## External tools
 
