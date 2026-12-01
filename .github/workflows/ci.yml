@@ -85,7 +85,8 @@ jobs:
 
   old-python:
     name: Refuses Python ${{ matrix.python }}
-    runs-on: ubuntu-latest
+    # Python 3.9 is not offered for newer Ubuntu images
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     strategy:
       fail-fast: false
