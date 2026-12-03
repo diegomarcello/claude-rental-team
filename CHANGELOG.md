@@ -2,6 +2,7 @@
 
 ## 0.8.0 - unreleased
 
+- New skill `plugin-guide` and command `/rt-executive:rt-guide`: explain the whole library, recommend a skill or command for a task, and show what is installed and which setup items are pending. It changes nothing.
 - English edition of the documentation site under `docs/en/` (sources in `docs/content/en/`), with a language switch on every page and an English preparation file.
 - **Open a support ticket** button in the header of every page of the site, linking to the support page.
 - Cost disclaimer and spending limit instructions (plan usage only, or a monthly cap such as US$20) in the README, the installation guide and the site; the preparation file asks for the choice before anything else.

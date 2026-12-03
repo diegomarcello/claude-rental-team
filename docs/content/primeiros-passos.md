@@ -75,6 +75,8 @@ Abra a pasta da empresa no Cowork (aplicativo para computador) ou no Claude Code
 /rt-executive:company-setup
 ```
 
+Em qualquer momento, `/rt-executive:rt-guide` explica os plugins, recomenda uma skill ou um comando para a tarefa e mostra quais itens da configuração estão pendentes. Não altera nada.
+
 A configuração pergunta, um bloco por vez. Os quatro últimos itens são opcionais e dependem dos plugins correspondentes.
 
 | Item | O que informar |

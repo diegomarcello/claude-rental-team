@@ -44,14 +44,14 @@ Do not type `/plugin` in a chat. See [INSTALLATION.md](INSTALLATION.md) for [wha
 
 ## Departments
 
-17 plugins, 42 agents, 87 skills, 23 commands.
+17 plugins, 42 agents, 88 skills, 24 commands.
 
 | Folder | Scope | Agents | Skills | Commands |
 |---|---|---|---|---|
 | [acquisitions](acquisitions/) | Property sourcing, opportunity screening, feasibility and purchase negotiation. | 3 | 4 | 2 |
 | [appraisal](appraisal/) | Market, income and cost valuation, and technical property inspection. | 4 | 5 | 2 |
 | [crm](crm/) | Pipeline, segmentation, data quality and automated customer journeys. | 2 | 5 | 0 |
-| [executive](executive/) | Company setup, direction, KPIs, approval authority and cross-department routing. | 3 | 5 | 0 |
+| [executive](executive/) | Company setup, direction, KPIs, approval authority and cross-department routing. | 3 | 6 | 1 |
 | [finance](finance/) | Payables, receivables, collections, cash, owner payouts, close and taxes. | 4 | 8 | 2 |
 | [human-resources](human-resources/) | Recruiting, onboarding, performance and compensation. | 1 | 4 | 0 |
 | [knowledge](knowledge/) | Company documents indexed in a vector database (ChromaDB or Pinecone). | 0 | 4 | 0 |

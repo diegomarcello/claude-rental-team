@@ -16,6 +16,9 @@ Limits of each app, sharing with other people and Claude Code: [installation gui
 
 ## First use
 
+Not sure where to start? Run `/rt-executive:rt-guide`, or ask what the plugins can do.
+
+
 Run `/rt-executive:company-setup` in your company project. It asks for the company context, approval limits, collections ladder, missing leasing templates, company documents, marketing brand, external tools and market listings.
 
 A session start hook (`hooks/setup_check.py`, needs `python3` 3.12 or newer and warns on older versions) reminds you once after installation, and then whenever the project's `company-context.md` has pending items. It reads only the `Setup status` table.
@@ -37,7 +40,8 @@ When `rt-knowledge` is configured, the skills consult the company's documents. T
 - `company-kpis`
 - `company-setup`
 - `strategic-planning`
+- `plugin-guide`
 
 ## Commands
 
-- None. Use the router or the agents.
+- `/rt-guide`: explains the whole library, recommends a skill or command for a task and shows what is installed and what setup is pending. Changes nothing.

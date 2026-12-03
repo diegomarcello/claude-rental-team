@@ -1,6 +1,6 @@
 ---
 name: router-executive
-description: "Use when a Executive request needs routing to the right skill: approval-gates, company-kpis, company-setup, strategic-planning."
+description: "Use when a Executive request needs routing to the right skill: approval-gates, company-kpis, company-setup, plugin-guide, strategic-planning."
 license: GPL-2.0-only
 metadata:
   version: 0.8.0
@@ -17,6 +17,7 @@ metadata:
 | `approval-gates` | Establish financial thresholds, mandatory approvers, documentary evidence, and segregation of duties (requester cannot approve or disburse). |
 | `company-kpis` | Define, compute, and audit core real estate KPIs across sales, leasing, renovation, and cash management with standardized formulas, benchmarks, and cadence. |
 | `company-setup` | Ask for the company context, approval limits, collections ladder, missing leasing templates, company documents, marketing brand, external tools and market listings. |
+| `plugin-guide` | Explain the whole library, recommend a skill or command for a task, and show what is installed and which setup items are pending. |
 | `strategic-planning` | Structure annual/quarterly OKR planning cycles, capital allocation across property management, brokerage, and fix-and-flip/development, and geographic expansion criteria. |
 
 ## Steps

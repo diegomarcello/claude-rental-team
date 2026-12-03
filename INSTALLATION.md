@@ -205,6 +205,8 @@ An organization owner can instead put the same two keys in **Organization settin
 
 Optional, before the setup: in a Cowork session with your company folder, attach the [preparation file](docs/assets/preparacao-claude.txt) (Portuguese; Claude answers in your language) and ask Claude to follow it. It first asks you to set a spending limit, then checks the plugins and Python, runs one test calculation and, with your permission, protects the company data in `.gitignore`. It was not tested in Cowork.
 
+Not sure where to start? Run `/rt-executive:rt-guide` at any time.
+
 Open your company folder in Cowork (desktop app) or in Claude Code, then run:
 
 ```

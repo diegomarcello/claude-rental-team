@@ -66,6 +66,15 @@ class DocumentationTest(unittest.TestCase):
         for item in setup_check.ITEMS:
             self.assertIn(f"`{item}`", text)
 
+    def test_guide_catalog_lists_every_skill_and_command(self):
+        catalog = read("executive/skills/plugin-guide/references/catalog.md")
+        for folder in FOLDERS.values():
+            for name in names(folder, "skills/*/SKILL.md") + names(folder, "commands/*.md"):
+                if not name.startswith("router-") and name != "plugin-guide":
+                    self.assertIn(f"`{name}`", catalog, f"{folder}: {name}")
+        for plugin in FOLDERS:
+            self.assertIn(f"`{plugin}`", catalog)
+
     def test_links_resolve(self):
         for path in ROOT.rglob("*.md"):
             parts = path.relative_to(ROOT).parts

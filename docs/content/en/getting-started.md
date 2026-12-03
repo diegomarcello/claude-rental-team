@@ -75,6 +75,8 @@ Open the company folder in Cowork (desktop app) or Claude Code and run:
 /rt-executive:company-setup
 ```
 
+At any point, `/rt-executive:rt-guide` explains the plugins, recommends a skill or command for a task and shows which setup items are pending. It changes nothing.
+
 The setup asks one block at a time. The last four items are optional and depend on the matching plugins.
 
 | Item | What to provide |
