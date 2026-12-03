@@ -11,6 +11,7 @@ Day to day, the team describes the task, checks what Claude asked, and takes the
 | Command | Recurring tasks with a defined input | `/rt-property-management:rt-screen-tenant` |
 | Agent | A task that involves a whole role | "Use the rt-lease-admin agent to review the portfolio" |
 | Router | When you do not know who handles it | `/rt-executive:router-executive` |
+| Guide | When you do not know what exists or where to start | `/rt-executive:rt-guide` |
 
 ## A good request
 

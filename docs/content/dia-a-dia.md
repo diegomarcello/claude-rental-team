@@ -11,6 +11,7 @@ No cotidiano, a equipe descreve a tarefa, confere o que o Claude perguntou e lev
 | Comando | Tarefas recorrentes com entrada definida | `/rt-property-management:rt-screen-tenant` |
 | Agente | Tarefa que envolve um papel inteiro | "Use o agente rt-lease-admin para revisar a carteira" |
 | Roteador | Quando não se sabe quem atende | `/rt-executive:router-executive` |
+| Guia | Quando não se sabe o que existe ou por onde começar | `/rt-executive:rt-guide` |
 
 ## Um bom pedido
 
